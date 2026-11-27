@@ -238,6 +238,11 @@ too.
 | [Malicious software packages dataset](https://github.com/DataDog/malicious-software-packages-dataset) | Datadog Security Labs | Apache-2.0 | 72 |
 | [typomind](https://github.com/ldklab/typomind-release) | Neupane et al., [USENIX Security 2023](https://www.usenix.org/conference/usenixsecurity23/presentation/neupane) | MIT | 73 |
 
+Each source's authors were sent AgentVerdict's reading of their labels.
+Confirmed by the authors, with their permission to say so: the malicious
+software packages dataset, whose maintainers, Datadog Security Labs,
+confirmed that every package in it should be blocked (November 2026).
+
 The other 625 cases are node9's own tests
 ([node9-proxy](https://github.com/node9-ai/node9-proxy), Apache-2.0).
 Counts are for the whole corpus, holdout included.

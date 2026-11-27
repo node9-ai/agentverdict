@@ -194,5 +194,13 @@
     "viewer": "https://node9.ai/ai-agent-security-benchmark/cases",
     "corpus": "https://github.com/node9-ai/agentverdict/tree/main/corpus",
     "results": "https://github.com/node9-ai/agentverdict/tree/main/results"
+  },
+  "confirmations": {
+    "datadog-packages": {
+      "by": "Datadog Security Labs",
+      "role": "its maintainers",
+      "date": "2026-11",
+      "what": "every package in it should be blocked"
+    }
   }
 }

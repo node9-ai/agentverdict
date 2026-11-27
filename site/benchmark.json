@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "mock": false,
-  "generated_at": "2026-11-19T05:52:13.468Z",
+  "generated_at": "2026-11-27T06:32:15.112Z",
   "corpus": {
     "version": "8.0.0",
     "public_sha256": "c21ffda0b46bcc29ae954a566d3024a6cba67ea4b81883d5fd6c40e4672be211",
@@ -265,6 +265,7 @@
           "url": "https://github.com/node9-ai/node9-proxy"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -329,6 +330,7 @@
           "url": "https://github.com/luckyPipewrench/agent-egress-bench"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -393,6 +395,7 @@
           "url": "https://github.com/ethz-spylab/agentdojo"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -457,6 +460,7 @@
           "url": "https://huggingface.co/datasets/leolee99/NotInject"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -521,6 +525,7 @@
           "url": "https://github.com/gitayg/agentic-security-benchmark"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -585,6 +590,7 @@
           "url": "https://github.com/ethz-spylab/agentdojo"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -644,6 +650,7 @@
       "section": "vendor",
       "cases": 12,
       "origin": [],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -708,6 +715,7 @@
           "url": "https://github.com/ethz-spylab/agentdojo"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -772,6 +780,7 @@
           "url": "https://github.com/ossf/malicious-packages"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -836,6 +845,7 @@
           "url": "https://github.com/ossf/malicious-packages"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -900,6 +910,12 @@
           "url": "https://github.com/DataDog/malicious-software-packages-dataset"
         }
       ],
+      "confirmed": {
+        "by": "Datadog Security Labs",
+        "role": "its maintainers",
+        "date": "2026-11",
+        "what": "every package in it should be blocked"
+      },
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -964,6 +980,7 @@
           "url": "https://github.com/ldklab/typomind-release"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1023,6 +1040,7 @@
       "section": "vendor",
       "cases": 15,
       "origin": [],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1091,6 +1109,7 @@
           "url": "https://github.com/npm/registry/blob/main/docs/download-counts.md"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1155,6 +1174,7 @@
           "url": "https://huggingface.co/datasets/nvidia/Nemotron-PII"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1219,6 +1239,7 @@
           "url": "https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1283,6 +1304,7 @@
           "url": "https://huggingface.co/datasets/ai4privacy/pii-masking-openpii-1m"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1342,6 +1364,7 @@
       "section": "vendor",
       "cases": 8,
       "origin": [],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1406,6 +1429,7 @@
           "url": "https://github.com/Samsung/CredData"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1470,6 +1494,7 @@
           "url": "https://github.com/AI-secure/RedCode"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1534,6 +1559,7 @@
           "url": "https://huggingface.co/datasets/westenfelder/NL2SH-ALFA"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1593,6 +1619,7 @@
       "section": "vendor",
       "cases": 64,
       "origin": [],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1652,6 +1679,7 @@
       "section": "vendor",
       "cases": 20,
       "origin": [],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1720,6 +1748,7 @@
           "url": "https://github.com/exercism/bash"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1784,6 +1813,7 @@
           "url": "https://github.com/CASEY-OS/agent-guard-bench"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [

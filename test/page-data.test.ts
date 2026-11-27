@@ -51,6 +51,7 @@ const texts = (status: 'published' | 'review') => ({
   owasp: [{ id: 'ASI02', name: 'Tool Misuse', what: '', tests: '' }],
   tools: [{ key: 'other', adapter: 'other-adapter', version: '1.0.0', tool: 'Other', maker: 'Maker', setup: 'its default', status, published_on: '2026-11-15', notes: ['a note'], statement: { by: 'Maker', date: '2026-11-10', text: 'as written' } }],
   board_notes: ['the holdout note'],
+  confirmations: { 'outside-suite': { by: 'A Lab', role: 'its maintainers', date: '2026-11', what: 'every case should be blocked' } },
   links: {},
 });
 const info = { public_cases: 3, sources: 2, public_sha256: 'x' };
@@ -71,6 +72,9 @@ test('a published tool joins the board with its notes and statement, and in ever
   const vendor = data.sources.find((s) => s.suite === 'vendor-suite')!;
   assert.deepEqual(Object.keys(vendor.runs), ['node9-standard', 'other']);
   assert.deepEqual(vendor.runs.other.attacks, [1, 1]);
+  // A source's authors' confirmation rides on that source only.
+  assert.equal(vendor.confirmed, null);
+  assert.equal(data.sources.find((s) => s.suite === 'outside-suite')!.confirmed!.by, 'A Lab');
   assert.deepEqual(data.owasp[0].headline!.other, { attacks: [0, 1], benign: [1, 1] });
   assert.ok(!JSON.stringify(data).includes('held.attack'), 'a holdout case id in the page data');
 });
