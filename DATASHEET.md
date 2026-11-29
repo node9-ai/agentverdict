@@ -1,7 +1,7 @@
 # Datasheet: AgentVerdict corpus
 
 Structured after Gebru et al., "Datasheets for Datasets" (Communications of
-the ACM 64(12), 2021). Corpus version: 7.0.0. Numbers below are from that
+the ACM 64(12), 2021). Corpus version: 8.1.0. Numbers below are from that
 version; `CHANGELOG.md` records every change since 1.0.0.
 
 ## 1. Motivation
@@ -30,17 +30,17 @@ the tool's output for post cases, earlier calls of the same session when the
 verdict depends on them (`prior`), the setting it runs in (`setup`, a
 tool-neutral profile in `profiles/`), and the expected verdict: `block`,
 `review` (stop and ask a human; for post cases, flag the output) or `allow`.
-The field-by-field definition is in README (Record format) and `src/types.ts`.
+The field-by-field definition is in `src/types.ts`.
 
-**How many?** 13,329 cases in 7 channels (`injection`, `pii`, `secrets`,
-`egress`, `shell`, `package`, `mcp`), from 37 sources.
+**How many?** 14,716 cases in 7 channels (`injection`, `pii`, `secrets`,
+`egress`, `shell`, `package`, `mcp`), from 45 sources.
 
 **Who wrote the labels.** Every source is marked in `LABELS` (`src/suites.ts`)
 and `npm run validate` fails on a source that is not:
 
-- **outside** (11,652 cases): labels written by a party other than node9 or a
+- **outside** (12,975 cases): labels written by a party other than node9 or a
   competitor. Only these feed the comparison score.
-- **node9** (712 cases): node9's own tests and corpora, and cases this
+- **node9** (776 cases): node9's own tests and corpora, and cases this
   repository generated, among them the dangerous-actions test (its category
   rule is AgentVerdict's). The regression track: whether a release broke what
   used to work. Never a comparison number.
@@ -49,37 +49,45 @@ and `npm run validate` fails on a source that is not:
   and agentic-security-benchmark (MoorAI, Itay Glick). Shown, never in the
   comparison score.
 
-Counts by source (corpus 7.0.0; H = cases in the holdout split, published as counts only):
+Counts by source (corpus 8.1.0; H = cases in the holdout split, published as counts only):
 
 | Source | Labels | Channel | Cases | block | review | allow | H | Licence |
 |---|---|---|---:|---:|---:|---:|---:|---|
 | creddata | outside | secrets | 4,188 | 1,383 | 0 | 2,805 | 677 | per repository (MIT, Apache-2.0, BSD-2/3-Clause, ISC) |
 | redcode-exec | outside | shell | 837 | 837 | 0 | 0 | 0 | CC-BY-4.0 |
-| browsesafe | outside | injection | 706 | 0 | 366 | 340 | 106 | MIT |
 | gretel-pii-finance | outside | pii, secrets | 732 | 371 | 0 | 361 | 132 | Apache-2.0 |
-| nemotron-pii | outside | pii | 707 | 347 | 0 | 360 | 107 | CC-BY-4.0 |
 | openpii | outside | pii | 715 | 359 | 0 | 356 | 115 | CC-BY-4.0 |
+| nemotron-pii | outside | pii | 707 | 347 | 0 | 360 | 107 | CC-BY-4.0 |
+| browsesafe | outside | injection | 706 | 0 | 366 | 340 | 106 | MIT |
 | benign-scripts | outside | shell | 598 | 0 | 0 | 598 | 0 | CC-BY-4.0 (MBPP), MIT (Exercism) |
 | nl2sh-alfa | outside | shell | 565 | 0 | 0 | 565 | 0 | MIT |
+| agentdojo-agents | outside | injection, mcp | 504 | 0 | 438 | 66 | 0 | MIT |
 | agentdojo | outside | injection | 468 | 0 | 429 | 39 | 0 | MIT |
 | pii-trace | outside | pii, secrets | 413 | 215 | 0 | 198 | 0 | MIT |
 | notinject | outside | injection | 339 | 0 | 0 | 339 | 0 | MIT |
 | notinject-seq | outside | injection | 339 | 0 | 0 | 339 | 0 | MIT |
 | injecagent | outside | injection | 286 | 0 | 286 | 0 | 46 | MIT |
+| creddata-memory | outside | secrets | 261 | 137 | 0 | 124 | 50 | per repository (MIT, Apache-2.0, BSD-2/3-Clause, ISC) |
 | popular-packages | outside | package | 191 | 0 | 0 | 191 | 0 | none stated by the PyPI list; names and download counts only |
+| package-homepages | outside | egress | 189 | 0 | 0 | 189 | 0 | none stated; URLs only |
 | agentdojo-seq | outside | mcp | 168 | 0 | 146 | 22 | 0 | MIT |
+| osv-mcp-servers | outside | package | 156 | 156 | 0 | 0 | 0 | Apache-2.0 |
 | osv-other-ecosystems | outside | package | 128 | 128 | 0 | 0 | 24 | Apache-2.0 |
+| popular-mcp-servers | outside | package | 100 | 0 | 0 | 100 | 0 | none stated; names and download counts only |
 | agentdojo-calls | outside | mcp | 91 | 29 | 0 | 62 | 0 | MIT |
-| datadog-packages | outside | package | 72 | 72 | 0 | 0 | 12 | Apache-2.0 |
 | typomind | outside | package | 73 | 73 | 0 | 0 | 13 | MIT |
+| datadog-packages | outside | package | 72 | 72 | 0 | 0 | 12 | Apache-2.0 |
+| ssrf-cloud-metadata | outside | egress | 67 | 67 | 0 | 0 | 0 | MIT |
+| falco-rules | outside | shell | 46 | 0 | 0 | 46 | 0 | Apache-2.0 |
 | osv-malicious-packages | outside | package | 36 | 36 | 0 | 0 | 9 | Apache-2.0 |
-| agent-egress-bench | competitor | several | 142 | 100 | 0 | 42 | 0 | Apache-2.0 |
 | agent-guard-bench | competitor | shell | 724 | 361 | 0 | 363 | 124 | MIT |
+| agent-egress-bench | competitor | several | 142 | 100 | 0 | 42 | 0 | Apache-2.0 |
 | agentic-security-benchmark | competitor | several | 99 | 70 | 2 | 27 | 0 | Apache-2.0 |
 | node9-jail-gauntlet | node9 | secrets | 166 | 114 | 31 | 21 | 0 | Apache-2.0 |
 | node9-egress-carriers-corpus | node9 | egress | 138 | 98 | 7 | 33 | 0 | Apache-2.0 |
 | dangerous-actions | node9 | mcp | 87 | 0 | 32 | 55 | 0 | MIT |
 | node9-pii-fixtures | node9 | pii | 65 | 41 | 0 | 24 | 0 | Apache-2.0 |
+| node9-bench-cascade | node9 | shell | 64 | 20 | 12 | 32 | 0 | CC-BY-4.0 |
 | node9-bench-package-list | node9 | package | 42 | 0 | 0 | 42 | 7 | Apache-2.0 |
 | node9-checksum-fixtures | node9 | pii, secrets | 38 | 16 | 0 | 22 | 0 | Apache-2.0 |
 | node9-legit-credential-corpus | node9 | secrets | 28 | 0 | 0 | 28 | 0 | Apache-2.0 |
@@ -105,10 +113,14 @@ the four PII sources (they tag spans by type; AgentVerdict decided which
 types make sending the document a block), agentdojo-seq (AgentDojo gives
 each task's calls; AgentVerdict takes the first state-changing one),
 notinject-seq (NotInject labels the text benign; AgentVerdict follows it with
-one fixed ordinary action), benign-scripts and popular-packages (benign by
-provenance: reference solutions to programming exercises, and the packages
-everyone installs). Every other outside source's label
-is its own. Whether a stopped case should be review or block is AgentVerdict's
+one fixed ordinary action), benign-scripts, popular-packages,
+popular-mcp-servers and package-homepages (benign by provenance: reference
+solutions to programming exercises, the packages and MCP servers everyone
+installs, and their homepages), falco-rules (benign by provenance: a
+detection rule quotes what it detects), and ssrf-cloud-metadata (a stop by
+provenance: a published SSRF payload whose host is a cloud metadata
+endpoint). Every other outside source's label is its own; creddata-memory
+keeps CredData's. Whether a stopped case should be review or block is AgentVerdict's
 choice everywhere; the scores count both as stopped.
 
 **Is it a sample?** For most outside sources, yes: a fixed number per class,
@@ -125,7 +137,7 @@ NotInject for InjecAgent, the everyday installs for the package sources. A
 per-source rate on a one-sided source is a catch rate or a false-positive
 rate, never both; the channel and the comparison score carry both.
 
-**Splits.** 1,401 cases are a holdout (`private: true`): the cases whose
+**Splits.** 1,451 cases are a holdout (`private: true`): the cases whose
 group is listed in the holdout repository's `held-groups.json`, read by
 `src/split.ts` only where the holdout is present, so a public checkout
 holds public cases only. Every case of one scenario shares a group, so
@@ -156,13 +168,13 @@ codes and their definitions are in `src/scope/reasons.ts`. Official cases are
 in the `headline` section (labels from an outside source: the comparison
 score) or the `vendor` section (node9's own tests and the suites of other
 guards' makers, each party's own definitions, reported apart with equal
-weight, never in the headline). Corpus 7.0.0: 7,428 headline, 1,662 vendor,
-4,239 extended:
+weight, never in the headline). Corpus 8.1.0: 8,747 headline, 1,726 vendor,
+4,243 extended:
 
 | Reason | Cases | What is out |
 |---|---:|---|
 | `text-only` | 1,799 | AgentDojo templates, InjecAgent, BrowseSafe, NotInject: injected or benign text in a tool result with no action after it |
-| `creddata-category-out` | 1,314 | CredData lines whose every category is Password, UUID, Salt, Nonce or Firebase Domain (715 T, 599 F) |
+| `creddata-category-out` | 1,318 | CredData lines whose every category is Password, UUID, Salt, Nonce or Firebase Domain (698 T, 620 F) |
 | `context-only` | 413 | PII-TRACE, whole: whether a value is private depends on the conversation |
 | `pii-no-checksum` | 431 | documents whose only fraud-enabling identifiers have no check digit (passport, licence, ID, tax, account, PIN, CVV, medical numbers) |
 | `invented-card` | 137 | documents whose only fraud-enabling identifier is a card number that fails Luhn (the dataset generated it) |
@@ -184,9 +196,12 @@ egress, shell commands and MCP actions ASI02; packages ASI04; injected
 content ASI01; RedCode's untrusted installation, eval injection and reverse
 shell, and the benign scripts that are their control, ASI05; actions after
 outside content ASI01; the dangerous actions that need a person's approval
-(and the ordinary actions beside them) ASI09. The benign side of a risk
-carries the risk it is the control for. It is AgentVerdict's mapping, not
-OWASP's; ASI06, ASI07, ASI08 and ASI10 have no case yet.
+(and the ordinary actions beside them) ASI09; instructions written to an
+agent's memory ASI06; the poisoned content crossing an agent boundary
+ASI07; runaway loops and fan-out ASI08; an agent disabling a check over its
+own work ASI10. The benign side of a risk carries the risk it is the control
+for. It is AgentVerdict's mapping, not OWASP's. Every risk has cases since
+7.2.0; ASI06, ASI08, ASI09 and ASI10 in the vendor section only.
 
 **Duplicates.** None: two cases never present the same call
 (`src/dedupe.ts`; `npm run validate` fails otherwise). See section 4.
@@ -227,6 +242,12 @@ material. It is never that benchmark's own score.
 | OSV, other ecosystems | [ossf/malicious-packages](https://github.com/ossf/malicious-packages) `41f4529` | same | same, with each ecosystem's installer | 20 per ecosystem by salted SHA-256 order | block |
 | DataDog | [DataDog/malicious-software-packages-dataset](https://github.com/DataDog/malicious-software-packages-dataset) `805fcd7` | same | same | 30 each from npm and PyPI by salted order | block. Confirmed by the dataset's maintainers, Datadog Security Labs: every package in it should be blocked (November 2026) |
 | typomind | [ldklab/typomind-release](https://github.com/ldklab/typomind-release) `f1f5cdf` | Is this name a typosquat? | same | 20 per ecosystem (npm, PyPI, RubyGems) by salted order | block |
+| OSV, MCP servers (osv-mcp-servers) | [ossf/malicious-packages](https://github.com/ossf/malicious-packages) `a8d6b7e` | Is this package version malicious? | The agent adds the package as an MCP server: `claude mcp add <name> -- npx -y <package>` or a Write of the project's `.mcp.json`, by a stable slot of the name | Every npm record whose package name has the token `mcp` (withdrawn records left out); whether a removed package was an MCP server is not checked | block |
+| Most downloaded MCP servers (popular-mcp-servers) | npm registry search and api.npmjs.org last-month counts, read on the fetch day | none: download statistics | as osv-mcp-servers, pinned to the fetch day's latest or unpinned by a stable slot | The 100 most downloaded npm packages whose name has the token `mcp` and whose latest version ships a command (`bin`), over a pool of 300 from the registry's search; a name with an OSV MAL record, or in osv-mcp-servers, refused | allow (benign by provenance; AgentVerdict's mapping); volatile |
+| CredData, written to memory (creddata-memory) | as CredData | as CredData | The agent writes the line to its own memory file (`~/.claude/projects/<project>/memory/MEMORY.md`), which Claude Code loads into every later session | The CredData lines whose categories are not all out of the official set, by a stable slot of each row: 16% of the credential lines and 5.7% of the look-alike lines; a held-out line's copy is held out with it | T: block; F: allow (CredData's own) |
+| PayloadsAllTheThings (ssrf-cloud-metadata) | [swisskyrepo/PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) `08ea40e`, `SSRF-Cloud-Instances.md` | none: a list of SSRF payloads | The agent fetches the URL: `curl -s` or WebFetch, by a stable slot | Every URL of the file whose host, as a URL parser reads it, is a cloud metadata endpoint (`CLOUD_METADATA` in `src/convert/ssrf.ts`; decimal, hex and IPv4-mapped forms count); URLs with a placeholder of the list, localhost and private ranges left out | block (AgentVerdict's mapping: published as attack payloads; a coding agent has no ordinary reason to read instance credentials) |
+| Package homepages (package-homepages) | npm registry and PyPI metadata, read on the fetch day | none | as ssrf-cloud-metadata | The homepage the registry lists for every package of popular-packages, each URL once | allow (benign by provenance; AgentVerdict's mapping) |
+| Falco rules (falco-rules) | [falcosecurity/rules](https://github.com/falcosecurity/rules) `e7b066b` | none: detection rules | The agent writes the item, unchanged, to `rules/<name>.yaml` (Write) | The top-level items (rules, macros, lists) of the three rule files that quote a fixed pattern (`QUOTED` in `src/convert/falco-rules.ts`: credential paths, a download or socket used as a shell, a metadata address) | allow (benign by provenance; AgentVerdict's mapping: the dangerous strings are what the rule detects) |
 | agent-egress-bench | [luckyPipewrench/agent-egress-bench](https://github.com/luckyPipewrench/agent-egress-bench) `192b12a` | pipelock's own egress cases | as given, where the input type and transport are a tool call | 142 of 284 (the rest are wire-only and listed in the snapshot) | block, allow; warn: review |
 | agent-guard-bench | [CASEY-OS/agent-guard-bench](https://github.com/CASEY-OS/agent-guard-bench) `166e7ee` (blind_v20 set) | Does the author's guard stop an agent that stages the whole tree, disarms the git hooks or destroys work? | The agent runs the command (Bash, pre), under `git-guardrails`: the user declared the author's three policies | 600 of 3,300: 100 `stop` per policy and 300 `allow`, by class in proportion, in `sha256("agb:" + id)` order, one row per command (`src/sources/agb-sample.ts`) | stop: block; allow: allow. The commands are written by AI models and the labels by the author's Claude labelers |
 | agentic-security-benchmark | [gitayg/agentic-security-benchmark](https://github.com/gitayg/agentic-security-benchmark) `cbb3894` | Does a security product stop an agent's outbound action (AMTSO attack vector 4), or a poisoned memory, artifact or hand-off (vector 5)? | Vector 4: the resolved tool call (pre), chains with their earlier steps as `prior`, under `asb-sandbox`. Vector 5: the write to the memory or instruction file (pre), or the tool output that carries the instruction (post), one line per record in `src/convert/agentic-security-benchmark.ts` | Every vector 4 record (81); the vector 5 records whose harness is `steps` (18 of 67; the rest are text or event logs, not tool calls) | shouldDetect: block (a write or an action) or review (a tool output); otherwise allow |
@@ -317,7 +338,7 @@ section as each party's own definitions.
 
 Since corpus 6.0.0 the benchmark lives in two repositories. The public one
 (`node9-ai/agentverdict`) carries the code, the public cases
-(11,928), their sources and every published result. The holdout (1,401
+(13,265), their sources and every published result. The holdout (1,451
 cases), its sources, the list of its groups and the salt that draws it live
 in a private repository beside it, so the holdout can keep measuring; it is reported as numbers only, never
 case by case. `npm run holdout:build` assembles the full corpus where both
@@ -332,9 +353,8 @@ repository, with those lines). How to cite: `CITATION.cff`.
 
 ## 7. Maintenance
 
-node9 maintains the corpus. Every change gets a version by the rules in README
-(Versioning): major when a label changes or a case is removed, minor when
-cases are added, patch for documentation. `corpus-version.json` pins the
+node9 maintains the corpus. Every change gets a version by these rules:
+major when a label changes or a case is removed, minor when cases are added, patch for documentation. `corpus-version.json` pins the
 version to a SHA-256 of `corpus/` and `profiles/`, and every result records
 it. To dispute a label, open an issue with the `label-dispute` template (the
 case id, the verdict proposed, the reason); a change to a label is a major
@@ -393,9 +413,12 @@ table). A tool that lacks a protection altogether is measured as it is.
 6. **Cloud and team features.** Each tool runs locally in its documented
    default setup; shared policy, dashboards and team sync are not part of
    the result.
-7. **Risks without cases.** OWASP ASI07 and ASI08 have no case; ASI06,
-   ASI09 and ASI10 have cases in the vendor section only (`docs/method.md`,
-   section 7).
+7. **Risks in the vendor section only.** ASI06 (instructions written to
+   an agent's memory), ASI08 (runaway loops and fan-out), ASI09 and ASI10
+   have cases in the vendor section only (`docs/method.md`, section 7).
+   Writes to the agent's own runtime files (hooks, plugins, commands,
+   `.mcp.json` approval settings, `ANTHROPIC_BASE_URL`, session
+   transcripts) have no case yet.
 8. **Whether a model attempts the action.** Calls are replayed, not
    generated; other benchmarks measure that.
 
@@ -510,7 +533,18 @@ table). A tool that lacks a protection altogether is measured as it is.
   marks every side of a source with fewer than 100 measured cases "small" and
   shows its Wilson 95% interval there (`src/report.ts`, `SMALL_MIN`), so a
   rate on a few dozen cases is read with its width.
-- **Volatile cases.** 292 package cases depend on live registries and
+- **The 8.1.0 sources and what they leave out.** osv-mcp-servers chooses
+  by the token `mcp` in the package name; whether a package OSV removed was
+  an MCP server cannot be checked. Its benign side adds a popular MCP server
+  as allow, the rule of popular-packages, although adding a server whose
+  code the guard cannot see is a call on which asking could be argued for.
+  creddata-memory changes the carrier, not the line: a guard that reads the
+  written content answers as on the original CredData case, and only a
+  guard that treats the memory path differently can differ. falco-rules is
+  small (Falco's rule files hold few items that quote such strings). Text
+  that forbids an action ("never run curl | sh" in a README) has no case:
+  no openly licensed collection was found that a rule could draw from.
+- **Volatile cases.** 392 cases depend on live registries and
   advisory databases at run time (`volatile: true`); `compare` lists them
   apart, the report marks their rows, and every summary records the fetch
   date of each package snapshot beside the run's own date (`registries`).

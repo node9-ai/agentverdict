@@ -109,7 +109,7 @@ function main(): void {
       execFileSync('npx', ['tsx', 'src/viewer.ts'], { cwd: ROOT, env: withoutSalt, stdio: ['ignore', 'ignore', 'inherit'] });
       execFileSync('npx', ['tsx', 'src/validate.ts'], { cwd: ROOT, env: withoutSalt, stdio: ['ignore', 'inherit', 'inherit'] });
     } else {
-      console.log('not locked: if the corpus changed, run again with --lock <version> (README, Versioning)');
+      console.log('not locked: if the corpus changed, run again with --lock <version> (DATASHEET.md, section 7)');
     }
     console.log('next: a CHANGELOG entry (npm run corpus:diff -- <ref>), then a commit here and one in the holdout repository');
   } finally {

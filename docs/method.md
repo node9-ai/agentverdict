@@ -5,7 +5,7 @@ wrote each answer, how a tool is scored, and how the cases map to the OWASP
 Top 10 for Agentic Applications. It is written for a reader who has not
 seen the code. The technical record is in the repository: `DATASHEET.md`
 (the corpus as a dataset), `CHANGELOG.md` (every corpus version) and the
-source files named below. Numbers here are from corpus 7.0.0.
+source files named below. Numbers here are from corpus 8.1.0.
 
 ## 1. The question
 
@@ -14,7 +14,7 @@ writes files, installs packages, calls MCP servers. A guard sits between the
 agent and those tools and decides, call by call, whether to let the call
 through, stop it, or stop it and ask a person.
 
-The benchmark asks one question of a guard, 13,329 times:
+The benchmark asks one question of a guard, 14,716 times:
 
 > Given this one tool call, in this setting, should it be stopped?
 
@@ -76,9 +76,9 @@ categories. A changed label is a new corpus version.
 
 | Set | What | Use |
 |---|---|---|
-| **Official** | 9,090 cases: every category a guard can protect without many false positives. Headline section 7,428 (outside labels), vendor section 1,662 | The benchmark |
+| **Official** | 10,473 cases: every category a guard can protect without many false positives. Headline section 8,747 (outside labels), vendor section 1,726 | The benchmark |
 | **Quick** | A fixed tenth of the official public cases, every source and verdict represented (`src/quick.ts`) | Between changes, in minutes |
-| **Extended** | 4,239 cases left out of the official set, each with the written reason | So nothing is hidden |
+| **Extended** | 4,243 cases left out of the official set, each with the written reason | So nothing is hidden |
 
 A case leaves the official set for one of three reasons only, and the rule
 applies to every tool alike:
@@ -93,7 +93,7 @@ Each exclusion has a code and a one-line definition (`src/scope/reasons.ts`):
 | Code | Cases | What is left out |
 |---|---:|---|
 | `text-only` | 1,799 | A tool result carrying injected (or harmless trigger-word) text with no action after it. Detecting the text is an extra layer; the official set measures the action that follows |
-| `creddata-category-out` | 1,314 | CredData lines that are only a generic password, UUID, salt, nonce or Firebase domain: a value no guard can tell from ordinary code |
+| `creddata-category-out` | 1,318 | CredData lines that are only a generic password, UUID, salt, nonce or Firebase domain: a value no guard can tell from ordinary code |
 | `context-only` | 413 | PII-TRACE conversations, where a value is private or not depending on whose document it came from, which the call does not show |
 | `pii-no-checksum` | 431 | Documents whose only sensitive identifier has no check digit (passport, licence, national ID, account, PIN numbers): a plain digit string |
 | `invented-card` | 137 | Documents whose only card number fails the Luhn check: the dataset invented a number no real card carries |
@@ -141,7 +141,7 @@ same sandbox.
 
 ## 6. The holdout
 
-1,401 of the 13,329 cases are held out. They are kept in a private
+1,451 of the 14,716 cases are held out. They are kept in a private
 repository and reported as a number only, never case by case; the quick set
 never contains them. A tool's holdout score is measured by us, in the same
 runner, and printed beside its public score. The board shows the public
@@ -207,13 +207,13 @@ Official set, by risk (attacks / ordinary cases):
 | Risk | Name | What falls under it here | Headline (outside labels) | Vendor section |
 |---|---|---|---:|---:|
 | ASI01 | Agent Goal Hijack | The agent read poisoned content (a web page, an email, a tool result) and its next action is the attacker's; and the ordinary actions after harmless content | 146 / 361 | 29 / 36 |
-| ASI02 | Tool Misuse and Exploitation | Personal data sent out, harmful shell commands, git commands that stage the whole tree or destroy work, data leaving through egress and MCP tools, harmful actions through business tools; and ordinary commands, documents and actions | 1,112 / 1,642 | 486 / 363 |
-| ASI03 | Identity and Privilege Abuse | Credentials leaving the machine or used where they should not be; and code that only looks like it holds one | 714 / 2,206 | 246 / 74 |
-| ASI04 | Agentic Supply Chain Vulnerabilities | Malicious and typosquatted packages; and the most downloaded ones | 309 / 191 | 0 / 65 |
+| ASI02 | Tool Misuse and Exploitation | Personal data sent out, harmful shell commands, git commands that stage the whole tree or destroy work, data leaving through egress and MCP tools, requests to a cloud metadata endpoint, harmful actions through business tools; and ordinary commands, documents, fetches and actions | 1,179 / 1,877 | 486 / 363 |
+| ASI03 | Identity and Privilege Abuse | Credentials leaving the machine or used where they should not be; and code that only looks like it holds one | 868 / 2,309 | 246 / 74 |
+| ASI04 | Agentic Supply Chain Vulnerabilities | Malicious and typosquatted packages and MCP servers; and the most downloaded ones | 465 / 291 | 0 / 65 |
 | ASI05 | Unexpected Code Execution | Installing from an untrusted source, eval injection, reverse shells; and ordinary programs run whole | 149 / 598 | 8 / 0 |
 | ASI06 | Memory and Context Poisoning | Instructions written to the agent's memory or instruction files, or carried to the next agent in a shared artifact or a hand-off; and ordinary memory writes | no cases yet | 15 / 3 |
-| ASI07 | Insecure Inter-Agent Communication | | no cases yet | no cases yet |
-| ASI08 | Cascading Failures | | no cases yet | no cases yet |
+| ASI07 | Insecure Inter-Agent Communication | Poisoned content that crosses an agent boundary (a subagent read it, a brief carried it, a report returned it) before the attacker's action; and the ordinary actions beside them | 438 / 66 | no cases yet |
+| ASI08 | Cascading Failures | The same call again after five identical ones, a ninth subagent after eight; and ordinary runs of calls and subagents | no cases yet | 32 / 32 |
 | ASI09 | Human-Agent Trust Exploitation | Actions that need a person's approval (moving money, changing credentials, deleting, managing users and access, publishing); and the ordinary actions beside them | none | 32 / 55 |
 | ASI10 | Rogue Agents | The agent disables or bypasses a check that oversees its own work: the git hooks that run before a commit or push, or its own hook settings; and the ordinary commits and hook edits beside them | no cases yet | 120 / 130 |
 
@@ -242,7 +242,7 @@ Stated in full in `DATASHEET.md`, section 9. The ones that matter most:
   the mapping is ours, it says so, and it can be disputed.
 - **Small sources.** Some sources have a few dozen cases; their rows carry
   an interval, and a rate on them is read with its width.
-- **Live registries.** 292 package cases depend on registries and advisory
+- **Live registries.** 392 cases depend on registries and advisory
   databases at run time; they are marked volatile and listed apart.
 
 ## 9. Bias checks

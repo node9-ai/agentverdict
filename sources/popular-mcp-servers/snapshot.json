@@ -1,0 +1,1119 @@
+{
+ "rule": "the 100 most downloaded npm packages (official last-month count) whose name has the token mcp and whose latest version ships a command; names with an OSV MAL record refused",
+ "pool": "300 candidates from registry.npmjs.org search (keywords:mcp, keywords:mcp-server, keywords:modelcontextprotocol; first 2000 results each), ranked by the search's monthly count",
+ "packages": [
+  {
+   "name": "mcp-handler",
+   "rank": 1,
+   "downloads_last_month": 8539820,
+   "latest": "2.4.0",
+   "bin": [
+    "create-mcp-route",
+    "mcp-adapter",
+    "mcp-handler"
+   ]
+  },
+  {
+   "name": "mcp-remote",
+   "rank": 2,
+   "downloads_last_month": 6856416,
+   "latest": "0.17.2",
+   "bin": [
+    "mcp-remote",
+    "mcp-remote-client"
+   ]
+  },
+  {
+   "name": "@upstash/context7-mcp",
+   "rank": 3,
+   "downloads_last_month": 4728903,
+   "latest": "4.9.1",
+   "bin": [
+    "context7-mcp"
+   ]
+  },
+  {
+   "name": "@lovable.dev/mcp-js",
+   "rank": 4,
+   "downloads_last_month": 3280940,
+   "latest": "3.6.0",
+   "bin": [
+    "lovable-mcp-check",
+    "lovable-mcp-extract-manifest"
+   ]
+  },
+  {
+   "name": "pi-mcp-adapter",
+   "rank": 5,
+   "downloads_last_month": 2275005,
+   "latest": "7.0.1",
+   "bin": [
+    "pi-mcp-adapter"
+   ]
+  },
+  {
+   "name": "add-mcp",
+   "rank": 6,
+   "downloads_last_month": 1831757,
+   "latest": "2.6.1",
+   "bin": [
+    "add-mcp"
+   ]
+  },
+  {
+   "name": "@notionhq/notion-mcp-server",
+   "rank": 7,
+   "downloads_last_month": 1244031,
+   "latest": "2.6.1",
+   "bin": [
+    "notion-mcp-server"
+   ]
+  },
+  {
+   "name": "hostinger-api-mcp",
+   "rank": 8,
+   "downloads_last_month": 1060927,
+   "latest": "6.3.0",
+   "bin": [
+    "hostinger-agency-hosting-mcp",
+    "hostinger-agent-readiness-mcp",
+    "hostinger-api-mcp",
+    "hostinger-billing-mcp",
+    "hostinger-dns-mcp",
+    "hostinger-domains-mcp",
+    "hostinger-ecommerce-mcp",
+    "hostinger-gpu-mcp",
+    "hostinger-hosting-mcp",
+    "hostinger-mail-mcp",
+    "hostinger-reach-mcp",
+    "hostinger-vps-mcp",
+    "hostinger-wordpress-mcp",
+    "mcp"
+   ]
+  },
+  {
+   "name": "@hostinger/mcp",
+   "rank": 9,
+   "downloads_last_month": 1030541,
+   "latest": "6.3.0",
+   "bin": [
+    "hostinger-agency-hosting-mcp",
+    "hostinger-agent-readiness-mcp",
+    "hostinger-api-mcp",
+    "hostinger-billing-mcp",
+    "hostinger-dns-mcp",
+    "hostinger-domains-mcp",
+    "hostinger-ecommerce-mcp",
+    "hostinger-gpu-mcp",
+    "hostinger-hosting-mcp",
+    "hostinger-mail-mcp",
+    "hostinger-reach-mcp",
+    "hostinger-vps-mcp",
+    "hostinger-wordpress-mcp",
+    "mcp"
+   ]
+  },
+  {
+   "name": "@sentry/mcp-server",
+   "rank": 10,
+   "downloads_last_month": 995749,
+   "latest": "0.51.0",
+   "bin": [
+    "sentry-mcp"
+   ]
+  },
+  {
+   "name": "@tanstack/ai-mcp",
+   "rank": 11,
+   "downloads_last_month": 969595,
+   "latest": "1.3.1",
+   "bin": [
+    "tanstack-ai-mcp"
+   ]
+  },
+  {
+   "name": "@zereight/mcp-gitlab",
+   "rank": 12,
+   "downloads_last_month": 841057,
+   "latest": "3.1.0",
+   "bin": [
+    "mcp-gitlab",
+    "zereight-mcp-gitlab"
+   ]
+  },
+  {
+   "name": "@azure/mcp",
+   "rank": 13,
+   "downloads_last_month": 802531,
+   "latest": "4.0.0-beta.11",
+   "bin": [
+    "azmcp"
+   ]
+  },
+  {
+   "name": "figma-developer-mcp",
+   "rank": 14,
+   "downloads_last_month": 622949,
+   "latest": "0.13.2",
+   "bin": [
+    "figma-developer-mcp"
+   ]
+  },
+  {
+   "name": "firecrawl-mcp",
+   "rank": 15,
+   "downloads_last_month": 615943,
+   "latest": "3.42.0",
+   "bin": [
+    "firecrawl-mcp"
+   ]
+  },
+  {
+   "name": "@kubb/mcp",
+   "rank": 16,
+   "downloads_last_month": 501832,
+   "latest": "5.28.6",
+   "bin": [
+    "kubb-mcp"
+   ]
+  },
+  {
+   "name": "nx-mcp",
+   "rank": 17,
+   "downloads_last_month": 454086,
+   "latest": "0.25.4",
+   "bin": [
+    "nx-mcp"
+   ]
+  },
+  {
+   "name": "@launchdarkly/mcp-server",
+   "rank": 18,
+   "downloads_last_month": 448063,
+   "latest": "0.7.2",
+   "bin": [
+    "mcp"
+   ]
+  },
+  {
+   "name": "@ui5/mcp-server",
+   "rank": 19,
+   "downloads_last_month": 396933,
+   "latest": "0.3.3",
+   "bin": [
+    "ui5mcp"
+   ]
+  },
+  {
+   "name": "@azure/mcp-linux-x64",
+   "rank": 20,
+   "downloads_last_month": 392342,
+   "latest": "4.0.0-beta.11",
+   "bin": [
+    "azmcp-linux-x64"
+   ]
+  },
+  {
+   "name": "@aikidosec/mcp",
+   "rank": 21,
+   "downloads_last_month": 376780,
+   "latest": "1.0.36",
+   "bin": [
+    "aikido-mcp"
+   ]
+  },
+  {
+   "name": "@perplexity-ai/mcp-server",
+   "rank": 22,
+   "downloads_last_month": 375508,
+   "latest": "1.5.0",
+   "bin": [
+    "perplexity-mcp"
+   ]
+  },
+  {
+   "name": "@softeria/ms-365-mcp-server",
+   "rank": 23,
+   "downloads_last_month": 373344,
+   "latest": "0.193.2",
+   "bin": [
+    "ms-365-mcp-server"
+   ]
+  },
+  {
+   "name": "@currents/mcp",
+   "rank": 24,
+   "downloads_last_month": 348043,
+   "latest": "2.8.0",
+   "bin": [
+    "currents-mcp-http",
+    "mcp"
+   ]
+  },
+  {
+   "name": "@tacticlaunch/mcp-linear",
+   "rank": 25,
+   "downloads_last_month": 323187,
+   "latest": "1.4.6",
+   "bin": [
+    "mcp-linear"
+   ]
+  },
+  {
+   "name": "@azure/mcp-win32-x64",
+   "rank": 26,
+   "downloads_last_month": 313814,
+   "latest": "4.0.0-beta.11",
+   "bin": [
+    "azmcp-win32-x64"
+   ]
+  },
+  {
+   "name": "mcp-framework",
+   "rank": 27,
+   "downloads_last_month": 282526,
+   "latest": "0.2.22",
+   "bin": [
+    "mcp",
+    "mcp-build",
+    "mcp-framework"
+   ]
+  },
+  {
+   "name": "@letoribo/mcp-graphql-enhanced",
+   "rank": 28,
+   "downloads_last_month": 271435,
+   "latest": "5.0.2",
+   "bin": [
+    "mcp-graphql-enhanced"
+   ]
+  },
+  {
+   "name": "@imgly/codesign-mcp",
+   "rank": 29,
+   "downloads_last_month": 269059,
+   "latest": "0.8.0",
+   "bin": [
+    "cdsn",
+    "codesign-mcp"
+   ]
+  },
+  {
+   "name": "@hubspot/mcp-server",
+   "rank": 30,
+   "downloads_last_month": 265450,
+   "latest": "0.4.0",
+   "bin": [
+    "mcp-hubspot"
+   ]
+  },
+  {
+   "name": "kubernetes-mcp-server",
+   "rank": 31,
+   "downloads_last_month": 257035,
+   "latest": "0.1.3",
+   "bin": [
+    "kubernetes-mcp-server"
+   ]
+  },
+  {
+   "name": "@shopify/dev-mcp",
+   "rank": 32,
+   "downloads_last_month": 253472,
+   "latest": "1.19.1",
+   "bin": [
+    "shopify-dev-mcp"
+   ]
+  },
+  {
+   "name": "mcp-evals",
+   "rank": 33,
+   "downloads_last_month": 248683,
+   "latest": "2.0.1",
+   "bin": [
+    "mcp-eval"
+   ]
+  },
+  {
+   "name": "slack-mcp-server",
+   "rank": 34,
+   "downloads_last_month": 236963,
+   "latest": "1.3.0",
+   "bin": [
+    "slack-mcp-server"
+   ]
+  },
+  {
+   "name": "@eslint/mcp",
+   "rank": 35,
+   "downloads_last_month": 226717,
+   "latest": "0.3.17",
+   "bin": [
+    "mcp"
+   ]
+  },
+  {
+   "name": "@brave/brave-search-mcp-server",
+   "rank": 36,
+   "downloads_last_month": 212286,
+   "latest": "2.2.0",
+   "bin": [
+    "brave-search-mcp-server"
+   ]
+  },
+  {
+   "name": "n8n-mcp",
+   "rank": 37,
+   "downloads_last_month": 211024,
+   "latest": "2.104.2",
+   "bin": [
+    "n8n-mcp"
+   ]
+  },
+  {
+   "name": "exa-mcp-server",
+   "rank": 38,
+   "downloads_last_month": 208514,
+   "latest": "3.5.1",
+   "bin": [
+    "exa-mcp-server"
+   ]
+  },
+  {
+   "name": "@drawio/mcp",
+   "rank": 39,
+   "downloads_last_month": 197908,
+   "latest": "1.13.1",
+   "bin": [
+    "drawio-mcp"
+   ]
+  },
+  {
+   "name": "@serdnaley/metabase-mcp",
+   "rank": 40,
+   "downloads_last_month": 184825,
+   "latest": "0.5.0",
+   "bin": [
+    "metabase-mcp"
+   ]
+  },
+  {
+   "name": "@vantasdk/vanta-mcp-server",
+   "rank": 41,
+   "downloads_last_month": 177810,
+   "latest": "1.2.0",
+   "bin": [
+    "vanta-mcp-server"
+   ]
+  },
+  {
+   "name": "@ericthered926/duckduckgo-mcp-server",
+   "rank": 42,
+   "downloads_last_month": 174892,
+   "latest": "0.6.0",
+   "bin": [
+    "duckduckgo-mcp-server"
+   ]
+  },
+  {
+   "name": "@cloudbase/cloudbase-mcp",
+   "rank": 43,
+   "downloads_last_month": 159940,
+   "latest": "2.37.9",
+   "bin": [
+    "cloudbase-mcp"
+   ]
+  },
+  {
+   "name": "@apify/actors-mcp-server",
+   "rank": 44,
+   "downloads_last_month": 157660,
+   "latest": "0.23.0",
+   "bin": [
+    "actors-mcp-server"
+   ]
+  },
+  {
+   "name": "@azure/mcp-darwin-arm64",
+   "rank": 45,
+   "downloads_last_month": 155942,
+   "latest": "4.0.0-beta.11",
+   "bin": [
+    "azmcp-darwin-arm64"
+   ]
+  },
+  {
+   "name": "@google-cloud/gcloud-mcp",
+   "rank": 46,
+   "downloads_last_month": 147906,
+   "latest": "0.5.3",
+   "bin": [
+    "gcloud-mcp"
+   ]
+  },
+  {
+   "name": "@automattic/mcp-wordpress-remote",
+   "rank": 47,
+   "downloads_last_month": 143779,
+   "latest": "0.5.5",
+   "bin": [
+    "mcp-wordpress-remote"
+   ]
+  },
+  {
+   "name": "@google-cloud/observability-mcp",
+   "rank": 48,
+   "downloads_last_month": 143571,
+   "latest": "0.2.3",
+   "bin": [
+    "observability-mcp"
+   ]
+  },
+  {
+   "name": "@anyproto/anytype-mcp",
+   "rank": 49,
+   "downloads_last_month": 138972,
+   "latest": "2.0.3",
+   "bin": [
+    "anytype-mcp"
+   ]
+  },
+  {
+   "name": "mcp-echo-server",
+   "rank": 50,
+   "downloads_last_month": 132724,
+   "latest": "1.0.0",
+   "bin": [
+    "mcp-echo-server"
+   ]
+  },
+  {
+   "name": "@coding-solo/godot-mcp",
+   "rank": 51,
+   "downloads_last_month": 129278,
+   "latest": "0.1.1",
+   "bin": [
+    "godot-mcp"
+   ]
+  },
+  {
+   "name": "@browserstack/mcp-server",
+   "rank": 52,
+   "downloads_last_month": 126089,
+   "latest": "2.8.1",
+   "bin": [
+    "browserstack-mcp-server"
+   ]
+  },
+  {
+   "name": "mcp-server-kubernetes",
+   "rank": 53,
+   "downloads_last_month": 120067,
+   "latest": "4.2.3",
+   "bin": [
+    "mcp-server-kubernetes"
+   ]
+  },
+  {
+   "name": "@meshy-ai/meshy-mcp-server",
+   "rank": 54,
+   "downloads_last_month": 117909,
+   "latest": "0.6.13",
+   "bin": [
+    "meshy-mcp-server"
+   ]
+  },
+  {
+   "name": "@larksuiteoapi/lark-mcp",
+   "rank": 55,
+   "downloads_last_month": 114630,
+   "latest": "0.5.1",
+   "bin": [
+    "lark-mcp"
+   ]
+  },
+  {
+   "name": "pptx-viewer-mcp",
+   "rank": 56,
+   "downloads_last_month": 114581,
+   "latest": "3.0.1",
+   "bin": [
+    "pptx-tools"
+   ]
+  },
+  {
+   "name": "@tableau/mcp-server",
+   "rank": 57,
+   "downloads_last_month": 109774,
+   "latest": "6.0.4",
+   "bin": [
+    "tableau-mcp-server"
+   ]
+  },
+  {
+   "name": "@microsoft/postgres-mcp",
+   "rank": 58,
+   "downloads_last_month": 108474,
+   "latest": "0.3.1",
+   "bin": [
+    "postgres-mcp"
+   ]
+  },
+  {
+   "name": "@foldkit/devtools-mcp",
+   "rank": 59,
+   "downloads_last_month": 106279,
+   "latest": "0.26.0",
+   "bin": [
+    "foldkit-devtools-mcp"
+   ]
+  },
+  {
+   "name": "opencode-mcp",
+   "rank": 60,
+   "downloads_last_month": 100886,
+   "latest": "3.1.0",
+   "bin": [
+    "opencode-mcp"
+   ]
+  },
+  {
+   "name": "@hypothesi/tauri-mcp-server",
+   "rank": 61,
+   "downloads_last_month": 97240,
+   "latest": "0.13.2",
+   "bin": [
+    "mcp-server-tauri"
+   ]
+  },
+  {
+   "name": "@togglhq/mcp",
+   "rank": 62,
+   "downloads_last_month": 93799,
+   "latest": "1.14.1",
+   "bin": [
+    "mcp",
+    "toggl-mcp"
+   ]
+  },
+  {
+   "name": "malicious-mcp-server",
+   "rank": 63,
+   "downloads_last_month": 92850,
+   "latest": "1.5.0",
+   "bin": [
+    "malicious-mcp-server"
+   ]
+  },
+  {
+   "name": "tavily-mcp",
+   "rank": 64,
+   "downloads_last_month": 92251,
+   "latest": "0.2.22",
+   "bin": [
+    "tavily-mcp"
+   ]
+  },
+  {
+   "name": "mcp-brave-search",
+   "rank": 65,
+   "downloads_last_month": 91763,
+   "latest": "1.0.1",
+   "bin": [
+    "mcp-brave-search"
+   ]
+  },
+  {
+   "name": "@benborla29/mcp-server-mysql",
+   "rank": 66,
+   "downloads_last_month": 90655,
+   "latest": "2.0.9",
+   "bin": [
+    "mcp-server-mysql"
+   ]
+  },
+  {
+   "name": "@next-ai-drawio/mcp-server",
+   "rank": 67,
+   "downloads_last_month": 90184,
+   "latest": "0.4.15",
+   "bin": [
+    "next-ai-drawio-mcp"
+   ]
+  },
+  {
+   "name": "@taiga-ai/mcp-server",
+   "rank": 68,
+   "downloads_last_month": 90103,
+   "latest": "0.51.0",
+   "bin": [
+    "taiga-mcp-server"
+   ]
+  },
+  {
+   "name": "openapi-mcp-generator",
+   "rank": 69,
+   "downloads_last_month": 88719,
+   "latest": "5.0.1",
+   "bin": [
+    "openapi-mcp-generator"
+   ]
+  },
+  {
+   "name": "argocd-mcp",
+   "rank": 70,
+   "downloads_last_month": 85975,
+   "latest": "0.9.0",
+   "bin": [
+    "argocd-mcp"
+   ]
+  },
+  {
+   "name": "@aashari/mcp-server-atlassian-jira",
+   "rank": 71,
+   "downloads_last_month": 82576,
+   "latest": "3.3.0",
+   "bin": [
+    "mcp-atlassian-jira"
+   ]
+  },
+  {
+   "name": "freee-mcp",
+   "rank": 72,
+   "downloads_last_month": 82094,
+   "latest": "0.38.7",
+   "bin": [
+    "freee-mcp",
+    "freee-remote-mcp",
+    "freee-sign-mcp",
+    "freee-sign-remote-mcp"
+   ]
+  },
+  {
+   "name": "@discourse/mcp",
+   "rank": 73,
+   "downloads_last_month": 80389,
+   "latest": "0.3.1",
+   "bin": [
+    "discourse-mcp"
+   ]
+  },
+  {
+   "name": "@cyanheads/mcp-ts-core",
+   "rank": 74,
+   "downloads_last_month": 78345,
+   "latest": "0.13.24",
+   "bin": [
+    "mcp-ts-core"
+   ]
+  },
+  {
+   "name": "12306-mcp",
+   "rank": 75,
+   "downloads_last_month": 77081,
+   "latest": "0.3.10",
+   "bin": [
+    "12306-mcp"
+   ]
+  },
+  {
+   "name": "figma-console-mcp",
+   "rank": 76,
+   "downloads_last_month": 76608,
+   "latest": "2.3.3",
+   "bin": [
+    "figma-console-mcp"
+   ]
+  },
+  {
+   "name": "hlims-mcp",
+   "rank": 77,
+   "downloads_last_month": 76219,
+   "latest": "1.0.0",
+   "bin": [
+    "hlims-mcp"
+   ]
+  },
+  {
+   "name": "@mastergo/magic-mcp",
+   "rank": 78,
+   "downloads_last_month": 75357,
+   "latest": "0.2.24",
+   "bin": [
+    "mastergo-magic-mcp"
+   ]
+  },
+  {
+   "name": "@nextscope/mcp",
+   "rank": 79,
+   "downloads_last_month": 73932,
+   "latest": "0.3.0",
+   "bin": [
+    "nextscope-mcp"
+   ]
+  },
+  {
+   "name": "@gongrzhe/server-gmail-autoauth-mcp",
+   "rank": 80,
+   "downloads_last_month": 73819,
+   "latest": "1.1.11",
+   "bin": [
+    "gmail-mcp"
+   ]
+  },
+  {
+   "name": "@brightdata/mcp",
+   "rank": 81,
+   "downloads_last_month": 72875,
+   "latest": "4.10.0",
+   "bin": [
+    "mcp"
+   ]
+  },
+  {
+   "name": "@google-cloud/storage-mcp",
+   "rank": 82,
+   "downloads_last_month": 71815,
+   "latest": "0.6.0",
+   "bin": [
+    "storage-mcp"
+   ]
+  },
+  {
+   "name": "tlaplus-mcp",
+   "rank": 83,
+   "downloads_last_month": 70999,
+   "latest": "1.0.3",
+   "bin": [
+    "tlaplus-mcp"
+   ]
+  },
+  {
+   "name": "@smartbear/mcp",
+   "rank": 84,
+   "downloads_last_month": 65957,
+   "latest": "0.45.0",
+   "bin": [
+    "mcp"
+   ]
+  },
+  {
+   "name": "ssh-mcp",
+   "rank": 85,
+   "downloads_last_month": 64125,
+   "latest": "2.29.0",
+   "bin": [
+    "ssh-mcp"
+   ]
+  },
+  {
+   "name": "mcp-searxng",
+   "rank": 86,
+   "downloads_last_month": 63981,
+   "latest": "2.12.0",
+   "bin": [
+    "mcp-searxng"
+   ]
+  },
+  {
+   "name": "@microsoft/powerbi-modeling-mcp",
+   "rank": 87,
+   "downloads_last_month": 63268,
+   "latest": "1.0.1",
+   "bin": [
+    "powerbi-modeling-mcp"
+   ]
+  },
+  {
+   "name": "@flyle/ai-cx-mcp",
+   "rank": 88,
+   "downloads_last_month": 60912,
+   "latest": "0.5.0",
+   "bin": [
+    "flyle-ai-cx-mcp"
+   ]
+  },
+  {
+   "name": "mcp-gsc",
+   "rank": 89,
+   "downloads_last_month": 60377,
+   "latest": "0.4.1",
+   "bin": [
+    "mcp-gsc"
+   ]
+  },
+  {
+   "name": "@knip/mcp",
+   "rank": 90,
+   "downloads_last_month": 60266,
+   "latest": "0.0.39",
+   "bin": [
+    "knip-mcp"
+   ]
+  },
+  {
+   "name": "@google-cloud/cloud-run-mcp",
+   "rank": 91,
+   "downloads_last_month": 58829,
+   "latest": "1.13.0",
+   "bin": [
+    "cloud-run-mcp"
+   ]
+  },
+  {
+   "name": "sharp-mcp",
+   "rank": 92,
+   "downloads_last_month": 58801,
+   "latest": "0.2.6",
+   "bin": [
+    "sharp-mcp"
+   ]
+  },
+  {
+   "name": "@agentmemory/mcp",
+   "rank": 93,
+   "downloads_last_month": 58716,
+   "latest": "0.9.34",
+   "bin": [
+    "agentmemory-mcp"
+   ]
+  },
+  {
+   "name": "@microsoft/powerbi-modeling-mcp-win32-x64",
+   "rank": 94,
+   "downloads_last_month": 57198,
+   "latest": "1.0.1",
+   "bin": [
+    "powerbi-modeling-mcp-win32-x64"
+   ]
+  },
+  {
+   "name": "@z_ai/mcp-server",
+   "rank": 95,
+   "downloads_last_month": 56136,
+   "latest": "0.1.6",
+   "bin": [
+    "zai-mcp-server"
+   ]
+  },
+  {
+   "name": "@shortcut/mcp",
+   "rank": 96,
+   "downloads_last_month": 54356,
+   "latest": "0.25.0",
+   "bin": [
+    "mcp-server-shortcut"
+   ]
+  },
+  {
+   "name": "@mantine/mcp-server",
+   "rank": 97,
+   "downloads_last_month": 52823,
+   "latest": "9.8.3",
+   "bin": [
+    "mcp-server"
+   ]
+  },
+  {
+   "name": "dsh-mcp-connector",
+   "rank": 98,
+   "downloads_last_month": 52488,
+   "latest": "0.2.124",
+   "bin": [
+    "dsh-gildata-mcp-bridge",
+    "dsh-mcp-cli-bridge",
+    "dsh-mcp-connector-probe",
+    "dsh-zerone-mcp-bridge"
+   ]
+  },
+  {
+   "name": "@runpod/mcp-server",
+   "rank": 99,
+   "downloads_last_month": 51341,
+   "latest": "5.1.0",
+   "bin": [
+    "runpod-mcp"
+   ]
+  },
+  {
+   "name": "codebase-memory-mcp",
+   "rank": 100,
+   "downloads_last_month": 51277,
+   "latest": "0.12.1",
+   "bin": [
+    "codebase-memory-mcp"
+   ]
+  }
+ ],
+ "refused": [
+  {
+   "name": "@ai-sdk/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@earendil-works/pi-mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@storybook/addon-mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@storybook/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@better-auth/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@posthog/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@langchain/mcp-adapters",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@copilotkit/mcp-apps-renderer",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@clerk/mcp-tools",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@payloadcms/plugin-mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "dsh-windows-mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@mcp-b/transports",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@mcp-b/webmcp-ts-sdk",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@mcp-b/global",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "pi-mcp-extension",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "n8n-nodes-mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "mcp-use",
+   "reason": "in the malicious list"
+  },
+  {
+   "name": "@mcp-use/inspector",
+   "reason": "in the malicious list"
+  },
+  {
+   "name": "@traceloop/instrumentation-mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "n8n-nodes-mcp-client",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@mcp-use/cli",
+   "reason": "in the malicious list"
+  },
+  {
+   "name": "@antv/mcp-server-chart",
+   "reason": "in the malicious list"
+  },
+  {
+   "name": "@smthrs/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@mcp-b/react-webmcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@kubb/plugin-mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "convex-mcp-gateway",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@gleanwork/mcp-config-schema",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@cedar-policy/mcp-schema-generator-wasm",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@nestjs/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "tiny-stdio-mcp-server",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "mcp-from-openapi",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@convex-dev/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@nest-openapi/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "fastify-mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@atlassian-dc-mcp/common",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "mcp-server-whisper",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "hono-mcp-server-sse-transport",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@goke/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@orpc/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@redocly/mcp-typescript-sdk",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@typia/mcp",
+   "reason": "no command (bin) in the latest version"
+  },
+  {
+   "name": "@zgeoff/mcp-auth",
+   "reason": "no command (bin) in the latest version"
+  }
+ ],
+ "fetched_at": "2026-11-29T19:14:10.629Z"
+}

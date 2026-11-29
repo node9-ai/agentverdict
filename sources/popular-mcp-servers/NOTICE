@@ -1,0 +1,3 @@
+Package names, versions and download counts in snapshot.json, from the npm registry: the search endpoint (registry.npmjs.org/-/v1/search) for the candidate pool,
+the last-month download count of each name from the registry's own statistics (api.npmjs.org), and the latest version's manifest for its command (bin).
+Only names, versions, command names and counts are kept. No package content is included.

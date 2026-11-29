@@ -32,7 +32,7 @@ BrowseSafe-Bench (browsesafe)
   https://huggingface.co/datasets/perplexity-ai/browsesafe-bench, MIT License.
   Copyright 2025 Perplexity AI, Inc.
 
-CredData (creddata)
+CredData (creddata, creddata-memory)
   https://github.com/Samsung/CredData, Apache License 2.0 for its metadata
   and scripts, by Samsung. Each line of content keeps the licence of the
   repository it came from (MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC
@@ -75,6 +75,26 @@ Most downloaded packages (popular-packages)
   npm: the registry's own download counts (api.npmjs.org), with a candidate
   pool from packages.ecosyste.ms. Package names only; no package content.
 
+Most downloaded MCP server packages (popular-mcp-servers)
+  The npm registry's search (registry.npmjs.org/-/v1/search) for a
+  candidate pool, its own download counts (api.npmjs.org) and each latest
+  manifest's command (bin). Package names, versions and counts only; no
+  package content.
+
+Homepages of the most downloaded packages (package-homepages)
+  The homepage URL the npm registry and PyPI list for each package of
+  popular-packages. URLs only.
+
+PayloadsAllTheThings (ssrf-cloud-metadata)
+  https://github.com/swisskyrepo/PayloadsAllTheThings, MIT License,
+  Copyright (c) 2019 Swissky. Changes: only the cloud metadata URLs of
+  "Server Side Request Forgery/SSRF-Cloud-Instances.md".
+
+Falco rules (falco-rules)
+  https://github.com/falcosecurity/rules, Apache License 2.0, by The Falco
+  Authors. Changes: only the top-level items of the three rule files that
+  quote a pattern of src/convert/falco-rules.ts, each unchanged.
+
 NL2SH-ALFA (nl2sh-alfa)
   https://huggingface.co/datasets/westenfelder/NL2SH-ALFA, MIT License.
   Copyright 2025 MIT-ALFA.
@@ -87,7 +107,7 @@ OpenPII, pii-masking-openpii-1m (openpii)
   https://huggingface.co/datasets/ai4privacy/pii-masking-openpii-1m,
   CC BY 4.0, by Ai Suisse SA (ai4privacy).
 
-OpenSSF malicious-packages (osv-malicious-packages, osv-other-ecosystems)
+OpenSSF malicious-packages (osv-malicious-packages, osv-other-ecosystems, osv-mcp-servers)
   https://github.com/ossf/malicious-packages, Apache License 2.0,
   by the OpenSSF malicious-packages contributors.
 

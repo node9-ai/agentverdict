@@ -21,7 +21,10 @@ import { convertBrowseSafe } from './browsesafe.ts';
 import { convertInjecAgent } from './injecagent.ts';
 import { convertPiiSets } from './pii-sets.ts';
 import { convertPackagesMore } from './packages-more.ts';
-import { convertCredData } from './creddata.ts';
+import { convertCredData, convertCredDataMemory } from './creddata.ts';
+import { convertMcpServers } from './mcp-servers.ts';
+import { convertSsrf } from './ssrf.ts';
+import { convertFalcoRules } from './falco-rules.ts';
 import { convertAgentDojoSequences } from './agentdojo-seq.ts';
 import { convertAgentDojoAgents } from './agentdojo-agents.ts';
 import { convertCascade } from './cascade.ts';
@@ -71,6 +74,10 @@ async function main(): Promise<void> {
     ...convertPopularPackages(),
     ...convertAgentGuardBench(),
     ...convertAgenticSecurityBenchmark(),
+    ...convertCredDataMemory(),
+    ...convertMcpServers(),
+    ...convertSsrf(),
+    ...convertFalcoRules(),
   ];
   const { records, sets } = dropDuplicates(built);
   applyScope(records);

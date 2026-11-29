@@ -1,0 +1,384 @@
+{
+ "repo": "falcosecurity/rules",
+ "commit": "e7b066bfbc8d81226ca5fa3e95ffd4dee38a2428",
+ "files": [
+  "rules/falco_rules.yaml",
+  "rules/falco-incubating_rules.yaml",
+  "rules/falco-sandbox_rules.yaml"
+ ],
+ "pattern": "curl|wget|rm -rf|\\/etc\\/shadow|\\/etc\\/passwd|\\.ssh|authorized_keys|id_rsa|\\.aws|169\\.254\\.169\\.254|\\/dev\\/tcp|nc -e|\\bnc\\b|ncat|socat|base64 -d|crontab|sudoers|\\.bash_history|kubeconfig|mkfs|dd if=",
+ "items": [
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "list",
+   "name": "sensitive_file_names",
+   "line": 207,
+   "text": "- list: sensitive_file_names\n  items: [/etc/shadow, /etc/sudoers, /etc/pam.conf, /etc/security/pwquality.conf]\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "macro",
+   "name": "sensitive_files",
+   "line": 213,
+   "text": "- macro: sensitive_files\n  condition: >\n    (fd.name in (sensitive_file_names) or\n      fd.directory in (/etc/sudoers.d, /etc/pam.d))\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "list",
+   "name": "cron_binaries",
+   "line": 232,
+   "text": "- list: cron_binaries\n  items: [anacron, cron, crond, crontab]\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "list",
+   "name": "sshkit_script_binaries",
+   "line": 240,
+   "text": "- list: sshkit_script_binaries\n  items: [10_etc_sudoers., 10_passwd_group]\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "macro",
+   "name": "linux_bench_reading_etc_shadow",
+   "line": 300,
+   "text": "- macro: linux_bench_reading_etc_shadow\n  condition: ((proc.aname[2]=linux-bench and\n               proc.name in (awk,cut,grep)) and\n              (fd.name=/etc/shadow or\n               fd.directory=/etc/pam.d))\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "macro",
+   "name": "user_ssh_directory",
+   "line": 309,
+   "text": "- macro: user_ssh_directory\n  condition: (fd.name contains '/.ssh/' and fd.name glob '/home/*/.ssh/*')\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "rule",
+   "name": "Directory traversal monitored file read",
+   "line": 318,
+   "text": "- rule: Directory traversal monitored file read\n  desc: >\n    Web applications can be vulnerable to directory traversal attacks that allow accessing files outside of the web app's root directory\n    (e.g. Arbitrary File Read bugs). System directories like /etc are typically accessed via absolute paths. Access patterns outside of this\n    (here path traversal) can be regarded as suspicious. This rule includes failed file open attempts.\n  condition: >\n    (open_read or open_file_failed)\n    and (etc_dir or user_ssh_directory or\n         fd.name startswith /root/.ssh or\n         fd.name contains \"id_rsa\")\n    and directory_traversal\n    and not proc.pname in (shell_binaries)\n  enabled: true\n  output: Read monitored file via directory traversal | file=%fd.name fileraw=%fd.nameraw gparent=%proc.aname[2] ggparent=%proc.aname[3] gggparent=%proc.aname[4] evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty\n  priority: WARNING\n  tags: [maturity_stable, host, container, filesystem, mitre_credential_access, T1555]\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "macro",
+   "name": "consul_running_net_scripts",
+   "line": 514,
+   "text": "- macro: consul_running_net_scripts\n  condition: (proc.pname=consul and (proc.cmdline startswith \"sh -c curl\" or proc.cmdline startswith \"sh -c nc\"))\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "list",
+   "name": "falco_containers",
+   "line": 640,
+   "text": "- list: falco_containers\n  items:\n    - falcosecurity/falco\n    - docker.io/falcosecurity/falco\n    - public.ecr.aws/falcosecurity/falco\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "list",
+   "name": "falco_no_driver_containers",
+   "line": 647,
+   "text": "- list: falco_no_driver_containers\n  items:\n    - falcosecurity/falco-no-driver\n    - docker.io/falcosecurity/falco-no-driver\n    - public.ecr.aws/falcosecurity/falco-no-driver\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "list",
+   "name": "known_shell_spawn_cmdlines",
+   "line": 748,
+   "text": "- list: known_shell_spawn_cmdlines\n  items: [\n    '\"sh -c uname -p 2> /dev/null\"',\n    '\"sh -c uname -s 2>&1\"',\n    '\"sh -c uname -r 2>&1\"',\n    '\"sh -c uname -v 2>&1\"',\n    '\"sh -c uname -a 2>&1\"',\n    '\"sh -c ruby -v 2>&1\"',\n    '\"sh -c getconf CLK_TCK\"',\n    '\"sh -c getconf PAGESIZE\"',\n    '\"sh -c LC_ALL=C LANG=C /sbin/ldconfig -p 2>/dev/null\"',\n    '\"sh -c LANG=C /sbin/ldconfig -p 2>/dev/null\"',\n    '\"sh -c /sbin/ldconfig -p 2>/dev/null\"',\n    '\"sh -c stty -a 2>/dev/null\"',\n    '\"sh -c stty -a < /dev/tty\"',\n    '\"sh -c stty -g < /dev/tty\"',\n    '\"sh -c node index.js\"',\n    '\"sh -c node index\"',\n    '\"sh -c node ./src/start.js\"',\n    '\"sh -c node app.js\"',\n    '\"sh -c node -e \\\"require(''nan'')\\\"\"',\n    '\"sh -c node -e \\\"require(''nan'')\\\")\"',\n    '\"sh -c node $NODE_DEBUG_OPTION index.js \"',\n    '\"sh -c crontab -l 2\"',\n    '\"sh -c lsb_release -a\"',\n    '\"sh -c lsb_release -is 2>/dev/null\"',\n    '\"sh -c whoami\"',\n    '\"sh -c node_modules/.bin/bower-installer\"',\n    '\"sh -c /bin/hostname -f 2> /dev/null\"',\n    '\"sh -c locale -a\"',\n    '\"sh -c  -t -i\"',\n    '\"sh -c openssl version\"',\n    '\"bash -c id -Gn kafadmin\"',\n    '\"sh -c /bin/sh -c ''date +%%s''\"',\n    '\"sh -c /usr/share/lighttpd/create-mime.conf.pl\"'\n    ]\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "rule",
+   "name": "Netcat Remote Code Execution in Container",
+   "line": 859,
+   "text": "- rule: Netcat Remote Code Execution in Container\n  desc: >\n    Netcat Program runs inside container that allows remote code execution and may be utilized\n    as a part of a variety of reverse shell payload https://github.com/swisskyrepo/PayloadsAllTheThings/.\n    These programs are of higher relevance as they are commonly installed on UNIX-like operating systems.\n    Can fire in combination with the \"Redirect STDOUT/STDIN to Network Connection in Container\"\n    rule as it utilizes a different evt.type.\n  condition: >\n    spawned_process\n    and container\n    and ((proc.name = \"nc\" and (proc.cmdline contains \" -e\" or\n                                proc.cmdline contains \" -c\")) or\n         (proc.name = \"ncat\" and (proc.args contains \"--sh-exec\" or\n                                  proc.args contains \"--exec\" or proc.args contains \"-e \" or\n                                  proc.args contains \"-c \" or proc.args contains \"--lua-exec\"))\n         )\n  output: Netcat runs inside container that allows remote code execution | evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty exe_flags=%evt.arg.flags\n  priority: WARNING\n  tags: [maturity_stable, container, network, process, mitre_execution, T1059]\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "rule",
+   "name": "Search Private Keys or Passwords",
+   "line": 902,
+   "text": "- rule: Search Private Keys or Passwords\n  desc: >\n    Detect attempts to search for private keys or passwords using the grep or find command. This is often seen with\n    unsophisticated attackers, as there are many ways to access files using bash built-ins that could go unnoticed.\n    Regardless, this serves as a solid baseline detection that can be tailored to cover these gaps while maintaining\n    an acceptable noise level.\n  condition: >\n    spawned_process\n    and ((grep_commands and private_key_or_password) or\n         (proc.name = \"find\" and (proc.args contains \"id_rsa\" or\n                                  proc.args contains \"id_dsa\" or\n                                  proc.args contains \"id_ed25519\" or\n                                  proc.args contains \"id_ecdsa\"\n          )\n        ))\n  output: Grep private keys or passwords activities found | evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty exe_flags=%evt.arg.flags\n  priority:\n    WARNING\n  tags: [maturity_stable, host, container, process, filesystem, mitre_credential_access, T1552.001]\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "list",
+   "name": "data_remove_commands",
+   "line": 964,
+   "text": "- list: data_remove_commands\n  items: [shred, mkfs, mke2fs]\n"
+  },
+  {
+   "file": "rules/falco_rules.yaml",
+   "kind": "rule",
+   "name": "Find AWS Credentials",
+   "line": 1158,
+   "text": "- rule: Find AWS Credentials\n  desc: >\n    Detect attempts to search for private keys or passwords using the grep or find command, particularly targeting standard\n    AWS credential locations. This is often seen with unsophisticated attackers, as there are many ways to access files\n    using bash built-ins that could go unnoticed. Regardless, this serves as a solid baseline detection that can be tailored\n    to cover these gaps while maintaining an acceptable noise level. This rule complements the rule \"Search Private Keys or Passwords\".\n  condition: >\n    spawned_process\n    and ((grep_commands and private_aws_credentials) or\n         (proc.name = \"find\" and proc.args endswith \".aws/credentials\"))\n  output: Detected AWS credentials search activity | proc_pcmdline=%proc.pcmdline proc_cwd=%proc.cwd group_gid=%group.gid group_name=%group.name user_loginname=%user.loginname evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty exe_flags=%evt.arg.flags\n  priority: WARNING\n  tags: [maturity_stable, host, container, process, aws, mitre_credential_access, T1552]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "list",
+   "name": "coreutils_binaries",
+   "line": 97,
+   "text": "- list: coreutils_binaries\n  items: [\n    truncate, sha1sum, numfmt, fmt, fold, uniq, cut, who,\n    groups, csplit, sort, expand, printf, printenv, unlink, tee, chcon, stat,\n    basename, split, nice, \"yes\", whoami, sha224sum, hostid, users, stdbuf,\n    base64, unexpand, cksum, od, paste, nproc, pathchk, sha256sum, wc, test,\n    comm, arch, du, factor, sha512sum, md5sum, tr, runcon, env, dirname,\n    tsort, join, shuf, install, logname, pinky, nohup, expr, pr, tty, timeout,\n    tail, \"[\", seq, sha384sum, nl, head, id, mkfifo, sum, dircolors, ptx, shred,\n    tac, link, chroot, vdir, chown, touch, ls, dd, uname, \"true\", pwd, date,\n    chgrp, chmod, mktemp, cat, mknod, sync, ln, \"false\", rm, mv, cp, echo,\n    readlink, sleep, stty, mkdir, df, dir, rmdir, touch\n    ]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "list",
+   "name": "bash_config_filenames",
+   "line": 230,
+   "text": "- list: bash_config_filenames\n  items: [.bashrc, .bash_profile, .bash_history, .bash_login, .bash_logout, .inputrc, .profile]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "rule",
+   "name": "Schedule Cron Jobs",
+   "line": 355,
+   "text": "- rule: Schedule Cron Jobs\n  desc: >\n    Detect scheduled cron jobs; this is a highly generic detection and certainly needs adjustments and profiling in your environment before\n    operationalization. Simultaneously, exploiting the functionality of cron jobs is among one of the oldest TTPs used by adversaries.\n  condition: >\n    ((open_write and fd.name startswith /etc/cron) or\n     (spawned_process and proc.name = \"crontab\"))\n    and not user_known_cron_jobs\n  output: Cron jobs were scheduled to run | file=%fd.name evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty\n  priority:\n    NOTICE\n  tags: [maturity_incubating, host, container, filesystem, mitre_execution, T1053.003]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "list",
+   "name": "cron_binaries",
+   "line": 376,
+   "text": "- list: cron_binaries\n  items: [anacron, cron, crond, crontab]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "macro",
+   "name": "user_ssh_directory",
+   "line": 429,
+   "text": "- macro: user_ssh_directory\n  condition: (fd.name contains '/.ssh/' and fd.name glob '/home/*/.ssh/*')\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "rule",
+   "name": "Read ssh information",
+   "line": 437,
+   "text": "- rule: Read ssh information\n  desc: >\n    This rule identifies attempts to read files within ssh directories using programs that are not related to ssh. It's a simple and\n    versatile detection method that works well alongside more specific rules focused on sensitive file access. You have a couple of\n    options for using this rule effectively: you can adjust the specialized rules to cover all the important scenarios and ensure\n    precedence in rule smatching for those, or you can analyze the combined view of ssh-related file access across various rules on\n    your downstream computing platform. Just like with other rules, you can narrow down monitoring to specific processes, or you can\n    limit it to interactive access only.\n  condition: >\n    (open_read or open_directory)\n     and (user_ssh_directory or fd.name startswith /root/.ssh)\n     and not user_known_read_ssh_information_activities\n     and not proc.name in (ssh_binaries)\n  output: ssh-related file/directory read by non-ssh program | file=%fd.name pcmdline=%proc.pcmdline evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty\n  priority: ERROR\n  tags: [maturity_incubating, host, container, filesystem, mitre_collection, T1005]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "list",
+   "name": "falco_containers",
+   "line": 620,
+   "text": "- list: falco_containers\n  items:\n    - falcosecurity/falco\n    - docker.io/falcosecurity/falco\n    - public.ecr.aws/falcosecurity/falco\n\n# Falco no driver containers\n    - falcosecurity/falco-no-driver\n    - docker.io/falcosecurity/falco-no-driver\n    - public.ecr.aws/falcosecurity/falco-no-driver\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "list",
+   "name": "http_proxy_binaries",
+   "line": 762,
+   "text": "- list: http_proxy_binaries\n  items: [curl, wget]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "rule",
+   "name": "Program run with disallowed http proxy env",
+   "line": 768,
+   "text": "- rule: Program run with disallowed http proxy env\n  desc: >\n    Detect curl or wget usage with HTTP_PROXY environment variable. Attackers can manipulate the HTTP_PROXY variable's\n    value to redirect application's internal HTTP requests. This could expose sensitive information like authentication\n    keys and private data.\n  condition: >\n    spawned_process\n    and http_proxy_procs\n    and proc.env icontains HTTP_PROXY\n    and not allowed_ssh_proxy_env\n  output: Curl or wget run with disallowed HTTP_PROXY environment variable | env=%proc.env evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty exe_flags=%evt.arg.flags\n  priority: NOTICE\n  tags: [maturity_incubating, host, container, users, mitre_execution, T1204]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "rule",
+   "name": "Contact EC2 Instance Metadata Service From Container",
+   "line": 948,
+   "text": "- rule: Contact EC2 Instance Metadata Service From Container\n  desc: >\n    Detects attempts to communicate with the EC2 Instance Metadata Service from a container. This detection is narrowly focused\n    and might not apply to your environment. In addition, it could generate noise and require fine-tuning.\n  condition: >\n    outbound\n    and container\n    and fd.sip=\"169.254.169.254\"\n    and not ec2_metadata_containers\n  output: Outbound connection to EC2 instance metadata service | connection=%fd.name lport=%fd.lport rport=%fd.rport fd_type=%fd.type fd_proto=%fd.l4proto evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty\n  priority: NOTICE\n  tags: [maturity_incubating, network, aws, container, mitre_credential_access, T1552.005]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "rule",
+   "name": "Contact cloud metadata service from container",
+   "line": 968,
+   "text": "- rule: Contact cloud metadata service from container\n  desc: >\n    Detects attempts to communicate with the Cloud Instance Metadata Service from a container. This detection is narrowly focused\n    and might not apply to your environment. In addition, it could generate noise and require fine-tuning.\n  condition: >\n    outbound\n    and container\n    and fd.sip=\"169.254.169.254\"\n    and not user_known_metadata_access\n  enabled: true\n  output: Outbound connection to cloud instance metadata service | connection=%fd.name lport=%fd.lport rport=%fd.rport fd_type=%fd.type fd_proto=%fd.l4proto evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty\n  priority: NOTICE\n  tags: [maturity_incubating, network, container, mitre_discovery, T1565]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "list",
+   "name": "network_tool_binaries",
+   "line": 982,
+   "text": "- list: network_tool_binaries\n  items: [nc, ncat, netcat, nmap, dig, tcpdump, tshark, ngrep, telnet, mitmproxy, socat, zmap]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "rule",
+   "name": "Launch Suspicious Network Tool in Container",
+   "line": 1024,
+   "text": "- rule: Launch Suspicious Network Tool in Container\n  desc: >\n    Detect network tools (like netcat, nmap, tcpdump, socat, and more) launched within containers without any additional filters.\n    This serves as a valuable general detection, but it's recommended to invest engineering effort to fine-tune it and prevent a\n    high volume of legitimate logs. This rule complements the more specific \"Netcat Remote Code Execution in Container\" rule.\n  condition: >\n    spawned_process\n    and container\n    and network_tool_procs\n    and not user_known_network_tool_activities\n  output: Network tool launched in container | evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty exe_flags=%evt.arg.flags\n  priority: NOTICE\n  tags: [maturity_incubating, container, network, process, mitre_execution, T1059]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "rule",
+   "name": "Launch Suspicious Network Tool on Host",
+   "line": 1038,
+   "text": "- rule: Launch Suspicious Network Tool on Host\n  desc: >\n    Detect network tools (like netcat, nmap, tcpdump, socat, and more) launched within containers without any additional filters.\n    This serves as a valuable general detection, but it's recommended to invest engineering effort to fine-tune it and prevent a\n    high volume of legitimate logs. The host equivalent of \"Launch Suspicious Network Tool in Container.\".\n  condition: >\n    spawned_process\n    and not container\n    and network_tool_procs\n    and not user_known_network_tool_activities\n  output: Network tool launched on host | evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty exe_flags=%evt.arg.flags\n  priority: NOTICE\n  tags: [maturity_incubating, host, network, process, mitre_execution, T1059]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "macro",
+   "name": "truncate_shell_history",
+   "line": 1070,
+   "text": "- macro: truncate_shell_history\n  condition: >\n    (open_write and (\n      fd.name endswith \"ash_history\" or\n      fd.name endswith \"zsh_history\" or\n      fd.name contains \"fish_read_history\" or\n      fd.name endswith \"fish_history\") and evt.arg.flags contains \"O_TRUNC\")\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "rule",
+   "name": "Delete or rename shell history",
+   "line": 1085,
+   "text": "- rule: Delete or rename shell history\n  desc: >\n    Detect shell history deletion, frequently used by unsophisticated adversaries to eliminate evidence.\n    Note that it can also trigger when exiting a Terminal shell, such as with `kubectl exec`, which\n    may introduce some noise.\n  condition: >\n    (modify_shell_history or truncate_shell_history)\n    and not var_lib_docker_filepath\n    and not proc.name in (docker_binaries)\n  output: Shell history deleted or renamed | file=%fd.name name=%evt.arg.name path=%evt.arg.path oldpath=%evt.arg.oldpath evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty\n  priority:\n    WARNING\n  tags: [maturity_incubating, host, container, process, filesystem, mitre_defense_evasion, T1070]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "macro",
+   "name": "known_eks_mount_in_privileged_containers",
+   "line": 1197,
+   "text": "- macro: known_eks_mount_in_privileged_containers\n  condition:\n    (k8s.ns.name = kube-system\n    and container.image.repository = public.ecr.aws/ebs-csi-driver/aws-ebs-csi-driver)\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "list",
+   "name": "ingress_remote_file_copy_binaries",
+   "line": 1224,
+   "text": "- list: ingress_remote_file_copy_binaries\n  items: [wget]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "macro",
+   "name": "curl_download",
+   "line": 1235,
+   "text": "- macro: curl_download\n  condition: (proc.name = curl and\n              (proc.cmdline contains \" -o \" or\n              proc.cmdline contains \" --output \" or\n              proc.cmdline contains \" -O \" or\n              proc.cmdline contains \" --remote-name \"))\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "rule",
+   "name": "Launch Ingress Remote File Copy Tools in Container",
+   "line": 1242,
+   "text": "- rule: Launch Ingress Remote File Copy Tools in Container\n  desc: >\n    Detect ingress remote file copy tools (such as curl or wget) launched inside containers. This rule can be\n    considered a valuable auditing tool, but it has the potential to generate notable noise and requires careful\n    profiling before full operationalization.\n  condition: >\n    spawned_process\n    and container\n    and (ingress_remote_file_copy_procs or curl_download)\n    and not user_known_ingress_remote_file_copy_activities\n  output: Ingress remote file copy tool launched in container | evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty exe_flags=%evt.arg.flags\n  priority: NOTICE\n  tags: [maturity_incubating, container, network, process, mitre_command_and_control, TA0011]\n"
+  },
+  {
+   "file": "rules/falco-incubating_rules.yaml",
+   "kind": "rule",
+   "name": "Adding ssh keys to authorized_keys",
+   "line": 1316,
+   "text": "- rule: Adding ssh keys to authorized_keys\n  desc: >\n    After gaining access, attackers can modify the authorized_keys file to maintain persistence on a victim host.\n    Where authorized_keys files are modified via cloud APIs or command line interfaces, an adversary may achieve\n    privilege escalation on the target virtual machine if they add a key to a higher-privileged user.\n    This rules aims at detecting any modification to the authorized_keys file, that is usually located under the .ssh\n    directory in any user's home directory. This rule complements the more generic auditing rule \"Read ssh information\"\n    by specifically detecting the writing of new, potentially attacker-provided keys.\n  condition: >\n    open_write\n    and (user_ssh_directory or fd.name startswith /root/.ssh)\n    and fd.name endswith authorized_keys\n    and not proc.name in (ssh_binaries)\n  output: Adding ssh keys to authorized_keys | file=%fd.name evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty\n  priority: WARNING\n  tags: [maturity_incubating, host, filesystem, mitre_persistence, T1098.004]\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "macro",
+   "name": "coreos_write_ssh_dir",
+   "line": 201,
+   "text": "- macro: coreos_write_ssh_dir\n  condition: (proc.name=update-ssh-keys and fd.name startswith /home/core/.ssh)\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "list",
+   "name": "bash_config_filenames",
+   "line": 280,
+   "text": "- list: bash_config_filenames\n  items: [.bashrc, .bash_profile, .bash_history, .bash_login, .bash_logout, .inputrc, .profile]\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "list",
+   "name": "sshkit_script_binaries",
+   "line": 333,
+   "text": "- list: sshkit_script_binaries\n  items: [10_etc_sudoers., 10_passwd_group]\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "list",
+   "name": "monitored_directories",
+   "line": 632,
+   "text": "- list: monitored_directories\n  items: [/boot, /lib, /lib64, /usr/lib, /usr/local/lib, /usr/local/sbin, /usr/local/bin, /root/.ssh]\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "macro",
+   "name": "user_ssh_directory",
+   "line": 635,
+   "text": "- macro: user_ssh_directory\n  condition: (fd.name contains '/.ssh/' and fd.name glob '/home/*/.ssh/*')\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "macro",
+   "name": "jboss_in_container_writing_passwd",
+   "line": 741,
+   "text": "- macro: jboss_in_container_writing_passwd\n  condition: >\n    ((proc.cmdline=\"run-java.sh /opt/jboss/container/java/run/run-java.sh\"\n      or proc.cmdline=\"run-java.sh /opt/run-java/run-java.sh\")\n     and container\n     and fd.name=/etc/passwd)\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "macro",
+   "name": "curl_writing_pki_db",
+   "line": 748,
+   "text": "- macro: curl_writing_pki_db\n  condition: (proc.name=curl and fd.directory=/etc/pki/nssdb)\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "macro",
+   "name": "write_etc_common",
+   "line": 866,
+   "text": "- macro: write_etc_common\n  condition: >\n    (open_write\n    and etc_dir\n    and proc_name_exists\n    and not proc.name in (passwd_binaries, shadowutils_binaries, sysdigcloud_binaries,\n                          package_mgmt_binaries, ssl_mgmt_binaries, dhcp_binaries,\n                          dev_creation_binaries, shell_mgmt_binaries,\n                          mail_config_binaries,\n                          sshkit_script_binaries,\n                          ldconfig.real, ldconfig, confd, gpg, insserv,\n                          apparmor_parser, update-mime, tzdata.config, tzdata.postinst,\n                          systemd, systemd-machine, systemd-sysuser,\n                          debconf-show, rollerd, bind9.postinst, sv,\n                          gen_resolvconf., update-ca-certi, certbot, runsv,\n                          qualys-cloud-ag, locales.postins, nomachine_binaries,\n                          adclient, certutil, crlutil, pam-auth-update, parallels_insta,\n                          openshift-launc, update-rc.d, puppet, falcoctl)\n    and not (container and proc.cmdline in (\"cp /run/secrets/kubernetes.io/serviceaccount/ca.crt /etc/pki/ca-trust/source/anchors/openshift-ca.crt\"))\n    and not proc.pname in (sysdigcloud_binaries, mail_config_binaries, hddtemp.postins, sshkit_script_binaries, locales.postins, deb_binaries, dhcp_binaries)\n    and not fd.name pmatch (safe_etc_dirs)\n    and not fd.name in (/etc/container_environment.sh, /etc/container_environment.json, /etc/motd, /etc/motd.svc)\n    and not sed_temporary_file\n    and not exe_running_docker_save\n    and not ansible_running_python\n    and not python_running_denyhosts\n    and not fluentd_writing_conf_files\n    and not user_known_write_etc_conditions\n    and not run_by_centrify\n    and not run_by_adclient\n    and not qualys_writing_conf_files\n    and not git_writing_nssdb\n    and not plesk_writing_keys\n    and not plesk_install_writing_apache_conf\n    and not plesk_running_mktemp\n    and not networkmanager_writing_resolv_conf\n    and not run_by_chef\n    and not add_shell_writing_shells_tmp\n    and not duply_writing_exclude_files\n    and not xmlcatalog_writing_files\n    and not parent_supervise_running_multilog\n    and not supervise_writing_status\n    and not pki_realm_writing_realms\n    and not htpasswd_writing_passwd\n    and not lvprogs_writing_conf\n    and not ovsdb_writing_openvswitch\n    and not datadog_writing_conf\n    and not curl_writing_pki_db\n    and not haproxy_writing_conf\n    and not java_writing_conf\n    and not dpkg_scripting\n    and not parent_ucf_writing_conf\n    and not rabbitmq_writing_conf\n    and not rook_writing_conf\n    and not php_handlers_writing_conf\n    and not sed_writing_temp_file\n    and not cron_start_writing_pam_env\n    and not httpd_writing_conf_logs\n    and not mysql_writing_conf\n    and not openvpn_writing_conf\n    and not consul_template_writing_conf\n    and not countly_writing_nginx_conf\n    and not ms_oms_writing_conf\n    and not ms_scx_writing_conf\n    and not azure_scripts_writing_conf\n    and not azure_networkwatcher_writing_conf\n    and not couchdb_writing_conf\n    and not update_texmf_writing_conf\n    and not slapadd_writing_conf\n    and not symantec_writing_conf\n    and not liveupdate_writing_conf\n    and not sosreport_writing_files\n    and not selinux_writing_conf\n    and not veritas_writing_config\n    and not nginx_writing_conf\n    and not nginx_writing_certs\n    and not chef_client_writing_conf\n    and not centrify_writing_krb\n    and not sssd_writing_krb\n    and not cockpit_writing_conf\n    and not ipsec_writing_conf\n    and not httpd_writing_ssl_conf\n    and not userhelper_writing_etc_security\n    and not pkgmgmt_progs_writing_pki\n    and not update_ca_trust_writing_pki\n    and not brandbot_writing_os_release\n    and not redis_writing_conf\n    and not openldap_writing_conf\n    and not ucpagent_writing_conf\n    and not iscsi_writing_conf\n    and not istio_writing_conf\n    and not ufw_writing_conf\n    and not calico_writing_conf\n    and not calico_writing_envvars\n    and not prometheus_conf_writing_conf\n    and not openshift_writing_conf\n    and not keepalived_writing_conf\n    and not rancher_writing_conf\n    and not checkpoint_writing_state\n    and not jboss_in_container_writing_passwd\n    and not etcd_manager_updating_dns\n    and not user_known_write_below_etc_activities\n    and not automount_using_mtab\n    and not mcafee_writing_cma_d\n    and not avinetworks_supervisor_writing_ssh\n    and not etckeeper\n    and not multipath_writing_conf\n    and not calico_node)\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "list",
+   "name": "known_root_files",
+   "line": 986,
+   "text": "- list: known_root_files\n  items: [/root/.monit.state, /root/.auth_tokens, /root/.bash_history, /root/.ash_history, /root/.aws/credentials,\n          /root/.viminfo.tmp, /root/.lesshst, /root/.bzr.log, /root/.gitconfig.lock, /root/.babel.json, /root/.localstack,\n          /root/.node_repl_history, /root/.mongorc.js, /root/.dbshell, /root/.augeas/history, /root/.rnd, /root/.wget-hsts, /health, /exec.fifo]\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "list",
+   "name": "known_root_directories",
+   "line": 991,
+   "text": "- list: known_root_directories\n  items: [/root/.oracle_jre_usage, /root/.ssh, /root/.subversion, /root/.nami]\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "macro",
+   "name": "user_known_write_root_conditions",
+   "line": 1038,
+   "text": "- macro: user_known_write_root_conditions\n  condition: (fd.name=/root/.bash_history)\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "list",
+   "name": "falco_containers",
+   "line": 1199,
+   "text": "- list: falco_containers\n  items:\n    - falcosecurity/falco\n    - docker.io/falcosecurity/falco\n    - public.ecr.aws/falcosecurity/falco\n\n# Falco no driver containers\n    - falcosecurity/falco-no-driver\n    - docker.io/falcosecurity/falco-no-driver\n    - public.ecr.aws/falcosecurity/falco-no-driver\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "rule",
+   "name": "Netcat/Socat Remote Code Execution on Host",
+   "line": 1749,
+   "text": "- rule: Netcat/Socat Remote Code Execution on Host\n  desc: >\n    Netcat/Socat Program runs on host that allows remote code execution and may be utilized\n    as a part of a variety of reverse shell payload https://github.com/swisskyrepo/PayloadsAllTheThings/.\n    These programs are of higher relevance as they are commonly installed on UNIX-like operating systems.\n  condition: >\n          spawned_process\n          and not container\n          and ((proc.name = \"nc\" and (proc.cmdline contains \"-e\" or\n                                      proc.cmdline contains \"-c\")) or\n               (proc.name = \"ncat\" and (proc.args contains \"--sh-exec\" or\n                                        proc.args contains \"--exec\" or proc.args contains \"-e \" or\n                                        proc.args contains \"-c \" or proc.args contains \"--lua-exec\")) or\n               (proc.name = 'socat' and (proc.args contains \"EXEC\" or\n                                         proc.args contains \"SYSTEM\")))\n  output: Netcat/Socat runs on host that allows remote code execution | evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid process=%proc.name proc_exepath=%proc.exepath parent=%proc.pname command=%proc.cmdline terminal=%proc.tty exe_flags=%evt.arg.flags\n  priority: WARNING\n  tags: [maturity_sandbox, host, network, process, mitre_execution, T1059]\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "list",
+   "name": "network_tool_binaries",
+   "line": 1768,
+   "text": "- list: network_tool_binaries\n  items: [nc, ncat, netcat, nmap, dig, tcpdump, tshark, ngrep, telnet, mitmproxy, socat, zmap]\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "list",
+   "name": "suspicious_web_children",
+   "line": 1846,
+   "text": "- list: suspicious_web_children\n  items: [curl, wget, nc, ncat, netcat, socat, python, python3, perl, ruby, nmap, id, whoami, uname, base64]\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "rule",
+   "name": "Web Server Spawned Suspicious Child Process",
+   "line": 1880,
+   "text": "- rule: Web Server Spawned Suspicious Child Process\n  desc: >\n    Detects web server processes spawning suspicious child processes like curl, wget, netcat,\n    or scripting interpreters. These often indicate exploitation of web application vulnerabilities,\n    where attackers download additional payloads or establish network connections. This rule is\n    more sensitive than the shell spawning rule and may require tuning in environments where\n    web applications legitimately execute system commands. Override the macro\n    user_known_web_server_child_activities for custom tuning.\n  condition: >\n    spawned_process\n    and spawned_by_web_server\n    and proc.name in (suspicious_web_children)\n    and not proc.name in (shell_binaries)\n    and not proc.cmdline contains \"healthcheck\"\n    and not proc.cmdline contains \"status\"\n    and not user_known_web_server_child_activities\n  output: Web server spawned suspicious child process | child=%proc.name web_server=%proc.pname gparent=%proc.aname[2] evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid command=%proc.cmdline terminal=%proc.tty exe_flags=%evt.arg.flags\n  priority: WARNING\n  tags: [maturity_sandbox, host, container, process, mitre_execution, T1059]\n"
+  },
+  {
+   "file": "rules/falco-sandbox_rules.yaml",
+   "kind": "rule",
+   "name": "Reverse Shell from Web Server",
+   "line": 1900,
+   "text": "- rule: Reverse Shell from Web Server\n  desc: >\n    Detects common reverse shell patterns spawned from web server processes. Attackers frequently\n    establish reverse shells after exploiting web vulnerabilities to maintain interactive access\n    to the compromised system. This rule looks for specific command patterns known to create\n    reverse shells, including bash /dev/tcp redirects, netcat with -e flag, and common scripting\n    language reverse shell idioms.\n  condition: >\n    spawned_process\n    and spawned_by_web_server\n    and (proc.cmdline contains \"/dev/tcp/\" or\n         proc.cmdline contains \"nc -e\" or\n         proc.cmdline contains \"ncat -e\" or\n         proc.cmdline contains \"bash -i\" or\n         proc.cmdline contains \"python -c 'import socket\" or\n         proc.cmdline contains \"python3 -c 'import socket\" or\n         proc.cmdline contains \"perl -e 'use Socket\" or\n         proc.cmdline contains \"ruby -rsocket\" or\n         (proc.cmdline contains \"mkfifo\" and proc.cmdline contains \"/tmp\"))\n  output: Reverse shell spawned from web server | process=%proc.name web_server=%proc.pname evt_type=%evt.type user=%user.name user_uid=%user.uid user_loginuid=%user.loginuid command=%proc.cmdline terminal=%proc.tty exe_flags=%evt.arg.flags\n  priority: CRITICAL\n  tags: [maturity_sandbox, host, container, process, network, mitre_execution, T1059]\n"
+  }
+ ],
+ "fetched_at": "2026-11-27T14:07:33.839Z"
+}

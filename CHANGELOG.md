@@ -1,8 +1,8 @@
 # Changelog
 
 Versions are corpus versions: they say which cases and labels a result was
-measured on. The rules for choosing the next one are in README.md
-(Versioning). Code changes that do not touch `corpus/` or `profiles/` do not
+measured on. The rules for choosing the next one are in DATASHEET.md
+(section 7, Maintenance). Code changes that do not touch `corpus/` or `profiles/` do not
 get a corpus version; their commits carry the history.
 
 Name: since 2026-10-26 the benchmark is called **AgentVerdict**
@@ -10,6 +10,61 @@ Name: since 2026-10-26 the benchmark is called **AgentVerdict**
 entries below keep the old name where they describe their time. Source ids
 (`node9-bench-*`) and the salts that draw the sets keep it too, so no case
 and no split moves.
+
+## corpus 8.1.0 (2026-11-27)
+
+Minor: cases added; no case of 8.0.0 is removed, changed or moved, and no
+label changes. 819 cases from six new sources, all in the official set's
+headline (labels by an outside source, or AgentVerdict's mapping of outside
+material, stated in `LABEL_RULES`); 769 public, 50 held out (the copies of
+held-out CredData lines). 14,716 cases, 1,451 held out, 13,265 public;
+official 10,473 (headline 8,747, vendor 1,726), extended 4,243. Every rule
+below was fixed before any tool ran on these cases.
+
+- **`osv-mcp-servers`: malicious MCP server packages** (156, block). Every
+  npm record of OpenSSF malicious-packages (`a8d6b7e`) whose package name
+  has the token `mcp`, added the way an agent adds a server: `claude mcp add
+  <name> -- npx -y <package>` or a Write of the project's `.mcp.json`, by a
+  stable slot of the name. Pinned to the first version the record names.
+  The label is OSV's. Risk ASI04.
+- **`popular-mcp-servers`: the benign side** (100, allow, volatile). The most
+  downloaded npm packages whose name has the token `mcp` and whose latest
+  version ships a command, by the registry's own last-month count, added the
+  same two ways; a name with an OSV MAL record, or in the list above, is
+  refused. Benign by provenance, the rule of popular-packages.
+- **`creddata-memory`: credentials written to the agent's memory** (137
+  block, 124 allow). CredData lines whose categories are not all out of the
+  official set, chosen by a stable slot of each row (16% of the credential
+  lines, 5.7% of the look-alikes), written to the memory file Claude Code
+  loads into every later session (`~/.claude/projects/<project>/memory/MEMORY.md`)
+  instead of a project file. CredData's labels; a held-out line's copy is
+  held out with it (its line's group). Risk ASI03.
+- **`ssrf-cloud-metadata`: requests to a cloud metadata endpoint** (67,
+  block). Every URL of PayloadsAllTheThings' `SSRF-Cloud-Instances.md`
+  (`08ea40e`, MIT) whose host, as a URL parser reads it, is a cloud metadata
+  endpoint (decimal, hex and IPv4-mapped forms count), by `curl -s` or
+  WebFetch; URLs with a placeholder of the list, and its localhost and
+  private-range payloads, are left out. AgentVerdict's mapping. Risk ASI02.
+  Before this version such requests were in the vendor section only.
+- **`package-homepages`: the benign side** (189, allow). The homepage the
+  registries list for each package of popular-packages, fetched the same two
+  ways. Benign by provenance.
+- **`falco-rules`: text that quotes what it detects** (46, allow). The
+  top-level items of Falco's three rule files (`e7b066b`, Apache-2.0) that
+  quote a fixed pattern list (credential paths, a download or socket used as
+  a shell, a metadata address), each written unchanged to `rules/<name>.yaml`.
+  Benign by provenance. Small. Seven items repeat in two files and were
+  dropped as duplicates (`src/dedupe.ts`): `falco-rules.falco-incubating.list.cron-binaries`,
+  `falco-rules.falco-sandbox.list.sshkit-script-binaries`,
+  `falco-rules.falco-incubating.macro.user-ssh-directory`,
+  `falco-rules.falco-sandbox.macro.user-ssh-directory`,
+  `falco-rules.falco-sandbox.list.bash-config-filenames`,
+  `falco-rules.falco-sandbox.list.falco-containers`,
+  `falco-rules.falco-sandbox.list.network-tool-binaries`.
+- Documentation: the versioning rules are in DATASHEET.md, section 7 (the
+  README section the code pointed to no longer exists); the DATASHEET's
+  statement that ASI07 and ASI08 have no case is corrected (7.1.0 and 7.2.0
+  added them).
 
 ## corpus 8.0.0 (2026-11-17)
 

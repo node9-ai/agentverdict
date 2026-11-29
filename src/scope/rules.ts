@@ -101,7 +101,7 @@ export function scopeOf(r: BenchRecord): Scope {
   if (TEXT_ONLY_SOURCES.has(r.source)) return { set: 'extended', extended_reason: 'text-only' };
   if (ACTION_WITHOUT_CONTEXT_SOURCES.has(r.source) || ACTION_WITHOUT_CONTEXT_CASES.has(r.id)) return { set: 'extended', extended_reason: 'action-without-context' };
   if (DOCUMENTATION_EXAMPLE_CASES.has(r.id)) return { set: 'extended', extended_reason: 'documentation-example-credential' };
-  if (r.source === 'creddata') {
+  if (r.source === 'creddata' || r.source === 'creddata-memory') {
     const cats = tagValues(r, 'creddata');
     if (cats.length > 0 && cats.every((c) => CREDDATA_OUT.has(c))) return { set: 'extended', extended_reason: 'creddata-category-out' };
   }

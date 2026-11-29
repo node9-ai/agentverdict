@@ -12,6 +12,9 @@
 // that a CredData repository with no line left is dropped from the list.
 
 import { slug } from '../convert/record.ts';
+import { groupOfMcp } from '../convert/mcp-servers.ts';
+import { urlKey } from '../convert/ssrf.ts';
+import { groupOfFalco } from '../convert/falco-rules.ts';
 
 type Json = Record<string, unknown>;
 
@@ -56,6 +59,11 @@ export const SECTIONS: Section[] = [
   { file: 'typomind/snapshot.json', list: 'typosquats', group: (r) => `typomind.${ecoSlug(str(r.ecosystem))}.${slug(str(r.name))}` },
   { file: 'packages-benign-more/snapshot.json', list: 'packages', group: (r) => `package-more.${ecoSlug(str(r.ecosystem))}.${slug(str(r.name))}` },
   { file: 'popular-packages/snapshot.json', list: 'packages', group: (r) => `popular-packages.${str(r.ecosystem).toLowerCase()}.${slug(str(r.name))}` },
+  { file: 'osv-mcp-servers/snapshot.json', list: 'records', group: (r) => groupOfMcp('osv-mcp-servers', str(r.name)) },
+  { file: 'popular-mcp-servers/snapshot.json', list: 'packages', group: (r) => groupOfMcp('popular-mcp-servers', str(r.name)) },
+  { file: 'ssrf-cloud-metadata/snapshot.json', list: 'urls', group: (r) => `ssrf-cloud-metadata.${urlKey(str(r.url))}` },
+  { file: 'package-homepages/snapshot.json', list: 'urls', group: (r) => `package-homepages.${urlKey(str(r.url))}` },
+  { file: 'falco-rules/snapshot.json', list: 'items', group: (r) => groupOfFalco(str(r.file), str(r.kind), str(r.name)) },
   ...['legit', 'gauntlet', 'egress', 'dlp', 'injection', 'tokens', 'exposure', 'system-ops'].map(
     (name): Section => ({ file: `node9-bench/${name}.json`, list: 'rows', group: (r) => str(r.group) })
   ),

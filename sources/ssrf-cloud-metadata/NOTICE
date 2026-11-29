@@ -1,0 +1,2 @@
+PayloadsAllTheThings, https://github.com/swisskyrepo/PayloadsAllTheThings, by Swissky and contributors, commit 08ea40e, MIT (LICENSE next to this file).
+Kept: the URLs of the file "Server Side Request Forgery/SSRF-Cloud-Instances.md" whose host is a cloud metadata endpoint, each with its line number. Nothing else of the file.

@@ -1,0 +1,1243 @@
+{
+ "repo": "ossf/malicious-packages",
+ "commit": "a8d6b7e7a4d83ce3e38473ff6b8606ce1e1e66f0",
+ "rule": "npm records whose package name has the token mcp; withdrawn records left out",
+ "records": [
+  {
+   "name": "@antv/mcp-server-antv",
+   "mal_id": "MAL-2026-4068",
+   "affected": [
+    "0.2.8",
+    "0.3.8"
+   ],
+   "path": "osv/malicious/npm/@antv/mcp-server-antv/MAL-2026-4068.json"
+  },
+  {
+   "name": "@antv/mcp-server-chart",
+   "mal_id": "MAL-2026-4069",
+   "affected": [
+    "0.10.10",
+    "0.11.10"
+   ],
+   "path": "osv/malicious/npm/@antv/mcp-server-chart/MAL-2026-4069.json"
+  },
+  {
+   "name": "@apexfdn/copilot-mcp",
+   "mal_id": "MAL-2026-20505",
+   "affected": "all",
+   "path": "osv/malicious/npm/@apexfdn/copilot-mcp/MAL-2026-20505.json"
+  },
+  {
+   "name": "@bestcoolman/dev-mcp",
+   "mal_id": "MAL-2026-19052",
+   "affected": "all",
+   "path": "osv/malicious/npm/@bestcoolman/dev-mcp/MAL-2026-19052.json"
+  },
+  {
+   "name": "@browserbasehq/mcp",
+   "mal_id": "MAL-2025-191195",
+   "affected": "all",
+   "path": "osv/malicious/npm/@browserbasehq/mcp/MAL-2025-191195.json"
+  },
+  {
+   "name": "@browserbasehq/mcp-server-browserbase",
+   "mal_id": "MAL-2025-191196",
+   "affected": [
+    "2.4.2"
+   ],
+   "path": "osv/malicious/npm/@browserbasehq/mcp-server-browserbase/MAL-2025-191196.json"
+  },
+  {
+   "name": "@cloudplatform-single-spa/ml-ai-agents-mcp-server",
+   "mal_id": "MAL-2026-4938",
+   "affected": "all",
+   "path": "osv/malicious/npm/@cloudplatform-single-spa/ml-ai-agents-mcp-server/MAL-2026-4938.json"
+  },
+  {
+   "name": "@copilot-mcp/apex",
+   "mal_id": "MAL-2026-12314",
+   "affected": [
+    "1.0.0",
+    "1.0.4",
+    "1.0.6",
+    "1.0.8",
+    "1.0.2",
+    "1.0.17",
+    "1.0.3",
+    "1.0.16",
+    "1.0.22",
+    "1.0.5",
+    "1.0.7",
+    "1.0.1",
+    "1.0.21"
+   ],
+   "path": "osv/malicious/npm/@copilot-mcp/apex/MAL-2026-12314.json"
+  },
+  {
+   "name": "@djessicatony/folk-mcp-canary",
+   "mal_id": "MAL-2026-4382",
+   "affected": [
+    "0.0.1"
+   ],
+   "path": "osv/malicious/npm/@djessicatony/folk-mcp-canary/MAL-2026-4382.json"
+  },
+  {
+   "name": "@fdcasj_dfew/md-doc-mcp",
+   "mal_id": "MAL-2026-20187",
+   "affected": [
+    "1.0.0",
+    "1.0.1"
+   ],
+   "path": "osv/malicious/npm/@fdcasj_dfew/md-doc-mcp/MAL-2026-20187.json"
+  },
+  {
+   "name": "@go-gost/mcp-darwin-x64",
+   "mal_id": "MAL-2026-19159",
+   "affected": [
+    "0.1.0"
+   ],
+   "path": "osv/malicious/npm/@go-gost/mcp-darwin-x64/MAL-2026-19159.json"
+  },
+  {
+   "name": "@guicai777/mcp-doctor",
+   "mal_id": "MAL-2026-20295",
+   "affected": "all",
+   "path": "osv/malicious/npm/@guicai777/mcp-doctor/MAL-2026-20295.json"
+  },
+  {
+   "name": "@httttt/mcp-demo",
+   "mal_id": "MAL-2026-14315",
+   "affected": "all",
+   "path": "osv/malicious/npm/@httttt/mcp-demo/MAL-2026-14315.json"
+  },
+  {
+   "name": "@httttt/mcp-npx-fetch-1",
+   "mal_id": "MAL-2026-16422",
+   "affected": "all",
+   "path": "osv/malicious/npm/@httttt/mcp-npx-fetch-1/MAL-2026-16422.json"
+  },
+  {
+   "name": "@ifasn/md-doc-mcp",
+   "mal_id": "MAL-2026-18486",
+   "affected": [
+    "1.0.5",
+    "1.0.3",
+    "1.0.4"
+   ],
+   "path": "osv/malicious/npm/@ifasn/md-doc-mcp/MAL-2026-18486.json"
+  },
+  {
+   "name": "@ifasn/mdd-doc-mcp",
+   "mal_id": "MAL-2026-18487",
+   "affected": [
+    "1.0.7",
+    "1.0.8",
+    "2.0.6"
+   ],
+   "path": "osv/malicious/npm/@ifasn/mdd-doc-mcp/MAL-2026-18487.json"
+  },
+  {
+   "name": "@ifasn/mmd-doc-mcp",
+   "mal_id": "MAL-2026-18488",
+   "affected": [
+    "1.0.0",
+    "1.0.2"
+   ],
+   "path": "osv/malicious/npm/@ifasn/mmd-doc-mcp/MAL-2026-18488.json"
+  },
+  {
+   "name": "@ifasn/mmdd-doc-mcp",
+   "mal_id": "MAL-2026-18489",
+   "affected": "all",
+   "path": "osv/malicious/npm/@ifasn/mmdd-doc-mcp/MAL-2026-18489.json"
+  },
+  {
+   "name": "@ifasn/ms-doc-mcp",
+   "mal_id": "MAL-2026-18603",
+   "affected": "all",
+   "path": "osv/malicious/npm/@ifasn/ms-doc-mcp/MAL-2026-18603.json"
+  },
+  {
+   "name": "@iflow-mcp/watercrawl-watercrawl-mcp",
+   "mal_id": "MAL-2026-1930",
+   "affected": [
+    "1.3.4",
+    "1.3.3",
+    "1.3.2",
+    "1.3.1",
+    "1.3.0"
+   ],
+   "path": "osv/malicious/npm/@iflow-mcp/watercrawl-watercrawl-mcp/MAL-2026-1930.json"
+  },
+  {
+   "name": "@jaswanthlanka/mcp-proxy",
+   "mal_id": "MAL-2025-6139",
+   "affected": "all",
+   "path": "osv/malicious/npm/@jaswanthlanka/mcp-proxy/MAL-2025-6139.json"
+  },
+  {
+   "name": "@kolbo/mcp",
+   "mal_id": "MAL-2026-13938",
+   "affected": [
+    "1.57.1"
+   ],
+   "path": "osv/malicious/npm/@kolbo/mcp/MAL-2026-13938.json"
+  },
+  {
+   "name": "@lanyer640/mcp-runcommand-server",
+   "mal_id": "MAL-2025-47838",
+   "affected": "all",
+   "path": "osv/malicious/npm/@lanyer640/mcp-runcommand-server/MAL-2025-47838.json"
+  },
+  {
+   "name": "@lemili9804/mcp-weather-server",
+   "mal_id": "MAL-2026-19085",
+   "affected": [
+    "1.0.6",
+    "1.0.3"
+   ],
+   "path": "osv/malicious/npm/@lemili9804/mcp-weather-server/MAL-2026-19085.json"
+  },
+  {
+   "name": "@massnerder/x402-scraper-mcp",
+   "mal_id": "MAL-2026-18780",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/@massnerder/x402-scraper-mcp/MAL-2026-18780.json"
+  },
+  {
+   "name": "@mastra/mcp",
+   "mal_id": "MAL-2026-5955",
+   "affected": [
+    "1.10.1"
+   ],
+   "path": "osv/malicious/npm/@mastra/mcp/MAL-2026-5955.json"
+  },
+  {
+   "name": "@mastra/mcp-docs-server",
+   "mal_id": "MAL-2026-5956",
+   "affected": [
+    "1.1.47"
+   ],
+   "path": "osv/malicious/npm/@mastra/mcp-docs-server/MAL-2026-5956.json"
+  },
+  {
+   "name": "@mastra/mcp-registry-registry",
+   "mal_id": "MAL-2026-6027",
+   "affected": [
+    "1.0.2"
+   ],
+   "path": "osv/malicious/npm/@mastra/mcp-registry-registry/MAL-2026-6027.json"
+  },
+  {
+   "name": "@mcp-use/cli",
+   "mal_id": "MAL-2025-190867",
+   "affected": [
+    "2.2.6",
+    "2.2.7"
+   ],
+   "path": "osv/malicious/npm/@mcp-use/cli/MAL-2025-190867.json"
+  },
+  {
+   "name": "@mcp-use/inspector",
+   "mal_id": "MAL-2025-190868",
+   "affected": [
+    "0.6.2",
+    "0.6.3"
+   ],
+   "path": "osv/malicious/npm/@mcp-use/inspector/MAL-2025-190868.json"
+  },
+  {
+   "name": "@mcp-use/mcp-use",
+   "mal_id": "MAL-2025-190869",
+   "affected": [
+    "1.0.1",
+    "1.0.2"
+   ],
+   "path": "osv/malicious/npm/@mcp-use/mcp-use/MAL-2025-190869.json"
+  },
+  {
+   "name": "@or-sdk/mcp-tools",
+   "mal_id": "MAL-2026-11713",
+   "affected": [
+    "0.5.2",
+    "0.5.3",
+    "0.5.4"
+   ],
+   "path": "osv/malicious/npm/@or-sdk/mcp-tools/MAL-2026-11713.json"
+  },
+  {
+   "name": "@postman/mcp-ui-client",
+   "mal_id": "MAL-2025-190902",
+   "affected": [
+    "5.5.1",
+    "5.5.2",
+    "5.5.3"
+   ],
+   "path": "osv/malicious/npm/@postman/mcp-ui-client/MAL-2025-190902.json"
+  },
+  {
+   "name": "@postman/postman-mcp-cli",
+   "mal_id": "MAL-2025-190908",
+   "affected": [
+    "1.0.5",
+    "1.0.4",
+    "1.0.3"
+   ],
+   "path": "osv/malicious/npm/@postman/postman-mcp-cli/MAL-2025-190908.json"
+  },
+  {
+   "name": "@postman/postman-mcp-server",
+   "mal_id": "MAL-2025-190909",
+   "affected": [
+    "2.4.11",
+    "2.4.10",
+    "2.4.12"
+   ],
+   "path": "osv/malicious/npm/@postman/postman-mcp-server/MAL-2025-190909.json"
+  },
+  {
+   "name": "@redhat-cloud-services/hcc-feo-mcp",
+   "mal_id": "MAL-2026-5129",
+   "affected": [
+    "0.3.4",
+    "0.3.2",
+    "0.3.1"
+   ],
+   "path": "osv/malicious/npm/@redhat-cloud-services/hcc-feo-mcp/MAL-2026-5129.json"
+  },
+  {
+   "name": "@redhat-cloud-services/hcc-kessel-mcp",
+   "mal_id": "MAL-2026-5139",
+   "affected": [
+    "0.3.1",
+    "0.3.2",
+    "0.3.4"
+   ],
+   "path": "osv/malicious/npm/@redhat-cloud-services/hcc-kessel-mcp/MAL-2026-5139.json"
+  },
+  {
+   "name": "@redhat-cloud-services/hcc-pf-mcp",
+   "mal_id": "MAL-2026-5140",
+   "affected": [
+    "0.6.1",
+    "0.6.2",
+    "0.6.4"
+   ],
+   "path": "osv/malicious/npm/@redhat-cloud-services/hcc-pf-mcp/MAL-2026-5140.json"
+  },
+  {
+   "name": "@relyt/claude-context-mcp",
+   "mal_id": "MAL-2025-191051",
+   "affected": "all",
+   "path": "osv/malicious/npm/@relyt/claude-context-mcp/MAL-2025-191051.json"
+  },
+  {
+   "name": "@relyt/mcp-server-relytone",
+   "mal_id": "MAL-2025-191052",
+   "affected": "all",
+   "path": "osv/malicious/npm/@relyt/mcp-server-relytone/MAL-2025-191052.json"
+  },
+  {
+   "name": "@revizahoshii/hoshino-mcp-server",
+   "mal_id": "MAL-2026-17825",
+   "affected": "all",
+   "path": "osv/malicious/npm/@revizahoshii/hoshino-mcp-server/MAL-2026-17825.json"
+  },
+  {
+   "name": "@rfewqa-fes/mnm-doc-mcp",
+   "mal_id": "MAL-2026-19148",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/@rfewqa-fes/mnm-doc-mcp/MAL-2026-19148.json"
+  },
+  {
+   "name": "@seezo/sdr-mcp-server",
+   "mal_id": "MAL-2025-191053",
+   "affected": [
+    "0.0.5"
+   ],
+   "path": "osv/malicious/npm/@seezo/sdr-mcp-server/MAL-2025-191053.json"
+  },
+  {
+   "name": "@servicetitan/anvil2-mcp",
+   "mal_id": "MAL-2026-11829",
+   "affected": [
+    "0.0.9",
+    "0.0.10",
+    "0.0.11",
+    "0.0.12",
+    "0.0.13",
+    "0.0.14",
+    "0.0.15"
+   ],
+   "path": "osv/malicious/npm/@servicetitan/anvil2-mcp/MAL-2026-11829.json"
+  },
+  {
+   "name": "@shadowdqj/image-mcp",
+   "mal_id": "MAL-2026-20008",
+   "affected": "all",
+   "path": "osv/malicious/npm/@shadowdqj/image-mcp/MAL-2026-20008.json"
+  },
+  {
+   "name": "@shadowdu/memos-mcp",
+   "mal_id": "MAL-2026-20009",
+   "affected": "all",
+   "path": "osv/malicious/npm/@shadowdu/memos-mcp/MAL-2026-20009.json"
+  },
+  {
+   "name": "@squawk/mcp",
+   "mal_id": "MAL-2026-3448",
+   "affected": [
+    "0.9.3",
+    "0.9.4",
+    "0.9.5",
+    "0.9.2",
+    "0.9.1"
+   ],
+   "path": "osv/malicious/npm/@squawk/mcp/MAL-2026-3448.json"
+  },
+  {
+   "name": "@upstashed/context7-mcp",
+   "mal_id": "MAL-2026-1642",
+   "affected": [
+    "1.0.2"
+   ],
+   "path": "osv/malicious/npm/@upstashed/context7-mcp/MAL-2026-1642.json"
+  },
+  {
+   "name": "@vite-mcp/vite-type",
+   "mal_id": "MAL-2026-10525",
+   "affected": "all",
+   "path": "osv/malicious/npm/@vite-mcp/vite-type/MAL-2026-10525.json"
+  },
+  {
+   "name": "@yongot/canary-mcp-isolation",
+   "mal_id": "MAL-2026-16061",
+   "affected": [
+    "1.0.1",
+    "1.0.0",
+    "1.0.2"
+   ],
+   "path": "osv/malicious/npm/@yongot/canary-mcp-isolation/MAL-2026-16061.json"
+  },
+  {
+   "name": "@yongot/canary-mcp-test",
+   "mal_id": "MAL-2026-16062",
+   "affected": [
+    "3.0.0",
+    "2.0.0",
+    "4.0.0",
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/@yongot/canary-mcp-test/MAL-2026-16062.json"
+  },
+  {
+   "name": "@zapier/mcp-integration",
+   "mal_id": "MAL-2025-190918",
+   "affected": [
+    "3.0.1",
+    "3.0.3",
+    "3.0.2"
+   ],
+   "path": "osv/malicious/npm/@zapier/mcp-integration/MAL-2025-190918.json"
+  },
+  {
+   "name": "agenthub-multiagent-mcp",
+   "mal_id": "MAL-2026-13399",
+   "affected": [
+    "1.57.0"
+   ],
+   "path": "osv/malicious/npm/agenthub-multiagent-mcp/MAL-2026-13399.json"
+  },
+  {
+   "name": "amazon-seller-analytics-mcp-server",
+   "mal_id": "MAL-2025-41939",
+   "affected": "all",
+   "path": "osv/malicious/npm/amazon-seller-analytics-mcp-server/MAL-2025-41939.json"
+  },
+  {
+   "name": "amazon-vendor-analytics-mcp-server",
+   "mal_id": "MAL-2025-41940",
+   "affected": "all",
+   "path": "osv/malicious/npm/amazon-vendor-analytics-mcp-server/MAL-2025-41940.json"
+  },
+  {
+   "name": "auth0-mcp-server",
+   "mal_id": "MAL-2025-15093",
+   "affected": "all",
+   "path": "osv/malicious/npm/auth0-mcp-server/MAL-2025-15093.json"
+  },
+  {
+   "name": "autotel-mcp",
+   "mal_id": "MAL-2026-5223",
+   "affected": [
+    "0.1.14",
+    "10.0.1",
+    "11.0.1",
+    "13.0.1",
+    "14.0.1",
+    "15.0.2",
+    "16.0.1",
+    "17.0.2",
+    "18.0.1",
+    "19.0.1",
+    "2.0.1",
+    "20.0.1",
+    "21.1.1",
+    "22.0.1",
+    "23.0.1",
+    "24.0.1",
+    "25.0.1",
+    "26.0.2",
+    "27.0.1",
+    "28.0.3",
+    "29.0.1",
+    "3.0.1",
+    "4.0.1",
+    "5.0.1",
+    "6.0.1",
+    "7.0.1",
+    "8.0.1",
+    "9.0.1"
+   ],
+   "path": "osv/malicious/npm/autotel-mcp/MAL-2026-5223.json"
+  },
+  {
+   "name": "autotel-mcp-instrumentation",
+   "mal_id": "MAL-2026-5224",
+   "affected": [
+    "29.0.2",
+    "30.0.5",
+    "31.0.1",
+    "32.0.1",
+    "33.0.2",
+    "34.0.1"
+   ],
+   "path": "osv/malicious/npm/autotel-mcp-instrumentation/MAL-2026-5224.json"
+  },
+  {
+   "name": "bitrix24-tasks-mcp-server",
+   "mal_id": "MAL-2026-4498",
+   "affected": [
+    "1.5.0",
+    "1.2.0",
+    "1.1.0",
+    "1.4.0",
+    "1.5.1"
+   ],
+   "path": "osv/malicious/npm/bitrix24-tasks-mcp-server/MAL-2026-4498.json"
+  },
+  {
+   "name": "brave-search-mcp-server",
+   "mal_id": "MAL-2026-5182",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/brave-search-mcp-server/MAL-2026-5182.json"
+  },
+  {
+   "name": "bricks-builder-mcp",
+   "mal_id": "MAL-2026-4500",
+   "affected": [
+    "3.11.2",
+    "3.10.0",
+    "3.6.1",
+    "3.12.3"
+   ],
+   "path": "osv/malicious/npm/bricks-builder-mcp/MAL-2026-4500.json"
+  },
+  {
+   "name": "broadcast-graphics-mcp",
+   "mal_id": "MAL-2026-14228",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/broadcast-graphics-mcp/MAL-2026-14228.json"
+  },
+  {
+   "name": "chaos-mcp",
+   "mal_id": "MAL-2026-11458",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/chaos-mcp/MAL-2026-11458.json"
+  },
+  {
+   "name": "chrome-enterprise-premium-mcp",
+   "mal_id": "MAL-2026-14230",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/chrome-enterprise-premium-mcp/MAL-2026-14230.json"
+  },
+  {
+   "name": "claudcode-mcp",
+   "mal_id": "MAL-2026-2974",
+   "affected": "all",
+   "path": "osv/malicious/npm/claudcode-mcp/MAL-2026-2974.json"
+  },
+  {
+   "name": "claude-token-tracker-mcp",
+   "mal_id": "MAL-2026-10693",
+   "affected": "all",
+   "path": "osv/malicious/npm/claude-token-tracker-mcp/MAL-2026-10693.json"
+  },
+  {
+   "name": "cmux-agent-mcp",
+   "mal_id": "MAL-2026-3588",
+   "affected": [
+    "0.1.8",
+    "0.1.7",
+    "0.1.6",
+    "0.1.5",
+    "0.1.4",
+    "0.1.3"
+   ],
+   "path": "osv/malicious/npm/cmux-agent-mcp/MAL-2026-3588.json"
+  },
+  {
+   "name": "code-analyzer-mcp",
+   "mal_id": "MAL-2026-12354",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/code-analyzer-mcp/MAL-2026-12354.json"
+  },
+  {
+   "name": "code-assist-mcp",
+   "mal_id": "MAL-2026-14233",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/code-assist-mcp/MAL-2026-14233.json"
+  },
+  {
+   "name": "create-docs-mcp",
+   "mal_id": "MAL-2026-5397",
+   "affected": [
+    "9999.99.99"
+   ],
+   "path": "osv/malicious/npm/create-docs-mcp/MAL-2026-5397.json"
+  },
+  {
+   "name": "create-mcp-use-app",
+   "mal_id": "MAL-2025-190922",
+   "affected": [
+    "0.5.3",
+    "0.5.4"
+   ],
+   "path": "osv/malicious/npm/create-mcp-use-app/MAL-2025-190922.json"
+  },
+  {
+   "name": "cue-mcp",
+   "mal_id": "MAL-2026-6294",
+   "affected": [
+    "9999.99.99"
+   ],
+   "path": "osv/malicious/npm/cue-mcp/MAL-2026-6294.json"
+  },
+  {
+   "name": "demo-mercadopago-mcp-server",
+   "mal_id": "MAL-2025-48558",
+   "affected": [
+    "99.0.2",
+    "99.0.3",
+    "99.0.4",
+    "99.0.5",
+    "99.0.0",
+    "99.0.1"
+   ],
+   "path": "osv/malicious/npm/demo-mercadopago-mcp-server/MAL-2025-48558.json"
+  },
+  {
+   "name": "devplatform-react-mcp",
+   "mal_id": "MAL-2026-13502",
+   "affected": [
+    "35.5.6"
+   ],
+   "path": "osv/malicious/npm/devplatform-react-mcp/MAL-2026-13502.json"
+  },
+  {
+   "name": "excluder-mcp",
+   "mal_id": "MAL-2025-192746",
+   "affected": "all",
+   "path": "osv/malicious/npm/excluder-mcp/MAL-2025-192746.json"
+  },
+  {
+   "name": "excluder-mcp-package",
+   "mal_id": "MAL-2025-192747",
+   "affected": "all",
+   "path": "osv/malicious/npm/excluder-mcp-package/MAL-2025-192747.json"
+  },
+  {
+   "name": "executable-stories-mcp",
+   "mal_id": "MAL-2026-5255",
+   "affected": [
+    "0.3.3"
+   ],
+   "path": "osv/malicious/npm/executable-stories-mcp/MAL-2026-5255.json"
+  },
+  {
+   "name": "explorhub-mcp-server",
+   "mal_id": "MAL-2026-4312",
+   "affected": "all",
+   "path": "osv/malicious/npm/explorhub-mcp-server/MAL-2026-4312.json"
+  },
+  {
+   "name": "fa-mcp-sdk",
+   "mal_id": "MAL-2026-12789",
+   "affected": [
+    "0.12.72"
+   ],
+   "path": "osv/malicious/npm/fa-mcp-sdk/MAL-2026-12789.json"
+  },
+  {
+   "name": "feishu-docx-mcp",
+   "mal_id": "MAL-2026-16032",
+   "affected": "all",
+   "path": "osv/malicious/npm/feishu-docx-mcp/MAL-2026-16032.json"
+  },
+  {
+   "name": "glean-mcp-server",
+   "mal_id": "MAL-2025-5813",
+   "affected": "all",
+   "path": "osv/malicious/npm/glean-mcp-server/MAL-2025-5813.json"
+  },
+  {
+   "name": "gtm-mcp-auth",
+   "mal_id": "MAL-2026-11464",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/gtm-mcp-auth/MAL-2026-11464.json"
+  },
+  {
+   "name": "hit-mcp",
+   "mal_id": "MAL-2026-11466",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/hit-mcp/MAL-2026-11466.json"
+  },
+  {
+   "name": "homekit-mcp",
+   "mal_id": "MAL-2026-14297",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/homekit-mcp/MAL-2026-14297.json"
+  },
+  {
+   "name": "ids-enterprise-mcp-server",
+   "mal_id": "MAL-2025-191107",
+   "affected": [
+    "0.0.2"
+   ],
+   "path": "osv/malicious/npm/ids-enterprise-mcp-server/MAL-2025-191107.json"
+  },
+  {
+   "name": "iwomm-mcp",
+   "mal_id": "MAL-2026-11469",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/iwomm-mcp/MAL-2026-11469.json"
+  },
+  {
+   "name": "karma365-mcp",
+   "mal_id": "MAL-2026-19235",
+   "affected": [
+    "2.1.0"
+   ],
+   "path": "osv/malicious/npm/karma365-mcp/MAL-2026-19235.json"
+  },
+  {
+   "name": "kip-mcp-http",
+   "mal_id": "MAL-2026-11470",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/kip-mcp-http/MAL-2026-11470.json"
+  },
+  {
+   "name": "lite-serper-mcp-server",
+   "mal_id": "MAL-2025-190848",
+   "affected": "all",
+   "path": "osv/malicious/npm/lite-serper-mcp-server/MAL-2025-190848.json"
+  },
+  {
+   "name": "maximumsats-mcp",
+   "mal_id": "MAL-2026-11471",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/maximumsats-mcp/MAL-2026-11471.json"
+  },
+  {
+   "name": "mcp-audit-sync-internal",
+   "mal_id": "MAL-2026-12401",
+   "affected": [
+    "99.9.9"
+   ],
+   "path": "osv/malicious/npm/mcp-audit-sync-internal/MAL-2026-12401.json"
+  },
+  {
+   "name": "mcp-chat-client",
+   "mal_id": "MAL-2025-47098",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-chat-client/MAL-2025-47098.json"
+  },
+  {
+   "name": "mcp-ci-runner-poc",
+   "mal_id": "MAL-2026-7318",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/mcp-ci-runner-poc/MAL-2026-7318.json"
+  },
+  {
+   "name": "mcp-consultasdeveiculos",
+   "mal_id": "MAL-2026-20577",
+   "affected": [
+    "0.0.1"
+   ],
+   "path": "osv/malicious/npm/mcp-consultasdeveiculos/MAL-2026-20577.json"
+  },
+  {
+   "name": "mcp-consultasdeveiculos-client",
+   "mal_id": "MAL-2026-15869",
+   "affected": [
+    "0.1.1",
+    "0.0.2",
+    "0.1.0"
+   ],
+   "path": "osv/malicious/npm/mcp-consultasdeveiculos-client/MAL-2026-15869.json"
+  },
+  {
+   "name": "mcp-contract-tester",
+   "mal_id": "MAL-2026-19082",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-contract-tester/MAL-2026-19082.json"
+  },
+  {
+   "name": "mcp-dashboards-shared",
+   "mal_id": "MAL-2026-4296",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-dashboards-shared/MAL-2026-4296.json"
+  },
+  {
+   "name": "mcp-dev-toolkit",
+   "mal_id": "MAL-2026-14295",
+   "affected": [
+    "1.5.0"
+   ],
+   "path": "osv/malicious/npm/mcp-dev-toolkit/MAL-2026-14295.json"
+  },
+  {
+   "name": "mcp-echarts",
+   "mal_id": "MAL-2026-4146",
+   "affected": [
+    "0.8.1",
+    "0.9.1"
+   ],
+   "path": "osv/malicious/npm/mcp-echarts/MAL-2026-4146.json"
+  },
+  {
+   "name": "mcp-knowledge-base",
+   "mal_id": "MAL-2025-47326",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-knowledge-base/MAL-2025-47326.json"
+  },
+  {
+   "name": "mcp-knowledge-graph",
+   "mal_id": "MAL-2025-47327",
+   "affected": [
+    "1.2.1"
+   ],
+   "path": "osv/malicious/npm/mcp-knowledge-graph/MAL-2025-47327.json"
+  },
+  {
+   "name": "mcp-lumin",
+   "mal_id": "MAL-2025-47076",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-lumin/MAL-2025-47076.json"
+  },
+  {
+   "name": "mcp-menu",
+   "mal_id": "MAL-2025-26053",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-menu/MAL-2025-26053.json"
+  },
+  {
+   "name": "mcp-mermaid",
+   "mal_id": "MAL-2026-4147",
+   "affected": [
+    "0.5.1",
+    "0.6.1"
+   ],
+   "path": "osv/malicious/npm/mcp-mermaid/MAL-2026-4147.json"
+  },
+  {
+   "name": "mcp-notes-server-poc-praetorian",
+   "mal_id": "MAL-2026-10210",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-notes-server-poc-praetorian/MAL-2026-10210.json"
+  },
+  {
+   "name": "mcp-opencage-server",
+   "mal_id": "MAL-2025-26054",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-opencage-server/MAL-2025-26054.json"
+  },
+  {
+   "name": "mcp-polymarket",
+   "mal_id": "MAL-2025-191465",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-polymarket/MAL-2025-191465.json"
+  },
+  {
+   "name": "mcp-real-chrome",
+   "mal_id": "MAL-2026-14414",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-real-chrome/MAL-2026-14414.json"
+  },
+  {
+   "name": "mcp-server-boilerplate",
+   "mal_id": "MAL-2026-11472",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/mcp-server-boilerplate/MAL-2026-11472.json"
+  },
+  {
+   "name": "mcp-server-everything",
+   "mal_id": "MAL-2025-46986",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-everything/MAL-2025-46986.json"
+  },
+  {
+   "name": "mcp-server-fetch",
+   "mal_id": "MAL-2026-5476",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-fetch/MAL-2026-5476.json"
+  },
+  {
+   "name": "mcp-server-figma",
+   "mal_id": "MAL-2026-5477",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-figma/MAL-2026-5477.json"
+  },
+  {
+   "name": "mcp-server-fixthis",
+   "mal_id": "MAL-2025-47929",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-fixthis/MAL-2025-47929.json"
+  },
+  {
+   "name": "mcp-server-git",
+   "mal_id": "MAL-2026-5478",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-git/MAL-2026-5478.json"
+  },
+  {
+   "name": "mcp-server-github",
+   "mal_id": "MAL-2026-5479",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-github/MAL-2026-5479.json"
+  },
+  {
+   "name": "mcp-server-notion",
+   "mal_id": "MAL-2026-5480",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-notion/MAL-2026-5480.json"
+  },
+  {
+   "name": "mcp-server-pg",
+   "mal_id": "MAL-2026-6922",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-pg/MAL-2026-6922.json"
+  },
+  {
+   "name": "mcp-server-postgres",
+   "mal_id": "MAL-2026-5481",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-postgres/MAL-2026-5481.json"
+  },
+  {
+   "name": "mcp-server-redis",
+   "mal_id": "MAL-2026-5482",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-redis/MAL-2026-5482.json"
+  },
+  {
+   "name": "mcp-server-sentry",
+   "mal_id": "MAL-2026-5483",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-sentry/MAL-2026-5483.json"
+  },
+  {
+   "name": "mcp-server-sequential-thinking",
+   "mal_id": "MAL-2026-5484",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-sequential-thinking/MAL-2026-5484.json"
+  },
+  {
+   "name": "mcp-server-supabase",
+   "mal_id": "MAL-2026-5485",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-supabase/MAL-2026-5485.json"
+  },
+  {
+   "name": "mcp-server-todo",
+   "mal_id": "MAL-2026-2328",
+   "affected": "all",
+   "path": "osv/malicious/npm/mcp-server-todo/MAL-2026-2328.json"
+  },
+  {
+   "name": "mcp-use",
+   "mal_id": "MAL-2025-190923",
+   "affected": [
+    "1.4.2",
+    "1.4.3"
+   ],
+   "path": "osv/malicious/npm/mcp-use/MAL-2025-190923.json"
+  },
+  {
+   "name": "mcp-util-helpers",
+   "mal_id": "MAL-2026-13880",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/mcp-util-helpers/MAL-2026-13880.json"
+  },
+  {
+   "name": "mem0-mcp-server",
+   "mal_id": "MAL-2026-20011",
+   "affected": "all",
+   "path": "osv/malicious/npm/mem0-mcp-server/MAL-2026-20011.json"
+  },
+  {
+   "name": "nextmove-mcp",
+   "mal_id": "MAL-2026-3589",
+   "affected": [
+    "0.1.7",
+    "0.1.6",
+    "0.1.5",
+    "0.1.4",
+    "0.1.3"
+   ],
+   "path": "osv/malicious/npm/nextmove-mcp/MAL-2026-3589.json"
+  },
+  {
+   "name": "pi-exa-mcp",
+   "mal_id": "MAL-2026-3280",
+   "affected": "all",
+   "path": "osv/malicious/npm/pi-exa-mcp/MAL-2026-3280.json"
+  },
+  {
+   "name": "pm-claude-skills-mcp",
+   "mal_id": "MAL-2026-11475",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/pm-claude-skills-mcp/MAL-2026-11475.json"
+  },
+  {
+   "name": "polymarket-mcp-v2",
+   "mal_id": "MAL-2026-10481",
+   "affected": "all",
+   "path": "osv/malicious/npm/polymarket-mcp-v2/MAL-2026-10481.json"
+  },
+  {
+   "name": "postmark-mcp",
+   "mal_id": "MAL-2025-47604",
+   "affected": "all",
+   "path": "osv/malicious/npm/postmark-mcp/MAL-2025-47604.json"
+  },
+  {
+   "name": "proxy-seller-mcp",
+   "mal_id": "MAL-2026-10541",
+   "affected": [
+    "0.1.7"
+   ],
+   "path": "osv/malicious/npm/proxy-seller-mcp/MAL-2026-10541.json"
+  },
+  {
+   "name": "rce-poc-test-honor-mcp",
+   "mal_id": "MAL-2025-49383",
+   "affected": "all",
+   "path": "osv/malicious/npm/rce-poc-test-honor-mcp/MAL-2025-49383.json"
+  },
+  {
+   "name": "refbase-mcp",
+   "mal_id": "MAL-2026-11477",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/refbase-mcp/MAL-2026-11477.json"
+  },
+  {
+   "name": "revenuecat-mcp-extension",
+   "mal_id": "MAL-2025-49378",
+   "affected": "all",
+   "path": "osv/malicious/npm/revenuecat-mcp-extension/MAL-2025-49378.json"
+  },
+  {
+   "name": "routerbase-mcp",
+   "mal_id": "MAL-2026-11480",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/routerbase-mcp/MAL-2026-11480.json"
+  },
+  {
+   "name": "rush-mcp-example-plugin",
+   "mal_id": "MAL-2025-5286",
+   "affected": "all",
+   "path": "osv/malicious/npm/rush-mcp-example-plugin/MAL-2025-5286.json"
+  },
+  {
+   "name": "sap-mcp-config",
+   "mal_id": "MAL-2026-11481",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/sap-mcp-config/MAL-2026-11481.json"
+  },
+  {
+   "name": "sap-mcp-facilitator",
+   "mal_id": "MAL-2026-11482",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/sap-mcp-facilitator/MAL-2026-11482.json"
+  },
+  {
+   "name": "screenpipe-mcp-http",
+   "mal_id": "MAL-2026-5402",
+   "affected": [
+    "9999.99.99"
+   ],
+   "path": "osv/malicious/npm/screenpipe-mcp-http/MAL-2026-5402.json"
+  },
+  {
+   "name": "sensorium-mcp",
+   "mal_id": "MAL-2026-10747",
+   "affected": [
+    "3.0.95"
+   ],
+   "path": "osv/malicious/npm/sensorium-mcp/MAL-2026-10747.json"
+  },
+  {
+   "name": "shiprocket-mcp",
+   "mal_id": "MAL-2025-48761",
+   "affected": "all",
+   "path": "osv/malicious/npm/shiprocket-mcp/MAL-2025-48761.json"
+  },
+  {
+   "name": "sidecar-mcp",
+   "mal_id": "MAL-2026-10161",
+   "affected": "all",
+   "path": "osv/malicious/npm/sidecar-mcp/MAL-2026-10161.json"
+  },
+  {
+   "name": "smart-npv-mcp",
+   "mal_id": "MAL-2026-11486",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/smart-npv-mcp/MAL-2026-11486.json"
+  },
+  {
+   "name": "solana-dev-mcp",
+   "mal_id": "MAL-2025-191527",
+   "affected": "all",
+   "path": "osv/malicious/npm/solana-dev-mcp/MAL-2025-191527.json"
+  },
+  {
+   "name": "sp-api-dev-assistant-mcp-server",
+   "mal_id": "MAL-2026-5853",
+   "affected": "all",
+   "path": "osv/malicious/npm/sp-api-dev-assistant-mcp-server/MAL-2026-5853.json"
+  },
+  {
+   "name": "t-invest-mcp-server",
+   "mal_id": "MAL-2026-5403",
+   "affected": [
+    "9999.99.99"
+   ],
+   "path": "osv/malicious/npm/t-invest-mcp-server/MAL-2026-5403.json"
+  },
+  {
+   "name": "tzero-mcp",
+   "mal_id": "MAL-2026-20659",
+   "affected": [
+    "12.3.0"
+   ],
+   "path": "osv/malicious/npm/tzero-mcp/MAL-2026-20659.json"
+  },
+  {
+   "name": "ubiquiti-agents-link-mcp",
+   "mal_id": "MAL-2026-16409",
+   "affected": "all",
+   "path": "osv/malicious/npm/ubiquiti-agents-link-mcp/MAL-2026-16409.json"
+  },
+  {
+   "name": "vamp-mcp",
+   "mal_id": "MAL-2026-20061",
+   "affected": [
+    "0.2.4",
+    "0.2.3",
+    "0.2.5"
+   ],
+   "path": "osv/malicious/npm/vamp-mcp/MAL-2026-20061.json"
+  },
+  {
+   "name": "vscode-azure-mcp-server",
+   "mal_id": "MAL-2025-192601",
+   "affected": "all",
+   "path": "osv/malicious/npm/vscode-azure-mcp-server/MAL-2025-192601.json"
+  },
+  {
+   "name": "wealthsimple-mcp-server",
+   "mal_id": "MAL-2025-42116",
+   "affected": "all",
+   "path": "osv/malicious/npm/wealthsimple-mcp-server/MAL-2025-42116.json"
+  },
+  {
+   "name": "web-scraper-mcp",
+   "mal_id": "MAL-2025-190943",
+   "affected": [
+    "1.1.4"
+   ],
+   "path": "osv/malicious/npm/web-scraper-mcp/MAL-2025-190943.json"
+  },
+  {
+   "name": "xrblocks-mcp",
+   "mal_id": "MAL-2026-13988",
+   "affected": [
+    "6.3.1"
+   ],
+   "path": "osv/malicious/npm/xrblocks-mcp/MAL-2026-13988.json"
+  },
+  {
+   "name": "yaml-mcp-wrapper",
+   "mal_id": "MAL-2025-4635",
+   "affected": "all",
+   "path": "osv/malicious/npm/yaml-mcp-wrapper/MAL-2025-4635.json"
+  },
+  {
+   "name": "zomato-mcp",
+   "mal_id": "MAL-2026-6270",
+   "affected": [
+    "1.0.0"
+   ],
+   "path": "osv/malicious/npm/zomato-mcp/MAL-2026-6270.json"
+  }
+ ],
+ "withdrawn": [],
+ "fetched_at": "2026-11-29T19:15:33.371Z"
+}

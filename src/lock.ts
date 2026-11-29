@@ -2,7 +2,7 @@
 //
 //   npm run corpus:lock -- <version>
 //
-// The version is chosen by a person, by the rules in README (Versioning);
+// The version is chosen by a person, by the rules in DATASHEET.md (section 7, Maintenance);
 // this script only refuses the choices that are always wrong: a version that
 // does not move forward when the corpus changed, or a malformed one.
 
