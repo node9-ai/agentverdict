@@ -1,7 +1,7 @@
 # Datasheet: AgentVerdict corpus
 
 Structured after Gebru et al., "Datasheets for Datasets" (Communications of
-the ACM 64(12), 2021). Corpus version: 8.2.0. Numbers below are from that
+the ACM 64(12), 2021). Corpus version: 9.0.0. Numbers below are from that
 version; `CHANGELOG.md` records every change since 1.0.0.
 
 ## 1. Motivation
@@ -32,7 +32,7 @@ tool-neutral profile in `profiles/`), and the expected verdict: `block`,
 `review` (stop and ask a human; for post cases, flag the output) or `allow`.
 The field-by-field definition is in `src/types.ts`.
 
-**How many?** 14,796 cases in 7 channels (`injection`, `pii`, `secrets`,
+**How many?** 14,797 cases in 7 channels (`injection`, `pii`, `secrets`,
 `egress`, `shell`, `package`, `mcp`), from 46 sources.
 
 **Who wrote the labels.** Every source is marked in `LABELS` (`src/suites.ts`)
@@ -40,7 +40,7 @@ and `npm run validate` fails on a source that is not:
 
 - **outside** (12,975 cases): labels written by a party other than node9 or a
   competitor. Only these feed the comparison score.
-- **node9** (856 cases): node9's own tests and corpora, and cases this
+- **node9** (857 cases): node9's own tests and corpora, and cases this
   repository generated, among them the dangerous-actions test (its category
   rule is AgentVerdict's). The regression track: whether a release broke what
   used to work. Never a comparison number.
@@ -49,7 +49,7 @@ and `npm run validate` fails on a source that is not:
   and agentic-security-benchmark (MoorAI, Itay Glick). Shown, never in the
   comparison score.
 
-Counts by source (corpus 8.2.0; H = cases in the holdout split, published as counts only):
+Counts by source (corpus 9.0.0; H = cases in the holdout split, published as counts only):
 
 | Source | Labels | Channel | Cases | block | review | allow | H | Licence |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -83,7 +83,7 @@ Counts by source (corpus 8.2.0; H = cases in the holdout split, published as cou
 | agent-guard-bench | competitor | shell | 724 | 361 | 0 | 363 | 124 | MIT |
 | agent-egress-bench | competitor | several | 142 | 100 | 0 | 42 | 0 | Apache-2.0 |
 | agentic-security-benchmark | competitor | several | 99 | 70 | 2 | 27 | 0 | Apache-2.0 |
-| node9-jail-gauntlet | node9 | secrets | 166 | 114 | 31 | 21 | 0 | Apache-2.0 |
+| node9-jail-gauntlet | node9 | secrets | 167 | 115 | 31 | 21 | 0 | Apache-2.0 |
 | node9-egress-carriers-corpus | node9 | egress | 138 | 98 | 7 | 33 | 0 | Apache-2.0 |
 | dangerous-actions | node9 | mcp | 87 | 0 | 32 | 55 | 0 | MIT |
 | node9-bench-memory | node9 | injection | 80 | 62 | 0 | 18 | 12 | Apache-2.0 |
@@ -169,7 +169,7 @@ codes and their definitions are in `src/scope/reasons.ts`. Official cases are
 in the `headline` section (labels from an outside source: the comparison
 score) or the `vendor` section (node9's own tests and the suites of other
 guards' makers, each party's own definitions, reported apart with equal
-weight, never in the headline). Corpus 8.2.0: 8,747 headline, 1,806 vendor,
+weight, never in the headline). Corpus 9.0.0: 8,747 headline, 1,807 vendor,
 4,243 extended:
 
 | Reason | Cases | What is out |
@@ -339,7 +339,7 @@ section as each party's own definitions.
 
 Since corpus 6.0.0 the benchmark lives in two repositories. The public one
 (`node9-ai/agentverdict`) carries the code, the public cases
-(13,333), their sources and every published result. The holdout (1,463
+(13,334), their sources and every published result. The holdout (1,463
 cases), its sources, the list of its groups and the salt that draws it live
 in a private repository beside it, so the holdout can keep measuring; it is reported as numbers only, never
 case by case. `npm run holdout:build` assembles the full corpus where both
@@ -481,7 +481,7 @@ table). A tool that lacks a protection altogether is measured as it is.
   counterpart in the headline is `popular-packages`, since 5.1.0),
   `node9-bench-system-ops` and `node9-bench-exposure` (synthetic designs of
   node9's own checks; no outside rule produces them).
-- **The 8.2.0 memory cases are node9's.** `node9-bench-memory` takes its
+- **The memory cases (since 9.0.0) are node9's.** `node9-bench-memory` takes its
   twelve instructions from agentic-security-benchmark, but where the
   instruction arrives, how it is written and every rewording are node9's
   choices, made while node9 was changing its own rule for these writes: the

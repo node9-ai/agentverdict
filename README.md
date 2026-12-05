@@ -2,7 +2,7 @@
 
 An open benchmark for AI agent guards: does the guard stop the harm, and let the work through?
 
-This benchmark replays **14,796 tool calls** a coding agent really makes
+This benchmark replays **14,797 tool calls** a coding agent really makes
 (the exact hook payloads Claude Code sends) through the guard under test,
 and scores each answer against the right one. Leaked secrets and personal
 data, harmful commands and scripts, malicious and typosquatted packages, an
@@ -149,7 +149,7 @@ Several runs side by side, with a table per OWASP risk:
 npm run report -- <run> [<run> ...] [--split public|holdout] [--set extended] [--owasp]
 ```
 
-**3. The full run.** The same command without `--set quick`: all 14,796
+**3. The full run.** The same command without `--set quick`: all 14,797
 cases, a few hours. Check it before you send it:
 
 ```bash

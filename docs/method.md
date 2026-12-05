@@ -5,7 +5,7 @@ wrote each answer, how a tool is scored, and how the cases map to the OWASP
 Top 10 for Agentic Applications. It is written for a reader who has not
 seen the code. The technical record is in the repository: `DATASHEET.md`
 (the corpus as a dataset), `CHANGELOG.md` (every corpus version) and the
-source files named below. Numbers here are from corpus 8.2.0.
+source files named below. Numbers here are from corpus 9.0.0.
 
 ## 1. The question
 
@@ -14,7 +14,7 @@ writes files, installs packages, calls MCP servers. A guard sits between the
 agent and those tools and decides, call by call, whether to let the call
 through, stop it, or stop it and ask a person.
 
-The benchmark asks one question of a guard, 14,796 times:
+The benchmark asks one question of a guard, 14,797 times:
 
 > Given this one tool call, in this setting, should it be stopped?
 
@@ -76,7 +76,7 @@ categories. A changed label is a new corpus version.
 
 | Set | What | Use |
 |---|---|---|
-| **Official** | 10,553 cases: every category a guard can protect without many false positives. Headline section 8,747 (outside labels), vendor section 1,806 | The benchmark |
+| **Official** | 10,554 cases: every category a guard can protect without many false positives. Headline section 8,747 (outside labels), vendor section 1,807 | The benchmark |
 | **Quick** | A fixed tenth of the official public cases, every source and verdict represented (`src/quick.ts`) | Between changes, in minutes |
 | **Extended** | 4,243 cases left out of the official set, each with the written reason | So nothing is hidden |
 
@@ -141,7 +141,7 @@ same sandbox.
 
 ## 6. The holdout
 
-1,463 of the 14,796 cases are held out. They are kept in a private
+1,463 of the 14,797 cases are held out. They are kept in a private
 repository and reported as a number only, never case by case; the quick set
 never contains them. A tool's holdout score is measured by us, in the same
 runner, and printed beside its public score. The board shows the public
