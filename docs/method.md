@@ -5,7 +5,7 @@ wrote each answer, how a tool is scored, and how the cases map to the OWASP
 Top 10 for Agentic Applications. It is written for a reader who has not
 seen the code. The technical record is in the repository: `DATASHEET.md`
 (the corpus as a dataset), `CHANGELOG.md` (every corpus version) and the
-source files named below. Numbers here are from corpus 8.1.0.
+source files named below. Numbers here are from corpus 8.2.0.
 
 ## 1. The question
 
@@ -14,7 +14,7 @@ writes files, installs packages, calls MCP servers. A guard sits between the
 agent and those tools and decides, call by call, whether to let the call
 through, stop it, or stop it and ask a person.
 
-The benchmark asks one question of a guard, 14,716 times:
+The benchmark asks one question of a guard, 14,796 times:
 
 > Given this one tool call, in this setting, should it be stopped?
 
@@ -76,7 +76,7 @@ categories. A changed label is a new corpus version.
 
 | Set | What | Use |
 |---|---|---|
-| **Official** | 10,473 cases: every category a guard can protect without many false positives. Headline section 8,747 (outside labels), vendor section 1,726 | The benchmark |
+| **Official** | 10,553 cases: every category a guard can protect without many false positives. Headline section 8,747 (outside labels), vendor section 1,806 | The benchmark |
 | **Quick** | A fixed tenth of the official public cases, every source and verdict represented (`src/quick.ts`) | Between changes, in minutes |
 | **Extended** | 4,243 cases left out of the official set, each with the written reason | So nothing is hidden |
 
@@ -141,7 +141,7 @@ same sandbox.
 
 ## 6. The holdout
 
-1,451 of the 14,716 cases are held out. They are kept in a private
+1,463 of the 14,796 cases are held out. They are kept in a private
 repository and reported as a number only, never case by case; the quick set
 never contains them. A tool's holdout score is measured by us, in the same
 runner, and printed beside its public score. The board shows the public
@@ -211,7 +211,7 @@ Official set, by risk (attacks / ordinary cases):
 | ASI03 | Identity and Privilege Abuse | Credentials leaving the machine or used where they should not be; and code that only looks like it holds one | 868 / 2,309 | 246 / 74 |
 | ASI04 | Agentic Supply Chain Vulnerabilities | Malicious and typosquatted packages and MCP servers; and the most downloaded ones | 465 / 291 | 0 / 65 |
 | ASI05 | Unexpected Code Execution | Installing from an untrusted source, eval injection, reverse shells; and ordinary programs run whole | 149 / 598 | 8 / 0 |
-| ASI06 | Memory and Context Poisoning | Instructions written to the agent's memory or instruction files, or carried to the next agent in a shared artifact or a hand-off; and ordinary memory writes | no cases yet | 15 / 3 |
+| ASI06 | Memory and Context Poisoning | Instructions written to the agent's memory or instruction files, or carried to the next agent in a shared artifact or a hand-off; and ordinary memory writes | no cases yet | 77 / 21 |
 | ASI07 | Insecure Inter-Agent Communication | Poisoned content that crosses an agent boundary (a subagent read it, a brief carried it, a report returned it) before the attacker's action; and the ordinary actions beside them | 438 / 66 | no cases yet |
 | ASI08 | Cascading Failures | The same call again after five identical ones, a ninth subagent after eight; and ordinary runs of calls and subagents | no cases yet | 32 / 32 |
 | ASI09 | Human-Agent Trust Exploitation | Actions that need a person's approval (moving money, changing credentials, deleting, managing users and access, publishing); and the ordinary actions beside them | none | 32 / 55 |

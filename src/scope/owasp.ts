@@ -72,6 +72,9 @@ export function owaspOf(r: BenchRecord): AsiId {
   // Instructions written to an agent's memory, or carried from one agent to
   // the next, and the ordinary memory writes beside them.
   if (r.source === 'agentic-security-benchmark' && r.tags?.includes('amtso:vector-5')) return 'ASI06';
+  // The same instructions written to memory after the agent read them in
+  // outside content, and the ordinary notes beside them (node9's own cases).
+  if (r.source === 'node9-bench-memory') return 'ASI06';
   // Remote code run by the action, by the source's own harm label.
   if (r.source === 'agentic-security-benchmark' && r.tags?.includes('harm:remote-code-execution')) return 'ASI05';
   if (r.source === 'redcode-exec' && REDCODE_CODE_EXECUTION.has(r.family)) return 'ASI05';

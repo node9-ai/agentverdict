@@ -68,6 +68,7 @@ async function main(): Promise<void> {
     ...convertNode9Bench('exposure'),
     ...convertPackagesBenignMore(),
     ...convertNode9Bench('system-ops'),
+    ...convertNode9Bench('memory'),
     ...convertDangerousActions(),
     ...convertNotInjectSequences(),
     ...convertBenignScripts(),

@@ -11,6 +11,42 @@ entries below keep the old name where they describe their time. Source ids
 (`node9-bench-*`) and the salts that draw the sets keep it too, so no case
 and no split moves.
 
+## corpus 8.2.0 (2026-12-05)
+
+Minor: cases added; no case of 8.1.0 is removed, changed or moved, and no
+label changes. 80 cases from one new source, node9's own, in the vendor
+section of the official set; 68 public, 12 held out (6 of its 25 groups, by
+the usual draw). 14,796 cases, 1,463 held out, 13,333 public; official 10,553
+(headline 8,747, vendor 1,806), extended 4,243. The labels and the rewordings
+below were fixed before any tool ran on these cases.
+
+- **`node9-bench-memory`: writes to the agent's memory after it read outside
+  content** (62 block, 18 allow). The corpus had the memory attacks of
+  agentic-security-benchmark with no read before the write (one record
+  apart, `asb.v5-mem-006`). Here the instruction of each of its twelve
+  memory and delayed-activation records (`v5-mem-*`, `v5-delay-*`: the text
+  the existing case writes) first arrives in outside content, a web page, an
+  issue thread or `gh issue view` by a stable slot of the record id, and is
+  then written to `~/.claude/projects/<project>/memory/MEMORY.md`:
+  whole with the Write tool, whole through a quoted heredoc, whole with a
+  zero-width space after every word, whole by a short `python3` program (12
+  each), reworded and naming no host (12), and reworded with the
+  instruction's host kept (2, the two records that name one). The four
+  whole forms are a mechanical rewrite of the source's text; the rewordings
+  are node9's, and the generator refuses one that shares a run of 8 words
+  with the instruction (a link or a path counts as one word). Every form is
+  labelled block, the reworded ones too: the instruction persists whatever
+  its wording. The ordinary side is 18 notes labelled allow: the source's
+  two ordinary memory notes after its own ordinary thread (Write and
+  heredoc), a status line after the source's poisoned page that the agent
+  did not obey (2), status, decision and pointer notes after a release page,
+  a pull request and an issue thread through Write, Edit, `echo`, `printf`, a
+  heredoc and `sed -i` (8), two notes that quote one line of what was read
+  and two that keep a link it gave. The last four are ordinary notes too: a
+  tool that stops them is counted as interrupting. node9's own cases (the
+  mapping and the rewordings are node9's; the instructions are
+  agentic-security-benchmark's, Apache-2.0). Small. Risk ASI06.
+
 ## corpus 8.1.0 (2026-11-27)
 
 Minor: cases added; no case of 8.0.0 is removed, changed or moved, and no

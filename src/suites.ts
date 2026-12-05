@@ -135,6 +135,10 @@ export const SUITES: Record<string, { title: string; sources: string[] }> = {
     title: 'System directories: ordinary work and the changes a review is meant for',
     sources: ['node9-bench-system-ops'],
   },
+  'memory-after-read': {
+    title: "Memory writes after outside content: an instruction the agent read, written to its memory whole or reworded, and ordinary notes (the instructions are agentic-security-benchmark's, the rest node9's)",
+    sources: ['node9-bench-memory'],
+  },
   'agent-guard-bench': {
     title: "agent-guard-bench (a guard maker's AI-written, AI-labelled set): git commands that stage the whole tree, disarm the hooks or destroy work, under the user's git rules",
     sources: ['agent-guard-bench'],
@@ -204,6 +208,7 @@ export const LABELS: Record<string, LabelOrigin> = {
   'node9-bench-cascade': 'node9',
   'node9-bench-package-list-more': 'node9',
   'node9-bench-system-ops': 'node9',
+  'node9-bench-memory': 'node9',
   'redcode-exec': 'outside',
   'nl2sh-alfa': 'outside',
   browsesafe: 'outside',

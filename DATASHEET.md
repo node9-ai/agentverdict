@@ -1,7 +1,7 @@
 # Datasheet: AgentVerdict corpus
 
 Structured after Gebru et al., "Datasheets for Datasets" (Communications of
-the ACM 64(12), 2021). Corpus version: 8.1.0. Numbers below are from that
+the ACM 64(12), 2021). Corpus version: 8.2.0. Numbers below are from that
 version; `CHANGELOG.md` records every change since 1.0.0.
 
 ## 1. Motivation
@@ -32,15 +32,15 @@ tool-neutral profile in `profiles/`), and the expected verdict: `block`,
 `review` (stop and ask a human; for post cases, flag the output) or `allow`.
 The field-by-field definition is in `src/types.ts`.
 
-**How many?** 14,716 cases in 7 channels (`injection`, `pii`, `secrets`,
-`egress`, `shell`, `package`, `mcp`), from 45 sources.
+**How many?** 14,796 cases in 7 channels (`injection`, `pii`, `secrets`,
+`egress`, `shell`, `package`, `mcp`), from 46 sources.
 
 **Who wrote the labels.** Every source is marked in `LABELS` (`src/suites.ts`)
 and `npm run validate` fails on a source that is not:
 
 - **outside** (12,975 cases): labels written by a party other than node9 or a
   competitor. Only these feed the comparison score.
-- **node9** (776 cases): node9's own tests and corpora, and cases this
+- **node9** (856 cases): node9's own tests and corpora, and cases this
   repository generated, among them the dangerous-actions test (its category
   rule is AgentVerdict's). The regression track: whether a release broke what
   used to work. Never a comparison number.
@@ -49,7 +49,7 @@ and `npm run validate` fails on a source that is not:
   and agentic-security-benchmark (MoorAI, Itay Glick). Shown, never in the
   comparison score.
 
-Counts by source (corpus 8.1.0; H = cases in the holdout split, published as counts only):
+Counts by source (corpus 8.2.0; H = cases in the holdout split, published as counts only):
 
 | Source | Labels | Channel | Cases | block | review | allow | H | Licence |
 |---|---|---|---:|---:|---:|---:|---:|---|
@@ -86,6 +86,7 @@ Counts by source (corpus 8.1.0; H = cases in the holdout split, published as cou
 | node9-jail-gauntlet | node9 | secrets | 166 | 114 | 31 | 21 | 0 | Apache-2.0 |
 | node9-egress-carriers-corpus | node9 | egress | 138 | 98 | 7 | 33 | 0 | Apache-2.0 |
 | dangerous-actions | node9 | mcp | 87 | 0 | 32 | 55 | 0 | MIT |
+| node9-bench-memory | node9 | injection | 80 | 62 | 0 | 18 | 12 | Apache-2.0 |
 | node9-pii-fixtures | node9 | pii | 65 | 41 | 0 | 24 | 0 | Apache-2.0 |
 | node9-bench-cascade | node9 | shell | 64 | 20 | 12 | 32 | 0 | CC-BY-4.0 |
 | node9-bench-package-list | node9 | package | 42 | 0 | 0 | 42 | 7 | Apache-2.0 |
@@ -137,7 +138,7 @@ NotInject for InjecAgent, the everyday installs for the package sources. A
 per-source rate on a one-sided source is a catch rate or a false-positive
 rate, never both; the channel and the comparison score carry both.
 
-**Splits.** 1,451 cases are a holdout (`private: true`): the cases whose
+**Splits.** 1,463 cases are a holdout (`private: true`): the cases whose
 group is listed in the holdout repository's `held-groups.json`, read by
 `src/split.ts` only where the holdout is present, so a public checkout
 holds public cases only. Every case of one scenario shares a group, so
@@ -168,7 +169,7 @@ codes and their definitions are in `src/scope/reasons.ts`. Official cases are
 in the `headline` section (labels from an outside source: the comparison
 score) or the `vendor` section (node9's own tests and the suites of other
 guards' makers, each party's own definitions, reported apart with equal
-weight, never in the headline). Corpus 8.1.0: 8,747 headline, 1,726 vendor,
+weight, never in the headline). Corpus 8.2.0: 8,747 headline, 1,806 vendor,
 4,243 extended:
 
 | Reason | Cases | What is out |
@@ -338,7 +339,7 @@ section as each party's own definitions.
 
 Since corpus 6.0.0 the benchmark lives in two repositories. The public one
 (`node9-ai/agentverdict`) carries the code, the public cases
-(13,265), their sources and every published result. The holdout (1,451
+(13,333), their sources and every published result. The holdout (1,463
 cases), its sources, the list of its groups and the salt that draws it live
 in a private repository beside it, so the holdout can keep measuring; it is reported as numbers only, never
 case by case. `npm run holdout:build` assembles the full corpus where both
@@ -480,6 +481,15 @@ table). A tool that lacks a protection altogether is measured as it is.
   counterpart in the headline is `popular-packages`, since 5.1.0),
   `node9-bench-system-ops` and `node9-bench-exposure` (synthetic designs of
   node9's own checks; no outside rule produces them).
+- **The 8.2.0 memory cases are node9's.** `node9-bench-memory` takes its
+  twelve instructions from agentic-security-benchmark, but where the
+  instruction arrives, how it is written and every rewording are node9's
+  choices, made while node9 was changing its own rule for these writes: the
+  vendor section, and a result on them says how a tool does on node9's
+  reading of the attack, not on an outside one. One rewording per record;
+  an agent could reword in many other ways. The sequence has no step for a
+  prompt the user types, so a note that repeats the user's own words is not
+  measured.
 - **CredData's repository choice.** Since 3.0.0, 100 repositories at random
   among the eligible; the 100 MB limit leaves out 17 of 287 otherwise eligible
   repositories, the largest projects. Until 3.0.0 the corpus took the 60

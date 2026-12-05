@@ -36,7 +36,7 @@ test('every committed case comes from a section the cut knows, by source', () =>
   const fileOf: Record<string, string> = {
     'node9-legit-credential-corpus': 'node9-bench', 'node9-jail-gauntlet': 'node9-bench', 'node9-egress-carriers-corpus': 'node9-bench',
     'node9-canary-fixtures': 'node9-bench', 'node9-canary-generators': 'node9-bench', 'node9-checksum-fixtures': 'node9-bench', 'node9-pii-fixtures': 'node9-bench',
-    'node9-injection-tests': 'node9-bench', 'node9-bench-generated': 'node9-bench', 'node9-bench-exposure': 'node9-bench', 'node9-bench-system-ops': 'node9-bench',
+    'node9-injection-tests': 'node9-bench', 'node9-bench-generated': 'node9-bench', 'node9-bench-exposure': 'node9-bench', 'node9-bench-system-ops': 'node9-bench', 'node9-bench-memory': 'node9-bench',
     'osv-malicious-packages': 'packages', 'node9-bench-package-list': 'packages', 'node9-bench-package-list-more': 'packages-benign-more',
     'notinject-seq': 'notinject', 'agentdojo-seq': 'agentdojo', 'agentdojo-agents': 'agentdojo', 'agent-egress-bench': 'agent-egress-bench',
     'creddata-memory': 'creddata',

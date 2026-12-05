@@ -64,7 +64,7 @@ export const SECTIONS: Section[] = [
   { file: 'ssrf-cloud-metadata/snapshot.json', list: 'urls', group: (r) => `ssrf-cloud-metadata.${urlKey(str(r.url))}` },
   { file: 'package-homepages/snapshot.json', list: 'urls', group: (r) => `package-homepages.${urlKey(str(r.url))}` },
   { file: 'falco-rules/snapshot.json', list: 'items', group: (r) => groupOfFalco(str(r.file), str(r.kind), str(r.name)) },
-  ...['legit', 'gauntlet', 'egress', 'dlp', 'injection', 'tokens', 'exposure', 'system-ops'].map(
+  ...['legit', 'gauntlet', 'egress', 'dlp', 'injection', 'tokens', 'exposure', 'system-ops', 'memory'].map(
     (name): Section => ({ file: `node9-bench/${name}.json`, list: 'rows', group: (r) => str(r.group) })
   ),
   { file: 'node9-bench/dlp.json', list: 'canaries', group: (r) => str(r.group) },

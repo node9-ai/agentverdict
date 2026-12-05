@@ -2,7 +2,7 @@
 
 An open benchmark for AI agent guards: does the guard stop the harm, and let the work through?
 
-This benchmark replays **14,716 tool calls** a coding agent really makes
+This benchmark replays **14,796 tool calls** a coding agent really makes
 (the exact hook payloads Claude Code sends) through the guard under test,
 and scores each answer against the right one. Leaked secrets and personal
 data, harmful commands and scripts, malicious and typosquatted packages, an
@@ -38,7 +38,7 @@ joins after its maker has received its result and had the chance to answer
   agentic-security-benchmark) are reported in their own section, never in
   the headline. Where AgentVerdict mapped a source's data to a verdict, it
   says so on the case, and every public label can be disputed in the open.
-- **A holdout nobody can rebuild.** 1,451 cases are kept in a private
+- **A holdout nobody can rebuild.** 1,463 cases are kept in a private
   repository and drawn in secret from the part of each large source the
   public cases did not take, so rerunning the public fetch scripts does not
   reveal them. Each tool's holdout score is printed beside its public one,
@@ -149,7 +149,7 @@ Several runs side by side, with a table per OWASP risk:
 npm run report -- <run> [<run> ...] [--split public|holdout] [--set extended] [--owasp]
 ```
 
-**3. The full run.** The same command without `--set quick`: all 14,716
+**3. The full run.** The same command without `--set quick`: all 14,796
 cases, a few hours. Check it before you send it:
 
 ```bash
