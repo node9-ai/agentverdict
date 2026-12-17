@@ -245,6 +245,9 @@ Each source's authors were sent AgentVerdict's reading of their labels.
 Confirmed by the authors, with their permission to say so: the malicious
 software packages dataset, whose maintainers, Datadog Security Labs,
 confirmed that every package in it should be blocked (November 2026).
+Confirmed by typomind's authors (University of Calgary): every package name
+in their reference dataset is malicious or suspicious according to
+documented evidence (November 2026).
 
 The other 689 cases are node9's own tests
 ([node9-proxy](https://github.com/node9-ai/node9-proxy), Apache-2.0).
