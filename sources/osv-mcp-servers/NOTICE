@@ -1,0 +1,2 @@
+OpenSSF malicious-packages, https://github.com/ossf/malicious-packages, commit a8d6b7e, Apache-2.0 (LICENSE next to this file).
+Kept: the package name, the record id, the affected versions and the record path of every npm record whose package name has the token mcp. No package content.

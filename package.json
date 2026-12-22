@@ -43,6 +43,9 @@
     "sources:popular-packages": "tsx src/sources/fetch-popular-packages.ts",
     "sources:agent-guard-bench": "tsx src/sources/fetch-agent-guard-bench.ts",
     "sources:agentic-security-benchmark": "tsx src/sources/fetch-agentic-security-benchmark.ts",
+    "sources:mcp-servers": "tsx src/sources/fetch-mcp-servers.ts",
+    "sources:ssrf": "tsx src/sources/fetch-ssrf.ts",
+    "sources:falco-rules": "tsx src/sources/fetch-falco-rules.ts",
     "annotate:sample": "tsx src/annotation/sample.ts",
     "annotate:page": "tsx src/annotation/page.ts",
     "annotate:agreement": "tsx src/annotation/agreement.ts",
@@ -59,7 +62,7 @@
   },
   "dependencies": {
     "@node9/policy-engine": "2.28.1",
-    "@node9/proxy": "2.65.6"
+    "@node9/proxy": "2.98.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

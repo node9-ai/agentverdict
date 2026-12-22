@@ -66,6 +66,13 @@ export function readRun(dir: string): Run {
   return { summary: JSON.parse(fs.readFileSync(path.join(dir, 'summary.json'), 'utf-8')) as Summary, cases: readJsonl<CaseResult>(path.join(dir, 'cases.jsonl')) };
 }
 
+/**
+ * A source whose authors confirmed our reading of its labels and allowed us
+ * to say so, as site/page.json's "confirmations" lists it, keyed by suite.
+ * Only a written yes from the authors goes in.
+ */
+export interface Confirmation { by: string; role: string; date: string; what: string }
+
 /** A tool other than node9, as site/page.json describes it. */
 export interface ToolText {
   key: string;
@@ -133,7 +140,7 @@ export function pageData(version: string, corpusVersion: string, runs: { soft?: 
     areas: texts.areas,
     sources: suites.map((s) => {
       const rs = pub.filter((r) => r.suite === s);
-      return { suite: s, title: SUITES[s]?.title ?? s, section: rs[0].section, cases: rs.length, origin: (ORIGIN[s] ?? []).map(([name, url]) => ({ name, url })), runs: each((r) => r.suite === s) };
+      return { suite: s, title: SUITES[s]?.title ?? s, section: rs[0].section, cases: rs.length, origin: (ORIGIN[s] ?? []).map(([name, url]) => ({ name, url })), confirmed: ((texts.confirmations ?? {})[s] ?? null) as Confirmation | null, runs: each((r) => r.suite === s) };
     }),
     owasp: texts.owasp.map((o: any) => {
       const rs = pub.filter((r) => r.owasp === o.id);

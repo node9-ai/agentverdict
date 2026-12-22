@@ -90,7 +90,7 @@ for (const r of records) problems.push(...scopeProblems(r));
 
 const pinned = readCorpusVersion();
 const moved =
-  `corpus or profiles changed since v${pinned.version}: choose the next version by the rules in README (Versioning) ` +
+  `corpus or profiles changed since v${pinned.version}: choose the next version by the rules in DATASHEET.md (section 7) ` +
   'and run npm run corpus:lock -- <version>';
 if (hasHoldout()) {
   if (corpusHash() !== pinned.sha256) problems.push(moved);

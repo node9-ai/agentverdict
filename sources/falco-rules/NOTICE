@@ -1,0 +1,2 @@
+Falco rules, https://github.com/falcosecurity/rules, by The Falco Authors, commit e7b066b, Apache-2.0 (LICENSE next to this file).
+Kept: the top-level items (rules, macros, lists) of rules/falco_rules.yaml, rules/falco-incubating_rules.yaml, rules/falco-sandbox_rules.yaml whose text matches the pattern list in src/convert/falco-rules.ts, unchanged, each with its file and line.

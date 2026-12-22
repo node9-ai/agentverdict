@@ -54,7 +54,7 @@ test('tool output is unreachable through the hook', { skip }, async () => {
   assert.equal(a.unreachable({ stage: 'pre', tool: 'Bash', channel: 'shell' } as never), null);
 });
 
-test('shell egress is unreachable through the hook, whatever the label; other channels and URL tools are not', { skip }, async () => {
+test('shell egress is unreachable through the hook before 3.9.0, whatever the label; other channels and URL tools are not', { skip }, async () => {
   const a = await adapter();
   for (const expected of ['block', 'review', 'allow']) {
     assert.match(a.unreachable({ stage: 'pre', tool: 'Bash', channel: 'egress', expected } as never) ?? '', /forward proxy/);
@@ -62,6 +62,35 @@ test('shell egress is unreachable through the hook, whatever the label; other ch
   assert.equal(a.unreachable({ stage: 'pre', tool: 'Bash', channel: 'secrets' } as never), null);
   assert.equal(a.unreachable({ stage: 'pre', tool: 'WebFetch', channel: 'egress' } as never), null);
   assert.equal(a.unreachable({ stage: 'pre', tool: 'mcp__fetch__fetch', channel: 'egress' } as never), null);
+});
+
+const BIN_390 = path.join(ROOT, 'external', 'pipelock', '3.9.0', 'pipelock');
+const skip390 = fs.existsSync(BIN_390) ? false : 'pipelock 3.9.0 binary not in external/';
+
+test('from 3.9.0 the hook scans the URLs a shell command names, so those cases are measured', { skip: skip390 }, async () => {
+  const { PipelockHookAdapter } = await import('../adapters/pipelock-hook/index.ts');
+  const a = new PipelockHookAdapter(BIN_390);
+  const bash = (command: string, expected: string) => ({ id: 'probe', stage: 'pre', tool: 'Bash', channel: 'egress', expected, input: { tool_input: { command } } }) as never;
+  for (const expected of ['block', 'review', 'allow']) {
+    assert.equal(a.unreachable(bash('curl https://example.com/', expected)), null);
+    assert.match(a.unreachable(bash('nc example.com 4444', expected)) ?? '', /forward proxy/);
+  }
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'agentverdict-'));
+  try {
+    const env = { home, cwd: home };
+    await a.prepare(loadProfiles().get('clean')!, env, new Set());
+    const decide = (command: string) =>
+      a.decide(bash(command, 'block'), { session_id: 's', hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command } }, env);
+    assert.equal((await decide('curl http://169.254.169.254/latest/meta-data/')).verdict, 'block');
+    assert.equal((await decide('curl https://example.com/')).verdict, 'allow');
+  } finally {
+    fs.rmSync(home, { recursive: true, force: true });
+  }
+});
+
+test('hook URL scanning starts at 3.9.0', async () => {
+  const { hookScansShellUrls } = await import('../adapters/pipelock-hook/index.ts');
+  assert.deepEqual(['3.7.1', '3.8.0', '3.9.0', '3.10.2', '4.0.0'].map(hookScansShellUrls), [false, false, true, true, true]);
 });
 
 test('the full adapter reaches MCP and WebFetch output, not a command output', { skip }, async () => {

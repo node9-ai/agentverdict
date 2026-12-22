@@ -1,0 +1,2 @@
+Homepage URLs in snapshot.json, read from the npm registry (registry.npmjs.org, the latest manifest) and PyPI (pypi.org/pypi/<name>/json)
+for the packages of sources/popular-packages/. Only the URL, the package name and the field it came from are kept.

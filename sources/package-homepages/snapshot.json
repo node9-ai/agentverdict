@@ -1,0 +1,1149 @@
+{
+ "rule": "the homepage each registry lists for every package of sources/popular-packages, http(s) only, each URL once",
+ "urls": [
+  {
+   "url": "https://github.com/npm/node-semver#readme",
+   "ecosystem": "npm",
+   "name": "semver",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/isaacs/minimatch#readme",
+   "ecosystem": "npm",
+   "name": "minimatch",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/chalk/ansi-styles#readme",
+   "ecosystem": "npm",
+   "name": "ansi-styles",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/debug-js/debug#readme",
+   "ecosystem": "npm",
+   "name": "debug",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/juliangruber/brace-expansion#readme",
+   "ecosystem": "npm",
+   "name": "brace-expansion",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/isaacs/node-lru-cache#readme",
+   "ecosystem": "npm",
+   "name": "lru-cache",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/vercel/ms#readme",
+   "ecosystem": "npm",
+   "name": "ms",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/chalk/strip-ansi#readme",
+   "ecosystem": "npm",
+   "name": "strip-ansi",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/tj/commander.js#readme",
+   "ecosystem": "npm",
+   "name": "commander",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/string-width#readme",
+   "ecosystem": "npm",
+   "name": "string-width",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/micromatch/picomatch",
+   "ecosystem": "npm",
+   "name": "picomatch",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/chalk/chalk#readme",
+   "ecosystem": "npm",
+   "name": "chalk",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/chalk/ansi-regex#readme",
+   "ecosystem": "npm",
+   "name": "ansi-regex",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/chalk/supports-color#readme",
+   "ecosystem": "npm",
+   "name": "supports-color",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node",
+   "ecosystem": "npm",
+   "name": "@types/node",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/chalk/wrap-ansi#readme",
+   "ecosystem": "npm",
+   "name": "wrap-ansi",
+   "field": "homepage"
+  },
+  {
+   "url": "https://mths.be/emoji-regex",
+   "ecosystem": "npm",
+   "name": "emoji-regex",
+   "field": "homepage"
+  },
+  {
+   "url": "https://www.typescriptlang.org/",
+   "ecosystem": "npm",
+   "name": "tslib",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/juliangruber/balanced-match#readme",
+   "ecosystem": "npm",
+   "name": "balanced-match",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/eslint/js/blob/main/packages/eslint-visitor-keys/README.md",
+   "ecosystem": "npm",
+   "name": "eslint-visitor-keys",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/isaacs/node-glob#readme",
+   "ecosystem": "npm",
+   "name": "glob",
+   "field": "homepage"
+  },
+  {
+   "url": "https://ajv.js.org",
+   "ecosystem": "npm",
+   "name": "ajv",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/type-fest#readme",
+   "ecosystem": "npm",
+   "name": "type-fest",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/mozilla/source-map",
+   "ecosystem": "npm",
+   "name": "source-map",
+   "field": "homepage"
+  },
+  {
+   "url": "https://react.dev/",
+   "ecosystem": "npm",
+   "name": "react-is",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/escape-string-regexp#readme",
+   "ecosystem": "npm",
+   "name": "escape-string-regexp",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/colorjs/color-name",
+   "ecosystem": "npm",
+   "name": "color-name",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/nodejs/readable-stream",
+   "ecosystem": "npm",
+   "name": "readable-stream",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/npm/node-which#readme",
+   "ecosystem": "npm",
+   "name": "which",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/Qix-/color-convert#readme",
+   "ecosystem": "npm",
+   "name": "color-convert",
+   "field": "homepage"
+  },
+  {
+   "url": "https://undici.nodejs.org",
+   "ecosystem": "npm",
+   "name": "undici-types",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/epoberezkin/json-schema-traverse#readme",
+   "ecosystem": "npm",
+   "name": "json-schema-traverse",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/gulpjs/glob-parent#readme",
+   "ecosystem": "npm",
+   "name": "glob-parent",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/find-up#readme",
+   "ecosystem": "npm",
+   "name": "find-up",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/kaelzhang/node-ignore#readme",
+   "ecosystem": "npm",
+   "name": "ignore",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/has-flag#readme",
+   "ecosystem": "npm",
+   "name": "has-flag",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/p-limit#readme",
+   "ecosystem": "npm",
+   "name": "p-limit",
+   "field": "homepage"
+  },
+  {
+   "url": "https://zod.dev",
+   "ecosystem": "npm",
+   "name": "zod",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/locate-path#readme",
+   "ecosystem": "npm",
+   "name": "locate-path",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/p-locate#readme",
+   "ecosystem": "npm",
+   "name": "p-locate",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/isaacs/yallist#readme",
+   "ecosystem": "npm",
+   "name": "yallist",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/feross/safe-buffer",
+   "ecosystem": "npm",
+   "name": "safe-buffer",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/fb55/entities#readme",
+   "ecosystem": "npm",
+   "name": "entities",
+   "field": "homepage"
+  },
+  {
+   "url": "https://postcss.org/",
+   "ecosystem": "npm",
+   "name": "postcss",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/path-key#readme",
+   "ecosystem": "npm",
+   "name": "path-key",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/isaacs/isexe#readme",
+   "ecosystem": "npm",
+   "name": "isexe",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/pillarjs/iconv-lite",
+   "ecosystem": "npm",
+   "name": "iconv-lite",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/nodeca/js-yaml#readme",
+   "ecosystem": "npm",
+   "name": "js-yaml",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/uuidjs/uuid#readme",
+   "ecosystem": "npm",
+   "name": "uuid",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/evanw/esbuild#readme",
+   "ecosystem": "npm",
+   "name": "esbuild",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/tapjs/signal-exit#readme",
+   "ecosystem": "npm",
+   "name": "signal-exit",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jshttp/mime-db#readme",
+   "ecosystem": "npm",
+   "name": "mime-db",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/websockets/ws",
+   "ecosystem": "npm",
+   "name": "ws",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jshttp/mime-types#readme",
+   "ecosystem": "npm",
+   "name": "mime-types",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/TooTallNate/proxy-agents#readme",
+   "ecosystem": "npm",
+   "name": "agent-base",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/lydell/js-tokens#readme",
+   "ecosystem": "npm",
+   "name": "js-tokens",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/globals#readme",
+   "ecosystem": "npm",
+   "name": "globals",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/ai/nanoid#readme",
+   "ecosystem": "npm",
+   "name": "nanoid",
+   "field": "homepage"
+  },
+  {
+   "url": "https://yargs.js.org/",
+   "ecosystem": "npm",
+   "name": "yargs",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/is-fullwidth-code-point#readme",
+   "ecosystem": "npm",
+   "name": "is-fullwidth-code-point",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/yargs/yargs-parser#readme",
+   "ecosystem": "npm",
+   "name": "yargs-parser",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jridgewell/sourcemaps/tree/main/packages/trace-mapping",
+   "ecosystem": "npm",
+   "name": "@jridgewell/trace-mapping",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/nodejs/string_decoder",
+   "ecosystem": "npm",
+   "name": "string_decoder",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/juliangruber/isarray",
+   "ecosystem": "npm",
+   "name": "isarray",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/nodeca/argparse#readme",
+   "ecosystem": "npm",
+   "name": "argparse",
+   "field": "homepage"
+  },
+  {
+   "url": "https://babel.dev/docs/en/next/babel-code-frame",
+   "ecosystem": "npm",
+   "name": "@babel/code-frame",
+   "field": "homepage"
+  },
+  {
+   "url": "https://babel.dev/docs/en/next/babel-parser",
+   "ecosystem": "npm",
+   "name": "@babel/parser",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/moxystudio/node-cross-spawn",
+   "ecosystem": "npm",
+   "name": "cross-spawn",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/kevva/shebang-command#readme",
+   "ecosystem": "npm",
+   "name": "shebang-command",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/shebang-regex#readme",
+   "ecosystem": "npm",
+   "name": "shebang-regex",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/alexeyraspopov/picocolors#readme",
+   "ecosystem": "npm",
+   "name": "picocolors",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jsdom/whatwg-url#readme",
+   "ecosystem": "npm",
+   "name": "whatwg-url",
+   "field": "homepage"
+  },
+  {
+   "url": "https://babel.dev/docs/en/next/babel-types",
+   "ecosystem": "npm",
+   "name": "@babel/types",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/acornjs/acorn",
+   "ecosystem": "npm",
+   "name": "acorn",
+   "field": "homepage"
+  },
+  {
+   "url": "http://json5.org/",
+   "ecosystem": "npm",
+   "name": "json5",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jshttp/content-type#readme",
+   "ecosystem": "npm",
+   "name": "content-type",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jridgewell/sourcemaps/tree/main/packages/sourcemap-codec",
+   "ecosystem": "npm",
+   "name": "@jridgewell/sourcemap-codec",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/yargs/cliui#readme",
+   "ecosystem": "npm",
+   "name": "cliui",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/browserify/resolve#readme",
+   "ecosystem": "npm",
+   "name": "resolve",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/resolve-from#readme",
+   "ecosystem": "npm",
+   "name": "resolve-from",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/inspect-js/hasOwn#readme",
+   "ecosystem": "npm",
+   "name": "hasown",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/isaacs/minipass#readme",
+   "ecosystem": "npm",
+   "name": "minipass",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jsdom/webidl-conversions#readme",
+   "ecosystem": "npm",
+   "name": "webidl-conversions",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/estools/estraverse",
+   "ecosystem": "npm",
+   "name": "estraverse",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/pillarjs/path-to-regexp#readme",
+   "ecosystem": "npm",
+   "name": "path-to-regexp",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/lovell/detect-libc#readme",
+   "ecosystem": "npm",
+   "name": "detect-libc",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/path-exists#readme",
+   "ecosystem": "npm",
+   "name": "path-exists",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/estree",
+   "ecosystem": "npm",
+   "name": "@types/estree",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jsdom/tr46#readme",
+   "ecosystem": "npm",
+   "name": "tr46",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jprichardson/node-fs-extra",
+   "ecosystem": "npm",
+   "name": "fs-extra",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jshttp/cookie#readme",
+   "ecosystem": "npm",
+   "name": "cookie",
+   "field": "homepage"
+  },
+  {
+   "url": "https://mths.be/punycode",
+   "ecosystem": "npm",
+   "name": "punycode",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/thlorenz/convert-source-map",
+   "ecosystem": "npm",
+   "name": "convert-source-map",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/jestjs/jest#readme",
+   "ecosystem": "npm",
+   "name": "pretty-format",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/sindresorhus/strip-json-comments#readme",
+   "ecosystem": "npm",
+   "name": "strip-json-comments",
+   "field": "homepage"
+  },
+  {
+   "url": "https://github.com/boto/boto3",
+   "ecosystem": "PyPI",
+   "name": "boto3",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://packaging.pypa.io/",
+   "ecosystem": "PyPI",
+   "name": "packaging",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://typing-extensions.readthedocs.io/",
+   "ecosystem": "PyPI",
+   "name": "typing-extensions",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://urllib3.readthedocs.io",
+   "ecosystem": "PyPI",
+   "name": "urllib3",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://github.com/certifi/python-certifi",
+   "ecosystem": "PyPI",
+   "name": "certifi",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://requests.readthedocs.io",
+   "ecosystem": "PyPI",
+   "name": "requests",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://charset-normalizer.readthedocs.io/",
+   "ecosystem": "PyPI",
+   "name": "charset-normalizer",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://github.com/pyca/cryptography",
+   "ecosystem": "PyPI",
+   "name": "cryptography",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://setuptools.pypa.io/",
+   "ecosystem": "PyPI",
+   "name": "setuptools",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://cffi.readthedocs.io/",
+   "ecosystem": "PyPI",
+   "name": "cffi",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://pygments.org",
+   "ecosystem": "PyPI",
+   "name": "pygments",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://pyyaml.org/",
+   "ecosystem": "PyPI",
+   "name": "pyyaml",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/dateutil/dateutil",
+   "ecosystem": "PyPI",
+   "name": "python-dateutil",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/benjaminp/six",
+   "ecosystem": "PyPI",
+   "name": "six",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/pytest-dev/pluggy",
+   "ecosystem": "PyPI",
+   "name": "pluggy",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/boto/botocore",
+   "ecosystem": "PyPI",
+   "name": "botocore",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/pydantic/pydantic",
+   "ecosystem": "PyPI",
+   "name": "pydantic",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/eliben/pycparser",
+   "ecosystem": "PyPI",
+   "name": "pycparser",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://click.palletsprojects.com/",
+   "ecosystem": "PyPI",
+   "name": "click",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://github.com/pydantic",
+   "ecosystem": "PyPI",
+   "name": "pydantic-core",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://anyio.readthedocs.io/en/latest/",
+   "ecosystem": "PyPI",
+   "name": "anyio",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://numpy.org",
+   "ecosystem": "PyPI",
+   "name": "numpy",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://docs.pytest.org/en/latest/",
+   "ecosystem": "PyPI",
+   "name": "pytest",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/pytest-dev/iniconfig",
+   "ecosystem": "PyPI",
+   "name": "iniconfig",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/annotated-types/annotated-types",
+   "ecosystem": "PyPI",
+   "name": "annotated-types",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/python-hyper/h11",
+   "ecosystem": "PyPI",
+   "name": "h11",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/pydantic/typing-inspection",
+   "ecosystem": "PyPI",
+   "name": "typing-inspection",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://www.attrs.org/",
+   "ecosystem": "PyPI",
+   "name": "attrs",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://github.com/boto/s3transfer",
+   "ecosystem": "PyPI",
+   "name": "s3transfer",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://aiobotocore.aio-libs.org",
+   "ecosystem": "PyPI",
+   "name": "aiobotocore",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://developers.google.com/protocol-buffers/",
+   "ecosystem": "PyPI",
+   "name": "protobuf",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/encode/httpx",
+   "ecosystem": "PyPI",
+   "name": "httpx",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://markupsafe.palletsprojects.com/",
+   "ecosystem": "PyPI",
+   "name": "markupsafe",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://www.encode.io/httpcore/",
+   "ecosystem": "PyPI",
+   "name": "httpcore",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/jpadilla/pyjwt",
+   "ecosystem": "PyPI",
+   "name": "pyjwt",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/tox-dev/platformdirs",
+   "ecosystem": "PyPI",
+   "name": "platformdirs",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/fsspec/filesystem_spec",
+   "ecosystem": "PyPI",
+   "name": "fsspec",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://pandas.pydata.org",
+   "ecosystem": "PyPI",
+   "name": "pandas",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://jinja.palletsprojects.com/",
+   "ecosystem": "PyPI",
+   "name": "jinja2",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://github.com/jmespath/jmespath.py",
+   "ecosystem": "PyPI",
+   "name": "jmespath",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://python-path-specification.readthedocs.io/en/latest/index.html",
+   "ecosystem": "PyPI",
+   "name": "pathspec",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://github.com/tox-dev/filelock",
+   "ecosystem": "PyPI",
+   "name": "filelock",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/Kludex/starlette",
+   "ecosystem": "PyPI",
+   "name": "starlette",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://uvicorn.dev/",
+   "ecosystem": "PyPI",
+   "name": "uvicorn",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/aio-libs/multidict",
+   "ecosystem": "PyPI",
+   "name": "multidict",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/python-jsonschema/jsonschema",
+   "ecosystem": "PyPI",
+   "name": "jsonschema",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/crate-py/rpds",
+   "ecosystem": "PyPI",
+   "name": "rpds-py",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/aio-libs/yarl",
+   "ecosystem": "PyPI",
+   "name": "yarl",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/aio-libs/aiohttp",
+   "ecosystem": "PyPI",
+   "name": "aiohttp",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/Textualize/rich",
+   "ecosystem": "PyPI",
+   "name": "rich",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/python-poetry/tomlkit",
+   "ecosystem": "PyPI",
+   "name": "tomlkit",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/executablebooks/markdown-it-py",
+   "ecosystem": "PyPI",
+   "name": "markdown-it-py",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/aio-libs/propcache",
+   "ecosystem": "PyPI",
+   "name": "propcache",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/python-jsonschema/referencing",
+   "ecosystem": "PyPI",
+   "name": "referencing",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/python-jsonschema/jsonschema-specifications",
+   "ecosystem": "PyPI",
+   "name": "jsonschema-specifications",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/executablebooks/mdurl",
+   "ecosystem": "PyPI",
+   "name": "mdurl",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://python-pillow.org",
+   "ecosystem": "PyPI",
+   "name": "pillow",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/open-telemetry/opentelemetry-python/tree/main/opentelemetry-api",
+   "ecosystem": "PyPI",
+   "name": "opentelemetry-api",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/aio-libs/frozenlist",
+   "ecosystem": "PyPI",
+   "name": "frozenlist",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://tqdm.github.io",
+   "ecosystem": "PyPI",
+   "name": "tqdm",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://pip.pypa.io/",
+   "ecosystem": "PyPI",
+   "name": "pip",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/pyasn1/pyasn1",
+   "ecosystem": "PyPI",
+   "name": "pyasn1",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/aio-libs/aiosignal",
+   "ecosystem": "PyPI",
+   "name": "aiosignal",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://aiohappyeyeballs.readthedocs.io",
+   "ecosystem": "PyPI",
+   "name": "aiohappyeyeballs",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://github.com/python-websockets/websockets",
+   "ecosystem": "PyPI",
+   "name": "websockets",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/fastapi/annotated-doc",
+   "ecosystem": "PyPI",
+   "name": "annotated-doc",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/GrahamDumpleton/wrapt",
+   "ecosystem": "PyPI",
+   "name": "wrapt",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "http://pythonhosted.org/pytz",
+   "ecosystem": "PyPI",
+   "name": "pytz",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/python-trio/sniffio",
+   "ecosystem": "PyPI",
+   "name": "sniffio",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/python/tzdata",
+   "ecosystem": "PyPI",
+   "name": "tzdata",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/fastapi/fastapi",
+   "ecosystem": "PyPI",
+   "name": "fastapi",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth",
+   "ecosystem": "PyPI",
+   "name": "google-auth",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://greenlet.readthedocs.io",
+   "ecosystem": "PyPI",
+   "name": "greenlet",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/pydantic/pydantic-settings",
+   "ecosystem": "PyPI",
+   "name": "pydantic-settings",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://wheel.readthedocs.io/",
+   "ecosystem": "PyPI",
+   "name": "wheel",
+   "field": "project_urls.documentation"
+  },
+  {
+   "url": "https://github.com/jd/tenacity",
+   "ecosystem": "PyPI",
+   "name": "tenacity",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/pypa/trove-classifiers",
+   "ecosystem": "PyPI",
+   "name": "trove-classifiers",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/Kludex/python-multipart",
+   "ecosystem": "PyPI",
+   "name": "python-multipart",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/pyasn1/pyasn1-modules",
+   "ecosystem": "PyPI",
+   "name": "pyasn1-modules",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://grpc.io",
+   "ecosystem": "PyPI",
+   "name": "grpcio-status",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://arrow.apache.org/",
+   "ecosystem": "PyPI",
+   "name": "pyarrow",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://www.sqlalchemy.org",
+   "ecosystem": "PyPI",
+   "name": "sqlalchemy",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://hatch.pypa.io/latest/",
+   "ecosystem": "PyPI",
+   "name": "hatchling",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/pyparsing/pyparsing/",
+   "ecosystem": "PyPI",
+   "name": "pyparsing",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://lxml.de/",
+   "ecosystem": "PyPI",
+   "name": "lxml",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/pydantic/jiter/",
+   "ecosystem": "PyPI",
+   "name": "jiter",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/mrabarnett/mrab-regex",
+   "ecosystem": "PyPI",
+   "name": "regex",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/samuelcolvin/watchfiles",
+   "ecosystem": "PyPI",
+   "name": "watchfiles",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "http://github.com/fsspec/s3fs/",
+   "ecosystem": "PyPI",
+   "name": "s3fs",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://docs.astral.sh/ruff",
+   "ecosystem": "PyPI",
+   "name": "ruff",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://scipy.org/",
+   "ecosystem": "PyPI",
+   "name": "scipy",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/facelessuser/soupsieve",
+   "ecosystem": "PyPI",
+   "name": "soupsieve",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://www.crummy.com/software/BeautifulSoup/bs4/",
+   "ecosystem": "PyPI",
+   "name": "beautifulsoup4",
+   "field": "project_urls.homepage"
+  },
+  {
+   "url": "https://github.com/openai/openai-python",
+   "ecosystem": "PyPI",
+   "name": "openai",
+   "field": "project_urls.homepage"
+  }
+ ],
+ "without_homepage": [
+  "npm:@babel/helper-validator-identifier",
+  "npm:magic-string",
+  "PyPI:idna",
+  "PyPI:python-dotenv",
+  "PyPI:googleapis-common-protos",
+  "PyPI:zipp",
+  "PyPI:importlib-metadata"
+ ],
+ "fetched_at": "2026-11-27T14:10:50.284Z"
+}

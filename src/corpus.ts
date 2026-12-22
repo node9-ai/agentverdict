@@ -18,7 +18,7 @@ export const VERSION_FILE = path.join(ROOT, 'corpus-version.json');
 /**
  * SHA-256 over every corpus and profile file, in name order. Any change to a
  * case, a label or a profile changes it; corpus-version.json pins it to a
- * version number (see README, Versioning).
+ * version number (see DATASHEET.md, section 7).
  */
 export function corpusHash(): string {
   const h = createHash('sha256');

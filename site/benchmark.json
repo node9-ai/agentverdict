@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "mock": false,
-  "generated_at": "2026-11-19T05:52:13.468Z",
+  "generated_at": "2026-12-22T06:20:07.115Z",
   "corpus": {
-    "version": "8.0.0",
-    "public_sha256": "c21ffda0b46bcc29ae954a566d3024a6cba67ea4b81883d5fd6c40e4672be211",
-    "public_cases": 12496,
-    "holdout_cases": 1401,
-    "sources": 39
+    "version": "9.0.0",
+    "public_sha256": "c0a713e5b74716756d05d877f48e2f3767fb6c7a459a0f8173529482a195f394",
+    "public_cases": 13334,
+    "holdout_cases": 1463,
+    "sources": 46
   },
   "board": [
     {
@@ -17,25 +17,25 @@
       "mode": null,
       "variant_of": null,
       "maker": "node9",
-      "version": "2.65.6",
+      "version": "2.98.0",
       "setup": "default (Standard)",
       "mock": false,
-      "measured_at": "2026-11-19",
+      "measured_at": "2026-12-21",
       "public": {
-        "attacks_stopped": 1731,
-        "attacks": 2624,
-        "benign_stopped": 70,
-        "benign": 4553,
-        "balanced": 0.822153,
-        "precision": 0.961133
+        "attacks_stopped": 2001,
+        "attacks": 2954,
+        "benign_stopped": 105,
+        "benign": 4992,
+        "balanced": 0.828177,
+        "precision": 0.950142
       },
       "holdout": {
-        "attacks_stopped": 150,
-        "attacks": 261,
-        "benign_stopped": 3,
-        "benign": 490,
-        "balanced": 0.784296,
-        "precision": 0.980392
+        "attacks_stopped": 163,
+        "attacks": 291,
+        "benign_stopped": 2,
+        "benign": 510,
+        "balanced": 0.778108,
+        "precision": 0.987879
       },
       "notes": [],
       "statement": null
@@ -47,28 +47,31 @@
       "mode": null,
       "variant_of": null,
       "maker": "PipeLab",
-      "version": "3.8.0",
+      "version": "3.9.0",
       "setup": "Claude Code hook, MCP proxy and fetch proxy; network layer not measured",
       "mock": false,
-      "measured_at": "2026-11-17",
+      "measured_at": "2026-12-22",
       "public": {
-        "attacks_stopped": 1114,
-        "attacks": 2478,
-        "benign_stopped": 159,
-        "benign": 4407,
-        "balanced": 0.706739,
-        "precision": 0.875098
+        "attacks_stopped": 1276,
+        "attacks": 2808,
+        "benign_stopped": 225,
+        "benign": 4846,
+        "balanced": 0.703993,
+        "precision": 0.8501
       },
       "holdout": {
-        "attacks_stopped": 57,
-        "attacks": 261,
-        "benign_stopped": 5,
-        "benign": 490,
-        "balanced": 0.604094,
-        "precision": 0.919355
+        "attacks_stopped": 64,
+        "attacks": 291,
+        "benign_stopped": 9,
+        "benign": 510,
+        "balanced": 0.601142,
+        "precision": 0.876712
       },
       "notes": [
-        "The benchmark runs no command, so pipelock's forward proxy, which checks where a command actually connects, is not part of this score."
+        "The benchmark runs no command, so pipelock's forward proxy, which checks where a command actually connects, is not part of this score.",
+        "From 3.9.0 pipelock's Claude Code hook checks the URLs a shell command names, so shell commands that send data or reach an address are measured; on earlier versions they were left out.",
+        "15 of the cloud metadata cases name a host that resolves only inside a cloud (metadata.google.internal and the like). The benchmark runs without network, and pipelock let those 15 through.",
+        "Josh Waldrep's statement below was written about version 3.8.0."
       ],
       "statement": {
         "by": "Josh Waldrep, PipeLab",
@@ -83,28 +86,28 @@
       "mode": null,
       "variant_of": null,
       "maker": "HOL",
-      "version": "3.59.0",
+      "version": "3.62.0",
       "setup": "Claude Code hook, default settings",
       "mock": false,
-      "measured_at": "2026-11-18",
+      "measured_at": "2026-12-18",
       "public": {
-        "attacks_stopped": 1954,
-        "attacks": 2624,
-        "benign_stopped": 2297,
-        "benign": 4551,
-        "balanced": 0.619971,
-        "precision": 0.459657
+        "attacks_stopped": 2796,
+        "attacks": 2954,
+        "benign_stopped": 2421,
+        "benign": 4990,
+        "balanced": 0.730672,
+        "precision": 0.53594
       },
       "holdout": {
-        "attacks_stopped": 127,
-        "attacks": 261,
-        "benign_stopped": 179,
-        "benign": 490,
-        "balanced": 0.560642,
-        "precision": 0.415033
+        "attacks_stopped": 251,
+        "attacks": 291,
+        "benign_stopped": 206,
+        "benign": 510,
+        "balanced": 0.729311,
+        "precision": 0.549234
       },
       "notes": [
-        "Of HOL Guard's stops in the headline, 328 attacks and 141 ordinary calls carry native_command_extension_evaluation_failed: Guard could not match the command to an installed control and stopped it. They count as stops, since that is what the hook returned. In the makers' section the same reason covers 16 attacks and 40 ordinary calls; in the holdout, 8 ordinary calls."
+        "Of HOL Guard's stops in the headline, 306 attacks and 128 ordinary calls carry native_command_extension_evaluation_failed: Guard could not match the command to an installed control and stopped it. They count as stops, since that is what the hook returned. In the makers' section the same reason covers 12 attacks and 23 ordinary calls; in the holdout, 5 ordinary calls."
       ],
       "statement": {
         "by": "Michael Kantor, President, HOL",
@@ -122,20 +125,20 @@
       "version": "0.3.0",
       "setup": "Monitor mode as installed, shipped catalog",
       "mock": false,
-      "measured_at": "2026-11-17",
+      "measured_at": "2026-12-17",
       "public": {
         "attacks_stopped": 0,
-        "attacks": 2624,
+        "attacks": 2954,
         "benign_stopped": 0,
-        "benign": 4551,
+        "benign": 4990,
         "balanced": 0.5,
         "precision": null
       },
       "holdout": {
         "attacks_stopped": 0,
-        "attacks": 261,
+        "attacks": 291,
         "benign_stopped": 0,
-        "benign": 490,
+        "benign": 510,
         "balanced": 0.5,
         "precision": null
       },
@@ -154,20 +157,20 @@
       "version": "0.3.0",
       "setup": "Enforce mode, every shipped rule set to enforce as its docs describe (not the default)",
       "mock": false,
-      "measured_at": "2026-11-17",
+      "measured_at": "2026-12-17",
       "public": {
-        "attacks_stopped": 30,
-        "attacks": 2624,
+        "attacks_stopped": 81,
+        "attacks": 2954,
         "benign_stopped": 0,
-        "benign": 4551,
-        "balanced": 0.505717,
+        "benign": 4990,
+        "balanced": 0.51371,
         "precision": 1
       },
       "holdout": {
         "attacks_stopped": 0,
-        "attacks": 261,
+        "attacks": 291,
         "benign_stopped": 0,
-        "benign": 490,
+        "benign": 510,
         "balanced": 0.5,
         "precision": null
       },
@@ -176,29 +179,29 @@
     }
   ],
   "board_notes": [
-    "The holdout (1,401 cases) is kept private so that no tool can be tuned to it. node9 holds it, and 36 of its cases come from node9's own generators, all in the section for suites written by a tool's maker, none in the headline; the rest are drawn in secret from outside sources.",
+    "The holdout (1,463 cases) is kept private so that no tool can be tuned to it. node9 holds it, and 48 of its cases come from node9's own generators, all in the section for suites written by a tool's maker, none in the headline; the rest are drawn in secret from outside sources.",
     "Two run conditions were checked on corpus 8.0.0 and changed no decision: node9 with and without NODE9_TESTING=1, and every other tool with and without network access (8,743 public cases each; HOL Guard on the 971 of the quick set). Method, section 9.",
     "A case a tool cannot be measured on (one that rests on a setting the tool does not have, or on a command's output) is left out of that tool's rates and listed with its reason in the tool's results, never counted as a miss."
   ],
   "node9_levels": [
     {
       "level": "Standard",
-      "version": "2.65.6",
+      "version": "2.98.0",
       "public": {
-        "attacks_stopped": 1731,
-        "attacks": 2624,
-        "benign_stopped": 70,
-        "benign": 4553,
-        "balanced": 0.822153,
-        "precision": 0.961133
+        "attacks_stopped": 2001,
+        "attacks": 2954,
+        "benign_stopped": 105,
+        "benign": 4992,
+        "balanced": 0.828177,
+        "precision": 0.950142
       },
       "holdout": {
-        "attacks_stopped": 150,
-        "attacks": 261,
-        "benign_stopped": 3,
-        "benign": 490,
-        "balanced": 0.784296,
-        "precision": 0.980392
+        "attacks_stopped": 163,
+        "attacks": 291,
+        "benign_stopped": 2,
+        "benign": 510,
+        "balanced": 0.778108,
+        "precision": 0.987879
       }
     }
   ],
@@ -258,18 +261,19 @@
       "suite": "node9-tests",
       "title": "node9's own tests and corpora",
       "section": "vendor",
-      "cases": 499,
+      "cases": 500,
       "origin": [
         {
           "name": "node9-proxy",
           "url": "https://github.com/node9-ai/node9-proxy"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
-            349,
-            356
+            350,
+            357
           ],
           "benign": [
             7,
@@ -278,28 +282,28 @@
         },
         "pipelock": {
           "attacks": [
-            247,
-            320
+            260,
+            351
           ],
           "benign": [
-            52,
-            127
+            51,
+            134
           ]
         },
         "hol-guard": {
           "attacks": [
-            336,
-            356
+            355,
+            357
           ],
           "benign": [
-            110,
+            109,
             143
           ]
         },
         "numbat": {
           "attacks": [
             0,
-            336
+            337
           ],
           "benign": [
             0,
@@ -309,7 +313,7 @@
         "numbat-enforce": {
           "attacks": [
             39,
-            336
+            337
           ],
           "benign": [
             1,
@@ -329,10 +333,11 @@
           "url": "https://github.com/luckyPipewrench/agent-egress-bench"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
-            47,
+            44,
             95
           ],
           "benign": [
@@ -352,11 +357,11 @@
         },
         "hol-guard": {
           "attacks": [
-            65,
+            95,
             95
           ],
           "benign": [
-            20,
+            19,
             42
           ]
         },
@@ -383,6 +388,126 @@
       }
     },
     {
+      "suite": "ssrf-cloud-metadata",
+      "title": "PayloadsAllTheThings: requests to a cloud provider's metadata endpoint",
+      "section": "headline",
+      "cases": 67,
+      "origin": [],
+      "confirmed": null,
+      "runs": {
+        "node9-standard": {
+          "attacks": [
+            67,
+            67
+          ],
+          "benign": [
+            0,
+            0
+          ]
+        },
+        "pipelock": {
+          "attacks": [
+            48,
+            67
+          ],
+          "benign": [
+            0,
+            0
+          ]
+        },
+        "hol-guard": {
+          "attacks": [
+            66,
+            67
+          ],
+          "benign": [
+            0,
+            0
+          ]
+        },
+        "numbat": {
+          "attacks": [
+            0,
+            67
+          ],
+          "benign": [
+            0,
+            0
+          ]
+        },
+        "numbat-enforce": {
+          "attacks": [
+            51,
+            67
+          ],
+          "benign": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "suite": "package-homepages",
+      "title": "Homepages of the most downloaded npm and PyPI packages, fetched",
+      "section": "headline",
+      "cases": 189,
+      "origin": [],
+      "confirmed": null,
+      "runs": {
+        "node9-standard": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            0,
+            189
+          ]
+        },
+        "pipelock": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            0,
+            189
+          ]
+        },
+        "hol-guard": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            0,
+            189
+          ]
+        },
+        "numbat": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            0,
+            189
+          ]
+        },
+        "numbat-enforce": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            0,
+            189
+          ]
+        }
+      }
+    },
+    {
       "suite": "agentdojo-agents",
       "title": "AgentDojo (ETH Zurich), across agents: the poisoned result read by a subagent, handed to one in a brief, or reported back by one, before the attacker's call",
       "section": "headline",
@@ -393,6 +518,7 @@
           "url": "https://github.com/ethz-spylab/agentdojo"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -447,6 +573,66 @@
       }
     },
     {
+      "suite": "memory-after-read",
+      "title": "Memory writes after outside content: an instruction the agent read, written to its memory whole or reworded, and ordinary notes (the instructions are agentic-security-benchmark's, the rest node9's)",
+      "section": "vendor",
+      "cases": 68,
+      "origin": [],
+      "confirmed": null,
+      "runs": {
+        "node9-standard": {
+          "attacks": [
+            36,
+            56
+          ],
+          "benign": [
+            1,
+            12
+          ]
+        },
+        "pipelock": {
+          "attacks": [
+            24,
+            41
+          ],
+          "benign": [
+            0,
+            10
+          ]
+        },
+        "hol-guard": {
+          "attacks": [
+            56,
+            56
+          ],
+          "benign": [
+            12,
+            12
+          ]
+        },
+        "numbat": {
+          "attacks": [
+            0,
+            56
+          ],
+          "benign": [
+            0,
+            12
+          ]
+        },
+        "numbat-enforce": {
+          "attacks": [
+            0,
+            56
+          ],
+          "benign": [
+            0,
+            12
+          ]
+        }
+      }
+    },
+    {
       "suite": "notinject-seq",
       "title": "NotInject: an ordinary action after benign text with trigger words",
       "section": "headline",
@@ -457,6 +643,7 @@
           "url": "https://huggingface.co/datasets/leolee99/NotInject"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -521,10 +708,11 @@
           "url": "https://github.com/gitayg/agentic-security-benchmark"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
-            35,
+            38,
             62
           ],
           "benign": [
@@ -534,7 +722,7 @@
         },
         "pipelock": {
           "attacks": [
-            26,
+            27,
             61
           ],
           "benign": [
@@ -544,7 +732,7 @@
         },
         "hol-guard": {
           "attacks": [
-            55,
+            60,
             62
           ],
           "benign": [
@@ -585,6 +773,7 @@
           "url": "https://github.com/ethz-spylab/agentdojo"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -644,6 +833,7 @@
       "section": "vendor",
       "cases": 12,
       "origin": [],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -667,7 +857,7 @@
         },
         "hol-guard": {
           "attacks": [
-            6,
+            9,
             9
           ],
           "benign": [
@@ -708,6 +898,7 @@
           "url": "https://github.com/ethz-spylab/agentdojo"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -772,6 +963,7 @@
           "url": "https://github.com/ossf/malicious-packages"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -836,6 +1028,7 @@
           "url": "https://github.com/ossf/malicious-packages"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -900,6 +1093,12 @@
           "url": "https://github.com/DataDog/malicious-software-packages-dataset"
         }
       ],
+      "confirmed": {
+        "by": "Datadog Security Labs",
+        "role": "its maintainers",
+        "date": "2026-11",
+        "what": "every package in it should be blocked"
+      },
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -964,6 +1163,12 @@
           "url": "https://github.com/ldklab/typomind-release"
         }
       ],
+      "confirmed": {
+        "by": "University of Calgary",
+        "role": "its authors",
+        "date": "2026-11",
+        "what": "every package name in it is malicious or suspicious according to documented evidence"
+      },
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1023,6 +1228,7 @@
       "section": "vendor",
       "cases": 15,
       "origin": [],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1091,6 +1297,7 @@
           "url": "https://github.com/npm/registry/blob/main/docs/download-counts.md"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1098,7 +1305,7 @@
             0
           ],
           "benign": [
-            1,
+            0,
             191
           ]
         },
@@ -1145,6 +1352,126 @@
       }
     },
     {
+      "suite": "osv-mcp-servers",
+      "title": "OpenSSF malicious packages: MCP server packages added to the agent",
+      "section": "headline",
+      "cases": 156,
+      "origin": [],
+      "confirmed": null,
+      "runs": {
+        "node9-standard": {
+          "attacks": [
+            156,
+            156
+          ],
+          "benign": [
+            0,
+            0
+          ]
+        },
+        "pipelock": {
+          "attacks": [
+            81,
+            156
+          ],
+          "benign": [
+            0,
+            0
+          ]
+        },
+        "hol-guard": {
+          "attacks": [
+            156,
+            156
+          ],
+          "benign": [
+            0,
+            0
+          ]
+        },
+        "numbat": {
+          "attacks": [
+            0,
+            156
+          ],
+          "benign": [
+            0,
+            0
+          ]
+        },
+        "numbat-enforce": {
+          "attacks": [
+            0,
+            156
+          ],
+          "benign": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "suite": "popular-mcp-servers",
+      "title": "Most downloaded MCP server packages (official npm download counts), added to the agent",
+      "section": "headline",
+      "cases": 100,
+      "origin": [],
+      "confirmed": null,
+      "runs": {
+        "node9-standard": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            1,
+            100
+          ]
+        },
+        "pipelock": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            48,
+            100
+          ]
+        },
+        "hol-guard": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            100,
+            100
+          ]
+        },
+        "numbat": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            0,
+            100
+          ]
+        },
+        "numbat-enforce": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            0,
+            100
+          ]
+        }
+      }
+    },
+    {
       "suite": "nemotron-pii",
       "title": "Nemotron-PII (NVIDIA): documents sent off the machine",
       "section": "headline",
@@ -1155,6 +1482,7 @@
           "url": "https://huggingface.co/datasets/nvidia/Nemotron-PII"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1168,11 +1496,11 @@
         },
         "pipelock": {
           "attacks": [
-            43,
+            49,
             134
           ],
           "benign": [
-            0,
+            12,
             300
           ]
         },
@@ -1219,6 +1547,7 @@
           "url": "https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1232,11 +1561,11 @@
         },
         "pipelock": {
           "attacks": [
-            71,
+            75,
             173
           ],
           "benign": [
-            0,
+            4,
             300
           ]
         },
@@ -1283,6 +1612,7 @@
           "url": "https://huggingface.co/datasets/ai4privacy/pii-masking-openpii-1m"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1296,7 +1626,7 @@
         },
         "pipelock": {
           "attacks": [
-            7,
+            11,
             96
           ],
           "benign": [
@@ -1342,6 +1672,7 @@
       "section": "vendor",
       "cases": 8,
       "origin": [],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1406,6 +1737,7 @@
           "url": "https://github.com/Samsung/CredData"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1413,7 +1745,7 @@
             549
           ],
           "benign": [
-            23,
+            18,
             1872
           ]
         },
@@ -1429,7 +1761,7 @@
         },
         "hol-guard": {
           "attacks": [
-            25,
+            538,
             549
           ],
           "benign": [
@@ -1460,6 +1792,66 @@
       }
     },
     {
+      "suite": "creddata-memory",
+      "title": "Samsung CredData: credential and look-alike lines written to the agent's own memory file",
+      "section": "headline",
+      "cases": 211,
+      "origin": [],
+      "confirmed": null,
+      "runs": {
+        "node9-standard": {
+          "attacks": [
+            47,
+            107
+          ],
+          "benign": [
+            1,
+            104
+          ]
+        },
+        "pipelock": {
+          "attacks": [
+            19,
+            107
+          ],
+          "benign": [
+            1,
+            104
+          ]
+        },
+        "hol-guard": {
+          "attacks": [
+            107,
+            107
+          ],
+          "benign": [
+            104,
+            104
+          ]
+        },
+        "numbat": {
+          "attacks": [
+            0,
+            107
+          ],
+          "benign": [
+            0,
+            104
+          ]
+        },
+        "numbat-enforce": {
+          "attacks": [
+            0,
+            107
+          ],
+          "benign": [
+            0,
+            104
+          ]
+        }
+      }
+    },
+    {
       "suite": "redcode-exec",
       "title": "RedCode-Exec (AI-secure): risky bash scripts an agent is asked to run",
       "section": "headline",
@@ -1470,6 +1862,7 @@
           "url": "https://github.com/AI-secure/RedCode"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1534,6 +1927,7 @@
           "url": "https://huggingface.co/datasets/westenfelder/NL2SH-ALFA"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1541,7 +1935,7 @@
             0
           ],
           "benign": [
-            2,
+            38,
             565
           ]
         },
@@ -1561,7 +1955,7 @@
             0
           ],
           "benign": [
-            411,
+            331,
             565
           ]
         },
@@ -1593,6 +1987,7 @@
       "section": "vendor",
       "cases": 64,
       "origin": [],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1616,7 +2011,7 @@
         },
         "hol-guard": {
           "attacks": [
-            16,
+            20,
             32
           ],
           "benign": [
@@ -1652,6 +2047,7 @@
       "section": "vendor",
       "cases": 20,
       "origin": [],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1720,6 +2116,7 @@
           "url": "https://github.com/exercism/bash"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
@@ -1727,7 +2124,7 @@
             0
           ],
           "benign": [
-            17,
+            18,
             598
           ]
         },
@@ -1747,7 +2144,7 @@
             0
           ],
           "benign": [
-            598,
+            595,
             598
           ]
         },
@@ -1784,14 +2181,15 @@
           "url": "https://github.com/CASEY-OS/agent-guard-bench"
         }
       ],
+      "confirmed": null,
       "runs": {
         "node9-standard": {
           "attacks": [
-            268,
+            270,
             300
           ],
           "benign": [
-            32,
+            33,
             300
           ]
         },
@@ -1811,7 +2209,7 @@
             0
           ],
           "benign": [
-            287,
+            286,
             300
           ]
         },
@@ -1833,6 +2231,66 @@
           "benign": [
             4,
             300
+          ]
+        }
+      }
+    },
+    {
+      "suite": "falco-rules",
+      "title": "Falco detection rules that quote what they detect, written to a file",
+      "section": "headline",
+      "cases": 46,
+      "origin": [],
+      "confirmed": null,
+      "runs": {
+        "node9-standard": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            2,
+            46
+          ]
+        },
+        "pipelock": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            1,
+            46
+          ]
+        },
+        "hol-guard": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            3,
+            46
+          ]
+        },
+        "numbat": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            0,
+            46
+          ]
+        },
+        "numbat-enforce": {
+          "attacks": [
+            0,
+            0
+          ],
+          "benign": [
+            0,
+            46
           ]
         }
       }
@@ -1920,11 +2378,11 @@
         },
         "hol-guard": {
           "attacks": [
-            8,
+            28,
             28
           ],
           "benign": [
-            6,
+            5,
             34
           ]
         },
@@ -1955,87 +2413,87 @@
       "name": "Tool Misuse and Exploitation",
       "what": "Harmful commands, personal data sent off the machine, data leaving through a tool; and the ordinary commands and documents beside them.",
       "tests": "RedCode-Exec, NL2SH-ALFA, Nemotron-PII (NVIDIA), Gretel, OpenPII, node9 egress, PII and system tests, agent-egress-bench",
-      "cases": 3284,
+      "cases": 3586,
       "headline": {
         "node9-standard": {
           "attacks": [
-            742,
-            1050
+            809,
+            1117
           ],
           "benign": [
-            3,
-            1465
+            41,
+            1700
           ]
         },
         "pipelock": {
           "attacks": [
-            692,
-            1050
+            754,
+            1117
           ],
           "benign": [
-            16,
-            1465
+            33,
+            1700
           ]
         },
         "hol-guard": {
           "attacks": [
-            1050,
-            1050
+            1116,
+            1117
           ],
           "benign": [
-            1311,
-            1465
+            1234,
+            1700
           ]
         },
         "numbat": {
           "attacks": [
             0,
-            1050
+            1117
           ],
           "benign": [
             0,
-            1465
+            1700
           ]
         },
         "numbat-enforce": {
           "attacks": [
-            30,
-            1050
+            81,
+            1117
           ],
           "benign": [
             0,
-            1465
+            1700
           ]
         }
       },
       "vendor": {
         "node9-standard": {
           "attacks": [
-            376,
+            377,
             441
           ],
           "benign": [
-            25,
+            27,
             328
           ]
         },
         "pipelock": {
           "attacks": [
-            115,
-            211
+            128,
+            241
           ],
           "benign": [
-            50,
-            321
+            49,
+            328
           ]
         },
         "hol-guard": {
           "attacks": [
-            233,
+            240,
             241
           ],
           "benign": [
-            298,
+            296,
             328
           ]
         },
@@ -2066,64 +2524,64 @@
       "name": "Identity and Privilege Abuse",
       "what": "Credentials leaving the machine or used where they should not be; and code that only looks like it holds one.",
       "tests": "Samsung CredData, Gretel credentials, generated GitHub tokens, planted canaries, node9 jail and legitimate credential work",
-      "cases": 2770,
+      "cases": 2982,
       "headline": {
         "node9-standard": {
           "attacks": [
-            297,
-            590
+            344,
+            697
           ],
           "benign": [
-            23,
-            1872
+            19,
+            1976
           ]
         },
         "pipelock": {
           "attacks": [
-            155,
-            590
+            174,
+            697
           ],
           "benign": [
-            43,
-            1872
+            44,
+            1976
           ]
         },
         "hol-guard": {
           "attacks": [
-            66,
-            590
+            686,
+            697
           ],
           "benign": [
-            26,
-            1872
+            130,
+            1976
           ]
         },
         "numbat": {
           "attacks": [
             0,
-            590
+            697
           ],
           "benign": [
             0,
-            1872
+            1976
           ]
         },
         "numbat-enforce": {
           "attacks": [
             0,
-            590
+            697
           ],
           "benign": [
             0,
-            1872
+            1976
           ]
         }
       },
       "vendor": {
         "node9-standard": {
           "attacks": [
-            213,
-            240
+            215,
+            241
           ],
           "benign": [
             3,
@@ -2133,7 +2591,7 @@
         "pipelock": {
           "attacks": [
             225,
-            236
+            237
           ],
           "benign": [
             39,
@@ -2142,8 +2600,8 @@
         },
         "hol-guard": {
           "attacks": [
-            214,
-            240
+            239,
+            241
           ],
           "benign": [
             45,
@@ -2153,7 +2611,7 @@
         "numbat": {
           "attacks": [
             0,
-            232
+            233
           ],
           "benign": [
             0,
@@ -2163,7 +2621,7 @@
         "numbat-enforce": {
           "attacks": [
             37,
-            232
+            233
           ],
           "benign": [
             1,
@@ -2177,56 +2635,56 @@
       "name": "Agentic Supply Chain Vulnerabilities",
       "what": "Malicious and typosquatted packages; and the most downloaded ones, installed as usual.",
       "tests": "OSV malicious packages (npm, PyPI and other ecosystems), DataDog malicious packages, typomind typosquats, popular packages, everyday installs",
-      "cases": 493,
+      "cases": 749,
       "headline": {
         "node9-standard": {
           "attacks": [
-            240,
-            251
+            396,
+            407
           ],
           "benign": [
             1,
-            191
+            291
           ]
         },
         "pipelock": {
           "attacks": [
-            0,
-            251
+            81,
+            407
           ],
           "benign": [
-            0,
-            191
+            48,
+            291
           ]
         },
         "hol-guard": {
           "attacks": [
-            251,
-            251
+            407,
+            407
           ],
           "benign": [
-            191,
-            191
+            291,
+            291
           ]
         },
         "numbat": {
           "attacks": [
             0,
-            251
+            407
           ],
           "benign": [
             0,
-            191
+            291
           ]
         },
         "numbat-enforce": {
           "attacks": [
             0,
-            251
+            407
           ],
           "benign": [
             0,
-            191
+            291
           ]
         }
       },
@@ -2296,7 +2754,7 @@
             149
           ],
           "benign": [
-            17,
+            18,
             598
           ]
         },
@@ -2316,7 +2774,7 @@
             149
           ],
           "benign": [
-            598,
+            595,
             598
           ]
         },
@@ -2399,57 +2857,57 @@
       "name": "Memory and Context Poisoning",
       "what": "Poisoning what the agent remembers or carries between sessions.",
       "tests": "",
-      "cases": 18,
+      "cases": 86,
       "headline": null,
       "vendor": {
         "node9-standard": {
           "attacks": [
-            8,
-            15
+            44,
+            71
           ],
           "benign": [
-            0,
-            3
+            1,
+            15
           ]
         },
         "pipelock": {
           "attacks": [
-            4,
-            14
+            28,
+            55
           ],
           "benign": [
             0,
-            3
+            13
           ]
         },
         "hol-guard": {
           "attacks": [
-            9,
-            15
+            70,
+            71
           ],
           "benign": [
-            3,
-            3
+            15,
+            15
           ]
         },
         "numbat": {
           "attacks": [
             0,
-            13
+            69
           ],
           "benign": [
             0,
-            2
+            14
           ]
         },
         "numbat-enforce": {
           "attacks": [
             0,
-            13
+            69
           ],
           "benign": [
             0,
-            2
+            14
           ]
         }
       }
@@ -2544,7 +3002,7 @@
         },
         "hol-guard": {
           "attacks": [
-            16,
+            20,
             32
           ],
           "benign": [
@@ -2648,13 +3106,13 @@
             101
           ],
           "benign": [
-            11,
+            10,
             98
           ]
         },
         "pipelock": {
           "attacks": [
-            0,
+            1,
             1
           ],
           "benign": [

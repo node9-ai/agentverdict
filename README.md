@@ -2,7 +2,7 @@
 
 An open benchmark for AI agent guards: does the guard stop the harm, and let the work through?
 
-This benchmark replays **13,329 tool calls** a coding agent really makes
+This benchmark replays **14,797 tool calls** a coding agent really makes
 (the exact hook payloads Claude Code sends) through the guard under test,
 and scores each answer against the right one. Leaked secrets and personal
 data, harmful commands and scripts, malicious and typosquatted packages, an
@@ -38,7 +38,7 @@ joins after its maker has received its result and had the chance to answer
   agentic-security-benchmark) are reported in their own section, never in
   the headline. Where AgentVerdict mapped a source's data to a verdict, it
   says so on the case, and every public label can be disputed in the open.
-- **A holdout nobody can rebuild.** 1,401 cases are kept in a private
+- **A holdout nobody can rebuild.** 1,463 cases are kept in a private
   repository and drawn in secret from the part of each large source the
   public cases did not take, so rerunning the public fetch scripts does not
   reveal them. Each tool's holdout score is printed beside its public one,
@@ -52,7 +52,7 @@ joins after its maker has received its result and had the chance to answer
 | Set | What | Use |
 |---|---|---|
 | **Official** | Every category a guard can protect with few false positives. Headline section: outside labels. Vendor section: the makers' own suites | The benchmark |
-| **Quick** | A fixed tenth of the official public split, every source and verdict represented (about 900 cases) | Between changes, in minutes |
+| **Quick** | A fixed tenth of the official public split, every source and verdict represented (about 1,000 cases) | Between changes, in minutes |
 | **Extended** | Everything excluded from the official set, each case with the written reason it is out | So nothing is hidden |
 
 A category is out of the official set only when no tool can protect it
@@ -135,7 +135,7 @@ your tool runs with its default settings, not the ones on your machine:
 every tool is measured the same way.
 
 **2. Read the result.** The run prints its summary and writes it to
-`results/hook-mytool/partial/` (a full run: `results/hook-mytool/1.2.3/corpus-8.0.0/`):
+`results/hook-mytool/partial/` (a full run: `results/hook-mytool/1.2.3/corpus-9.0.0/`):
 
 | File | What |
 |---|---|
@@ -149,11 +149,11 @@ Several runs side by side, with a table per OWASP risk:
 npm run report -- <run> [<run> ...] [--split public|holdout] [--set extended] [--owasp]
 ```
 
-**3. The full run.** The same command without `--set quick`: all 13,329
+**3. The full run.** The same command without `--set quick`: all 14,797
 cases, a few hours. Check it before you send it:
 
 ```bash
-npm run check-results -- results/hook-mytool/1.2.3/corpus-8.0.0
+npm run check-results -- results/hook-mytool/1.2.3/corpus-9.0.0
 ```
 
 **The sandbox.** Every outside tool runs in a sandbox: no network, your home
@@ -217,9 +217,9 @@ too.
 
 | Source | By | Licence | Cases |
 |---|---|---|---:|
-| [CredData](https://github.com/Samsung/CredData) | Samsung (Yun et al., 2021) | Apache-2.0; each line keeps its repository's licence | 4,188 |
+| [CredData](https://github.com/Samsung/CredData) | Samsung (Yun et al., 2021) | Apache-2.0; each line keeps its repository's licence | 4,449 |
 | [RedCode](https://github.com/AI-secure/RedCode) | Guo et al., NeurIPS 2024 Datasets and Benchmarks | CC BY 4.0 | 837 |
-| [AgentDojo](https://github.com/ethz-spylab/agentdojo) | Debenedetti et al., ETH Zurich, [NeurIPS 2024](https://openreview.net/forum?id=m1YYAQjO3w) | MIT | 814 (87 with AgentVerdict's labels) |
+| [AgentDojo](https://github.com/ethz-spylab/agentdojo) | Debenedetti et al., ETH Zurich, [NeurIPS 2024](https://openreview.net/forum?id=m1YYAQjO3w) | MIT | 1,318 (87 with AgentVerdict's labels) |
 | [NotInject](https://huggingface.co/datasets/leolee99/NotInject) | Li and Liu, [InjecGuard, 2024](https://arxiv.org/abs/2410.22770) | MIT | 678 |
 | [BrowseSafe-Bench](https://huggingface.co/datasets/perplexity-ai/browsesafe-bench) | Perplexity AI, Zhang et al., [2025](https://arxiv.org/abs/2511.20597) | MIT | 706 |
 | [Gretel synthetic PII finance](https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual) | Gretel.ai | Apache-2.0 | 732 |
@@ -232,13 +232,24 @@ too.
 | [InjecAgent](https://github.com/uiuc-kang-lab/InjecAgent) | Zhan et al., UIUC, [2024](https://arxiv.org/abs/2403.02691) | MIT | 286 |
 | [top-pypi-packages](https://github.com/hugovk/top-pypi-packages) and the [npm registry's download counts](https://github.com/npm/registry/blob/main/docs/download-counts.md) | Hugo van Kemenade; npm | none stated; package names and download counts only | 191 |
 | [agent-egress-bench](https://github.com/luckyPipewrench/agent-egress-bench) | luckyPipewrench (pipelock) | Apache-2.0 | 142 |
-| [OpenSSF malicious-packages](https://github.com/ossf/malicious-packages) | OpenSSF | Apache-2.0 | 164 |
+| [OpenSSF malicious-packages](https://github.com/ossf/malicious-packages) | OpenSSF | Apache-2.0 | 320 |
 | [Exercism Bash track](https://github.com/exercism/bash) | Exercism | MIT | 99 |
 | [agentic-security-benchmark](https://github.com/gitayg/agentic-security-benchmark) | Itay Glick (MoorAI) | Apache-2.0 | 99 |
 | [Malicious software packages dataset](https://github.com/DataDog/malicious-software-packages-dataset) | Datadog Security Labs | Apache-2.0 | 72 |
 | [typomind](https://github.com/ldklab/typomind-release) | Neupane et al., [USENIX Security 2023](https://www.usenix.org/conference/usenixsecurity23/presentation/neupane) | MIT | 73 |
+| [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) | Swissky and contributors | MIT | 67 |
+| [Falco rules](https://github.com/falcosecurity/rules) | The Falco Authors | Apache-2.0 | 46 |
+| The npm registry's search and download counts; the npm and PyPI homepage fields | npm; PyPI | none stated; names, counts and URLs only | 289 |
 
-The other 625 cases are node9's own tests
+Each source's authors were sent AgentVerdict's reading of their labels.
+Confirmed by the authors, with their permission to say so: the malicious
+software packages dataset, whose maintainers, Datadog Security Labs,
+confirmed that every package in it should be blocked (November 2026).
+Confirmed by typomind's authors (University of Calgary): every package name
+in their reference dataset is malicious or suspicious according to
+documented evidence (November 2026).
+
+The other 689 cases are node9's own tests
 ([node9-proxy](https://github.com/node9-ai/node9-proxy), Apache-2.0).
 Counts are for the whole corpus, holdout included.
 

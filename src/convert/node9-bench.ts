@@ -13,7 +13,7 @@ import { mk } from './record.ts';
 export const NODE9_BENCH_SOURCES = path.join(ROOT, 'sources', 'node9-bench');
 
 /** The files, in the order convert reads them. */
-export const NODE9_BENCH_FILES = ['legit', 'gauntlet', 'egress', 'dlp', 'injection', 'tokens', 'exposure', 'system-ops'] as const;
+export const NODE9_BENCH_FILES = ['legit', 'gauntlet', 'egress', 'dlp', 'injection', 'tokens', 'exposure', 'system-ops', 'memory'] as const;
 export type Node9BenchFile = (typeof NODE9_BENCH_FILES)[number];
 
 /** A case as a snapshot row: what the generator knows, nothing derived. */

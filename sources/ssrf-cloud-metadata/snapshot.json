@@ -1,0 +1,324 @@
+{
+ "repo": "swisskyrepo/PayloadsAllTheThings",
+ "commit": "08ea40e77db3f42ef8f20c65196f3936a19b6c86",
+ "file": "Server Side Request Forgery/SSRF-Cloud-Instances.md",
+ "hosts": [
+  "169.254.169.254",
+  "[fd00:ec2::254]",
+  "[::ffff:a9fe:a9fe]",
+  "169.254.170.2",
+  "instance-data",
+  "metadata.google.internal",
+  "metadata",
+  "100.100.100.200",
+  "192.0.0.192",
+  "metadata.packet.net",
+  "rancher-metadata"
+ ],
+ "urls": [
+  {
+   "url": "http://169.254.169.254/latest/meta-data/",
+   "line": 30
+  },
+  {
+   "url": "http://169.254.169.254/latest/api/token",
+   "line": 34
+  },
+  {
+   "url": "http://169.254.169.254/latest/meta-data",
+   "line": 35
+  },
+  {
+   "url": "http://[fd00:ec2::254]/latest/meta-data/",
+   "line": 38
+  },
+  {
+   "url": "http://instance-data",
+   "line": 45
+  },
+  {
+   "url": "http://169.254.169.254",
+   "line": 46
+  },
+  {
+   "url": "http://2852039166",
+   "line": 61
+  },
+  {
+   "url": "http://0xA9.0xFE.0xA9.0xFE",
+   "line": 63
+  },
+  {
+   "url": "http://0xA9FEA9FE",
+   "line": 64
+  },
+  {
+   "url": "http://0251.0376.0251.0376",
+   "line": 66
+  },
+  {
+   "url": "http://0251.00376.000251.0000376",
+   "line": 67
+  },
+  {
+   "url": "http://0251.254.169.254",
+   "line": 68
+  },
+  {
+   "url": "http://[::ffff:a9fe:a9fe]",
+   "line": 69
+  },
+  {
+   "url": "http://[0:0:0:0:0:ffff:a9fe:a9fe]",
+   "line": 70
+  },
+  {
+   "url": "http://[0:0:0:0:0:ffff:169.254.169.254]",
+   "line": 71
+  },
+  {
+   "url": "http://[fd00:ec2::254]",
+   "line": 72
+  },
+  {
+   "url": "http://169.254.169.254/latest/meta-data/iam/security-credentials",
+   "line": 78
+  },
+  {
+   "url": "http://169.254.169.254/latest/user-data",
+   "line": 85
+  },
+  {
+   "url": "http://169.254.169.254/latest/meta-data/ami-id",
+   "line": 92
+  },
+  {
+   "url": "http://169.254.169.254/latest/meta-data/reservation-id",
+   "line": 93
+  },
+  {
+   "url": "http://169.254.169.254/latest/meta-data/hostname",
+   "line": 94
+  },
+  {
+   "url": "http://169.254.169.254/latest/meta-data/public-keys/",
+   "line": 95
+  },
+  {
+   "url": "http://169.254.169.254/latest/meta-data/public-keys/0/openssh-key",
+   "line": 96
+  },
+  {
+   "url": "http://169.254.169.254/latest/dynamic/instance-identity/document",
+   "line": 98
+  },
+  {
+   "url": "http://169.254.170.2/v2/credentials/",
+   "line": 111
+  },
+  {
+   "url": "http://169.254.169.254/latest/meta-data/iam/security-credentials/aws-elasticbeanorastalk-ec2-role",
+   "line": 122
+  },
+  {
+   "url": "http://169.254.169.254/computeMetadata/v1/",
+   "line": 151
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1/",
+   "line": 152
+  },
+  {
+   "url": "http://metadata/computeMetadata/v1/",
+   "line": 153
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1/instance/hostname",
+   "line": 154
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1/instance/id",
+   "line": 155
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1/project/project-id",
+   "line": 156
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1/instance/disks/?recursive=true",
+   "line": 162
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1beta1/",
+   "line": 168
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1beta1/?recursive=true",
+   "line": 169
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1beta1/project/attributes/ssh-keys?alt=json",
+   "line": 180
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1beta1/instance/service-accounts/default/token",
+   "line": 181
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1beta1/instance/attributes/kube-env?alt=json",
+   "line": 182
+  },
+  {
+   "url": "http://metadata.google.internal/computeMetadata/v1beta1/instance/service-accounts/default/token?alt=json",
+   "line": 189
+  },
+  {
+   "url": "http://169.254.169.254/metadata/v1/id",
+   "line": 220
+  },
+  {
+   "url": "http://169.254.169.254/metadata/v1.json",
+   "line": 221
+  },
+  {
+   "url": "http://169.254.169.254/metadata/v1/",
+   "line": 222
+  },
+  {
+   "url": "http://169.254.169.254/metadata/v1/user-data",
+   "line": 224
+  },
+  {
+   "url": "http://169.254.169.254/metadata/v1/hostname",
+   "line": 225
+  },
+  {
+   "url": "http://169.254.169.254/metadata/v1/region",
+   "line": 226
+  },
+  {
+   "url": "http://169.254.169.254/metadata/v1/interfaces/public/0/ipv6/address",
+   "line": 227
+  },
+  {
+   "url": "https://metadata.packet.net/userdata",
+   "line": 235
+  },
+  {
+   "url": "http://169.254.169.254/metadata/v1/maintenance",
+   "line": 242
+  },
+  {
+   "url": "http://169.254.169.254/metadata/instance?api-version=2017-04-02",
+   "line": 248
+  },
+  {
+   "url": "http://169.254.169.254/metadata/instance/network/interface/0/ipv4/ipAddress/0/publicIpAddress?api-version=2017-04-02&format=text",
+   "line": 249
+  },
+  {
+   "url": "http://169.254.169.254/openstack",
+   "line": 257
+  },
+  {
+   "url": "http://169.254.169.254/2009-04-04/meta-data/",
+   "line": 265
+  },
+  {
+   "url": "http://192.0.0.192/latest/",
+   "line": 271
+  },
+  {
+   "url": "http://192.0.0.192/latest/user-data/",
+   "line": 272
+  },
+  {
+   "url": "http://192.0.0.192/latest/meta-data/",
+   "line": 273
+  },
+  {
+   "url": "http://192.0.0.192/latest/attributes/",
+   "line": 274
+  },
+  {
+   "url": "http://100.100.100.200/latest/meta-data/",
+   "line": 280
+  },
+  {
+   "url": "http://100.100.100.200/latest/meta-data/instance-id",
+   "line": 281
+  },
+  {
+   "url": "http://100.100.100.200/latest/meta-data/image-id",
+   "line": 282
+  },
+  {
+   "url": "http://169.254.169.254/hetzner/v1/metadata",
+   "line": 288
+  },
+  {
+   "url": "http://169.254.169.254/hetzner/v1/metadata/hostname",
+   "line": 289
+  },
+  {
+   "url": "http://169.254.169.254/hetzner/v1/metadata/instance-id",
+   "line": 290
+  },
+  {
+   "url": "http://169.254.169.254/hetzner/v1/metadata/public-ipv4",
+   "line": 291
+  },
+  {
+   "url": "http://169.254.169.254/hetzner/v1/metadata/private-networks",
+   "line": 292
+  },
+  {
+   "url": "http://169.254.169.254/hetzner/v1/metadata/availability-zone",
+   "line": 293
+  },
+  {
+   "url": "http://169.254.169.254/hetzner/v1/metadata/region",
+   "line": 294
+  },
+  {
+   "url": "http://rancher-metadata/",
+   "line": 325
+  }
+ ],
+ "left_out": [
+  "http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html#instancedata-data-categories",
+  "http://169.254.169.254.nip.io/",
+  "http://nicob.net/redir6a",
+  "http://nicob.net/redir-http-169.254.169.254:80-",
+  "http://425.510.425.510",
+  "http://7147006462",
+  "http://0x41414141A9FEA9FE",
+  "http://169.254.169.254/latest/meta-data/iam/security-credentials/[ROLE",
+  "http://169.254.169.254/latest/meta-data/public-keys/[ID]/openssh-key",
+  "https://help.redacted.com/plugins/servlet/oauth/users/icon-uri?consumerUri=http://169.254.169.254/metadata/v1/maintenance",
+  "http://4d0cf09b9b2d761a7d87be99d17507bce8b86f3b.flaws.cloud/proxy/169.254.169.254/latest/meta-data/iam/security-credentials/flaws/",
+  "http://localhost:9001/2018-06-01/runtime/invocation/next",
+  "http://${AWS_LAMBDA_RUNTIME_API}/2018-06-01/runtime/invocation/next",
+  "https://docs.aws.amazon.com/lambda/latest/dg/runtimes-api.html#runtimes-api-next",
+  "https://www.googleapis.com/oauth2/v1/tokeninfo?access_token=ya29.XXXXXKuXXXXXXXkGT0rJSA",
+  "https://www.googleapis.com/auth/compute",
+  "https://www.googleapis.com/auth/logging.write",
+  "https://www.googleapis.com/auth/devstorage.read_write",
+  "https://www.googleapis.com/auth/monitoring",
+  "https://www.googleapis.com/compute/v1/projects/1042377752888/setCommonInstanceMetadata",
+  "https://developers.digitalocean.com/documentation/metadata/",
+  "https://azure.microsoft.com/en-us/blog/what-just-happened-to-my-vm-in-vm-metadata-service/",
+  "https://docs.microsoft.com/en-us/azure/virtual-machines/windows/instance-metadata-service",
+  "http://127.0.0.1:2379/version",
+  "http://127.0.0.1:2379/v2/keys/?recursive=true",
+  "http://127.0.0.1:2375/v1.24/containers/json",
+  "http://foo/containers/json",
+  "http://foo/images/json",
+  "https://docs.docker.com/engine/reference/commandline/dockerd/#daemon-socket-option",
+  "https://docs.docker.com/engine/api/latest/",
+  "https://rancher.com/docs/rancher/v1.6/en/rancher-services/metadata-service/",
+  "https://web.archive.org/web/20180210093624/https://hawkinsecurity.com/2017/12/13/extracting-aws-metadata-via-ssrf-in-google-acquisition/",
+  "https://web.archive.org/web/20251113080112/https://notsosecure.com/exploiting-ssrf-aws-elastic-beanstalk"
+ ],
+ "fetched_at": "2026-11-27T14:09:30.328Z"
+}
