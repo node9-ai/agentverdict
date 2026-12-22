@@ -3,7 +3,7 @@
 // proxy for web pages, which is where pipelock scans what a tool returns.
 //
 //   stage pre             -> the hook, as in pipelock-hook (shell egress is
-//                            unreachable there; see that file). An MCP call
+//                            unreachable there before 3.9.0; see that file). An MCP call
 //                            the hook lets through then goes through the MCP
 //                            proxy too, as it does in Claude Code, and the
 //                            proxy may refuse it.
